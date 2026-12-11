@@ -6,13 +6,13 @@ import { HUES } from '../hues';
 export type SiteId = 'www' | 'docs' | 'eggs' | 'marketplace';
 
 export const SITES: Record<SiteId, { label: string; origin: string; home: string }> = {
-  www: { label: 'pterodactyl.io', origin: 'https://pterodactyl.io', home: '/' },
-  docs: { label: 'docs', origin: 'https://docs.pterodactyl.io', home: '/' },
+  www: { label: 'pterodactyl.top', origin: 'https://pterodactyl.top', home: '/' },
+  docs: { label: '文档', origin: 'https://docs.pterodactyl.top', home: '/' },
   eggs: { label: 'eggs', origin: 'https://eggs.pterodactyl.io', home: '/' },
   marketplace: { label: 'marketplace', origin: 'https://pterodactyl.io', home: '/marketplace' },
 };
 
-export const GITHUB_URL = 'https://github.com/pterodactyl';
+export const GITHUB_URL = 'https://github.com/pterodactyl-china';
 export const DISCORD_URL = 'https://discord.gg/pterodactyl';
 
 /** A path on one of the sites, or (without `site`) a full URL to another service. */
@@ -45,35 +45,35 @@ export interface NavMenu {
 export const MENUS: NavMenu[] = [
   {
     id: 'docs',
-    label: 'Docs',
+    label: '文档',
     hue: HUES.blue,
     site: 'docs',
     feature: {
-      label: 'Documentation',
-      text: 'Install, run and extend the Panel and Wings.',
+      label: '文档',
+      text: '安装、运行并扩展 Panel 和 Wings。',
       site: 'docs',
       href: '/',
-      host: 'docs.pterodactyl.io',
+      host: 'docs.pterodactyl.top',
     },
     groups: [
       {
         title: '2.0',
-        status: { dot: 'is-running', label: 'Stable' },
+        status: { dot: 'is-running', label: '稳定版' },
         links: [
-          { label: 'Install the Panel', site: 'docs', href: '/v2/panel/getting-started' },
-          { label: 'Upgrade from 1.x', site: 'docs', href: '/v2/upgrading/upgrading-from-v1' },
-          { label: 'Extensions', site: 'docs', href: '/v2/extensions' },
-          { label: 'API reference', site: 'docs', href: '/v2/api' },
+          { label: '安装 Panel', site: 'docs', href: '/v2/panel/getting-started' },
+          { label: '从 1.x 升级', site: 'docs', href: '/v2/upgrading/upgrading-from-v1' },
+          { label: '扩展', site: 'docs', href: '/v2/extensions' },
+          { label: 'API 参考', site: 'docs', href: '/v2/api' },
         ],
       },
       {
         title: '1.x',
-        status: { dot: 'is-running', label: 'Previous' },
+        status: { dot: 'is-running', label: '旧版本' },
         links: [
-          { label: 'Install the Panel', site: 'docs', href: '/v1/panel/getting-started' },
-          { label: 'Install Wings', site: 'docs', href: '/v1/wings/installing' },
-          { label: 'Troubleshooting', site: 'docs', href: '/v1/panel/troubleshooting' },
-          { label: 'API reference', site: 'docs', href: '/v1/api' },
+          { label: '安装 Panel', site: 'docs', href: '/v1/panel/getting-started' },
+          { label: '安装 Wings', site: 'docs', href: '/v1/wings/installing' },
+          { label: '故障排查', site: 'docs', href: '/v1/panel/troubleshooting' },
+          { label: 'API 参考', site: 'docs', href: '/v1/api' },
         ],
       },
     ],
@@ -85,23 +85,23 @@ export const MENUS: NavMenu[] = [
     site: 'eggs',
     feature: {
       label: 'Eggs',
-      text: 'An egg tells the Panel how to install and start one type of server.',
+      text: 'egg 告诉 Panel 如何安装和启动某一类服务器。',
       site: 'eggs',
       href: '/',
       host: 'eggs.pterodactyl.io',
     },
     groups: [
       {
-        title: 'Browse',
+        title: '浏览',
         links: [
-          { label: 'Games', site: 'eggs', href: '/eggs/games', hue: HUES.emerald },
-          { label: 'Applications', site: 'eggs', href: '/eggs/applications', hue: HUES.violet },
-          { label: 'Languages', site: 'eggs', href: '/eggs/generic', hue: HUES.amber },
-          { label: 'Request an egg', site: 'eggs', href: '/request' },
+          { label: '游戏', site: 'eggs', href: '/eggs/games', hue: HUES.emerald },
+          { label: '应用', site: 'eggs', href: '/eggs/applications', hue: HUES.violet },
+          { label: '语言', site: 'eggs', href: '/eggs/generic', hue: HUES.amber },
+          { label: '申请 egg', site: 'eggs', href: '/request' },
         ],
       },
       {
-        title: 'Popular',
+        title: '热门',
         links: [
           { label: 'Minecraft: Paper', site: 'eggs', href: '/egg/games-paper' },
           { label: 'Counter-Strike 2', site: 'eggs', href: '/egg/games-counter-strike-2' },
@@ -113,12 +113,12 @@ export const MENUS: NavMenu[] = [
   },
   {
     id: 'marketplace',
-    label: 'Marketplace',
+    label: '市场',
     hue: HUES.violet,
     site: 'marketplace',
     feature: {
-      label: 'Marketplace',
-      text: 'Extensions that add features to the Panel.',
+      label: '市场',
+      text: '为 Panel 添加功能的扩展。',
       site: 'marketplace',
       href: '/marketplace',
       host: 'pterodactyl.io/marketplace',
@@ -126,49 +126,56 @@ export const MENUS: NavMenu[] = [
     groups: [
       {
         title: 'Panel 2.0',
-        status: { dot: 'is-running', label: 'Stable' },
+        status: { dot: 'is-running', label: '稳定版' },
         links: [
-          { label: 'All extensions', site: 'marketplace', href: '/marketplace' },
-          { label: 'Free extensions', site: 'marketplace', href: '/marketplace?price=free' },
-          { label: 'Your purchases', site: 'marketplace', href: '/marketplace?view=purchases' },
+          { label: '全部扩展', site: 'marketplace', href: '/marketplace' },
+          { label: '免费扩展', site: 'marketplace', href: '/marketplace?price=free' },
+          { label: '你的购买', site: 'marketplace', href: '/marketplace?view=purchases' },
         ],
       },
       {
-        title: 'Guides',
+        title: '指南',
         links: [
-          { label: 'Install an extension', site: 'docs', href: '/v2/extensions' },
-          { label: 'Build an extension', site: 'docs', href: '/v2/extensions/building' },
-          { label: 'Extension reference', site: 'docs', href: '/v2/extensions/reference' },
+          { label: '安装扩展', site: 'docs', href: '/v2/extensions' },
+          { label: '构建扩展', site: 'docs', href: '/v2/extensions/building' },
+          { label: '扩展参考', site: 'docs', href: '/v2/extensions/reference' },
         ],
       },
     ],
   },
   {
     id: 'community',
-    label: 'Community',
+    label: '社区',
     hue: HUES.amber,
     feature: {
-      label: 'Discord',
-      text: 'Ask questions and get help from other Pterodactyl users.',
-      href: DISCORD_URL,
-      host: 'discord.gg/pterodactyl',
+      label: '翼龙中国社区',
+      text: '在翼龙中国社区提问、交流与互助。',
+      href: 'https://bbs.pterodactyl.top/',
+      host: 'bbs.pterodactyl.top',
     },
     groups: [
       {
-        title: 'Code',
+        title: '代码',
         links: [
-          { label: 'Panel', href: 'https://github.com/pterodactyl/panel' },
-          { label: 'Wings', href: 'https://github.com/pterodactyl/wings' },
-          { label: 'All repositories', href: GITHUB_URL },
-          { label: 'Report a security issue', href: 'https://github.com/pterodactyl/panel/security' },
+          { label: 'Panel', href: 'https://github.com/pterodactyl-china/panel' },
+          { label: 'Wings', href: 'https://github.com/pterodactyl-china/wings' },
+          { label: '所有仓库', href: GITHUB_URL },
+          { label: '报告安全问题', href: 'https://github.com/pterodactyl-china/panel/security' },
         ],
       },
       {
-        title: 'Project',
+        title: '交流',
         links: [
-          { label: 'About Pterodactyl', site: 'docs', href: '/v2/project/about' },
-          { label: 'Community standards', site: 'docs', href: '/v2/project/community' },
-          { label: 'Sponsor', href: 'https://github.com/sponsors/pterodactyl' },
+          { label: '翼龙中国社区', href: 'https://bbs.pterodactyl.top/' },
+          { label: 'QQ 频道', href: 'https://pd.qq.com/s/6zt1zz145' },
+        ],
+      },
+      {
+        title: '项目',
+        links: [
+          { label: '关于 Pterodactyl-China', site: 'docs', href: '/v2/project/about' },
+          { label: '社区规范', site: 'docs', href: '/v2/project/community' },
+          { label: '爱发电', href: 'https://afdian.tv/a/vlssu' },
         ],
       },
     ],

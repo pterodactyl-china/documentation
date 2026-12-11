@@ -24,7 +24,7 @@ export function RowIndex({ rows }: { rows: { id: string; label: string; hue: str
   }, [rows]);
 
   return (
-    <nav className="sticky top-16 px-6 py-10" aria-label="On this page">
+    <nav className="sticky top-16 px-6 py-10" aria-label="本页内容">
       <ol className="space-y-0.5">
         {rows.map((row) => {
           const on = row.id === active;

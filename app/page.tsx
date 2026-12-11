@@ -18,57 +18,57 @@ import { RowIndex } from '@/components/home/row-index';
 import { ArchitectureTour, SlotDemo, TroubleshootingMatcher } from '@/components/docs/widgets';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Pterodactyl Documentation' },
+  title: { absolute: 'Pterodactyl-China 文档' },
   description:
-    'Install, run and extend Pterodactyl: the Panel, Wings, the API reference and community guides, for 2.0 and 1.x.',
+    'Pterodactyl-China 中文文档：安装、运行并扩展 Panel 和 Wings，包含 API 参考与社区指南，适用于 2.0 和 1.x。',
 };
 
 const versions = [
   {
     slug: 'v2',
     name: 'Pterodactyl 2.0',
-    status: 'Stable',
+    status: '稳定版',
     live: 'is-running',
-    blurb: 'The new major version, with extensions, themes and a new admin area. Start here for a new Panel.',
+    blurb: '新的主版本，带来扩展、主题和全新的管理区域。新建 Panel 请从这里开始。',
     sections: [
-      { slug: 'project', label: 'Project', entry: 'about' },
+      { slug: 'project', label: '项目', entry: 'about' },
       { slug: 'panel', label: 'Panel', entry: 'requirements' },
       { slug: 'wings', label: 'Wings', entry: 'installing' },
-      { slug: 'extensions', label: 'Extensions' },
-      { slug: 'upgrading', label: 'Upgrading from 1.x', entry: 'upgrading-from-v1' },
-      { slug: 'guides', label: 'Community guides', entry: 'tutorials' },
-      { slug: 'api', label: 'API reference' },
+      { slug: 'extensions', label: '扩展' },
+      { slug: 'upgrading', label: '从 1.x 升级', entry: 'upgrading-from-v1' },
+      { slug: 'guides', label: '社区指南', entry: 'tutorials' },
+      { slug: 'api', label: 'API 参考' },
     ],
   },
   {
     slug: 'v1',
     name: 'Pterodactyl 1.x',
-    status: 'Previous',
+    status: '旧版本',
     live: 'is-running',
-    blurb: 'The previous release line, for Panels that have not moved to 2.0 yet.',
+    blurb: '上一个发布系列，适用于尚未升级到 2.0 的 Panel。',
     sections: [
-      { slug: 'project', label: 'Project', entry: 'about' },
+      { slug: 'project', label: '项目', entry: 'about' },
       { slug: 'panel', label: 'Panel', entry: 'getting-started' },
       { slug: 'wings', label: 'Wings', entry: 'installing' },
-      { slug: 'guides', label: 'Community guides', entry: 'panel-installation' },
-      { slug: 'api', label: 'API reference' },
+      { slug: 'guides', label: '社区指南', entry: 'panel-installation' },
+      { slug: 'api', label: 'API 参考' },
     ],
   },
 ];
 
 const quick = [
-  { label: 'Install the Panel', href: '/v2/panel/getting-started' },
-  { label: 'Install Wings', href: '/v2/wings/installing' },
-  { label: 'Upgrade to 2.0', href: '/v2/upgrading/upgrading-from-v1' },
-  { label: 'API reference', href: '/v2/api' },
+  { label: '安装 Panel', href: '/v2/panel/getting-started' },
+  { label: '安装 Wings', href: '/v2/wings/installing' },
+  { label: '升级到 2.0', href: '/v2/upgrading/upgrading-from-v1' },
+  { label: 'API 参考', href: '/v2/api' },
 ];
 
 const rows = [
-  { id: 'how-it-works', label: 'How it works', hue: HUES.violet },
-  { id: 'upgrading', label: 'Upgrading', hue: HUES.amber },
-  { id: 'extensions', label: 'Extensions', hue: HUES.blue },
-  { id: 'troubleshooting', label: 'Troubleshooting', hue: HUES.rose },
-  { id: 'api', label: 'The API', hue: HUES.emerald },
+  { id: 'how-it-works', label: '工作原理', hue: HUES.violet },
+  { id: 'upgrading', label: '升级', hue: HUES.amber },
+  { id: 'extensions', label: '扩展', hue: HUES.blue },
+  { id: 'troubleshooting', label: '故障排查', hue: HUES.rose },
+  { id: 'api', label: 'API', hue: HUES.emerald },
 ];
 /** One slab between the page rails, ruled and ticked at the top. */
 function Section({ first = false, className = '', children }: { first?: boolean; className?: string; children: ReactNode }) {
@@ -117,12 +117,19 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
             <div className="px-gutter pt-10 pb-12 sm:px-gutter-lg sm:pt-20 lg:pb-20">
               <h1 className="font-display text-display">
-                Pterodactyl
+                Pterodactyl-China
                 <br />
-                <span className="text-fg-faint">Documentation</span>
+                <span className="text-fg-faint">文档</span>
               </h1>
               <p className="mt-6 max-w-measure-sm text-lead text-fg-muted sm:mt-7">
-                Install, run and extend the Panel and Wings, for 2.0 and 1.x.
+                安装、运行并扩展 Panel 和 Wings，适用于 2.0 和 1.x。
+              </p>
+              <p className="mt-3 max-w-measure-sm text-note text-fg-subtle">
+                Pterodactyl-China 是面向中文用户的非官方文档站点，官方项目与文档见{' '}
+                <a href="https://pterodactyl.top" className="underline underline-offset-4 hover:text-white">
+                  pterodactyl.top
+                </a>
+                。
               </p>
               <div className="mt-8 max-w-xl">
                 <HomeSearch />
@@ -182,7 +189,7 @@ export default function HomePage() {
                           {section.label}
                           <ArrowRight className="size-3.5 text-fg-ghost transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-accent" strokeWidth={1.75} aria-hidden="true" />
                         </span>
-                        {section.count > 1 && <span className="font-mono text-mono-sm text-fg-faint tabular-nums">{section.count} pages</span>}
+                        {section.count > 1 && <span className="font-mono text-mono-sm text-fg-faint tabular-nums">{section.count} 页</span>}
                       </Link>
                     </li>
                   ))}
@@ -190,7 +197,7 @@ export default function HomePage() {
 
                 <div className="mt-6">
                   <Link href={`/${shelf.slug}`} className={shelf.slug === 'v2' ? 'btn btn-primary' : 'btn btn-ghost'}>
-                    Read the {shelf.name.replace('Pterodactyl ', '')} docs
+                    阅读 {shelf.name.replace('Pterodactyl ', '')} 文档
                   </Link>
                 </div>
               </div>
@@ -209,97 +216,94 @@ export default function HomePage() {
               <PathRow
                 id="how-it-works"
                 hue={HUES.violet}
-                title="The Panel manages."
-                quiet="Wings runs."
+                title="Panel 负责管理。"
+                quiet="Wings 负责运行。"
                 focus={[0.5, 0.2]}
                 light={{ mode: 'mesh', seed: 'how-it-works', intensity: 0.5, radius: 1.2 }}
                 links={[
-                  { label: 'How Pterodactyl works', href: '/v2/project/how-it-works' },
-                  { label: 'Panel requirements', href: '/v2/panel/requirements' },
+                  { label: 'Pterodactyl 的工作原理', href: '/v2/project/how-it-works' },
+                  { label: 'Panel 环境要求', href: '/v2/panel/requirements' },
                 ]}
                 figure={<ArchitectureTour />}
               >
                 <p>
-                  Your browser talks to the Panel. The Panel talks to Wings on each node, and players connect straight to
-                  their game servers.
+                  你的浏览器与 Panel 通信。Panel 与每个节点上的 Wings 通信，玩家则直接连接到他们的游戏服务器。
                 </p>
               </PathRow>
 
               <PathRow
                 id="upgrading"
                 hue={HUES.amber}
-                title="Moving to 2.0,"
-                quiet="one step at a time."
+                title="迁移到 2.0，"
+                quiet="一步一个脚印。"
                 flip
                 focus={[0.45, 0.3]}
                 light={{ pattern: 'lines', direction: 'up', chaos: 0.25, seed: 'upgrading' }}
                 links={[
-                  { label: 'Upgrading from 1.x', href: '/v2/upgrading/upgrading-from-v1' },
-                  { label: 'What changed from 1.x', href: '/v2/upgrading/changes-from-v1' },
-                  { label: 'Testing the upgrade', href: '/v2/upgrading/testing-the-upgrade' },
+                  { label: '从 1.x 升级', href: '/v2/upgrading/upgrading-from-v1' },
+                  { label: '1.x 有哪些变化', href: '/v2/upgrading/changes-from-v1' },
+                  { label: '测试升级', href: '/v2/upgrading/testing-the-upgrade' },
                 ]}
                 figure={<UpgradeProgress />}
               >
                 <p>
-                  Twelve steps in three stages, from updating 1.x to keeping your old files. Test the upgrade on a
-                  copy first.
+                  三个阶段共十二个步骤，从更新 1.x 到保留旧文件。请先在副本上测试升级。
                 </p>
               </PathRow>
 
               <PathRow
                 id="extensions"
                 hue={HUES.blue}
-                title="Extend the Panel"
-                quiet="without forking it."
+                title="扩展 Panel"
+                quiet="无需分叉。"
                 focus={[0.7, 0.4]}
                 light={{ mode: 'contour', seed: 'docs-extensions', intensity: 0.75, radius: 1.35 }}
                 links={[
-                  { label: 'Extensions', href: '/v2/extensions' },
-                  { label: 'Building an extension', href: '/v2/extensions/building' },
-                  { label: 'Slots, screens and columns', href: '/v2/extensions/frontend' },
+                  { label: '扩展', href: '/v2/extensions' },
+                  { label: '构建扩展', href: '/v2/extensions/building' },
+                  { label: '插槽、页面与列', href: '/v2/extensions/frontend' },
                 ]}
                 figure={<SlotDemo />}
               >
                 <p>
-                  Extensions add pages, tabs, table columns and API routes through slots the Panel exposes.
+                  扩展通过 Panel 提供的插槽来添加页面、标签页、表格列和 API 路由。
                 </p>
               </PathRow>
 
               <PathRow
                 id="troubleshooting"
                 hue={HUES.rose}
-                title="Find the fix"
-                quiet="by its error."
+                title="找到解决办法"
+                quiet="按错误来。"
                 flip
                 focus={[0.5, 0.5]}
                 light={{ mode: 'ripple', seed: 'troubleshooting', intensity: 0.6, radius: 1.1 }}
                 links={[
-                  { label: 'Troubleshooting 2.0', href: '/v2/panel/troubleshooting' },
-                  { label: 'Troubleshooting 1.x', href: '/v1/panel/troubleshooting' },
+                  { label: '2.0 故障排查', href: '/v2/panel/troubleshooting' },
+                  { label: '1.x 故障排查', href: '/v1/panel/troubleshooting' },
                 ]}
                 figure={<TroubleshootingMatcher />}
               >
                 <p>
-                  Fixes for the problems people hit most, from a node that will not connect to a console stuck connecting.
+                  针对人们最常遇到的问题的修复方法，从节点无法连接，到控制台一直卡在连接中。
                 </p>
               </PathRow>
 
               <PathRow
                 id="api"
                 hue={HUES.emerald}
-                title="Automate it"
-                quiet="over the API."
+                title="自动化操作"
+                quiet="通过 API。"
                 focus={[0.6, 0.45]}
                 light={{ mode: 'stream', seed: 'api', intensity: 0.6 }}
                 links={[
-                  { label: 'API reference 2.0', href: '/v2/api' },
-                  { label: 'API reference 1.x', href: '/v1/api' },
+                  { label: '2.0 API 参考', href: '/v2/api' },
+                  { label: '1.x API 参考', href: '/v1/api' },
                 ]}
                 figure={<ApiExchange />}
               >
                 <p>
-                  Everything the Panel does is an API call. A client key acts as one user on their servers; an application
-                  key administers the Panel. The reference is generated from the API&apos;s own specification.
+                  Panel 所做的一切都是一次 API 调用。客户端密钥代表用户在其服务器上的身份；应用密钥则用于管理 Panel。参考文档根据 API 自身的规范生成。
                 </p>
               </PathRow>
             </div>

@@ -1,26 +1,26 @@
 ---
-title: Webserver Configuration
-description: Configure your webserver to serve the Pterodactyl Panel
+title: Web 服务器配置
+description: 配置你的 Web 服务器以提供 Pterodactyl Panel 服务
 ---
 
 <Callout type="warn">
-When using the SSL configuration you MUST create SSL certificates, otherwise your webserver will fail to start. See the [Creating SSL Certificates](/v1/guides/tutorials/ssl-certificates) documentation page to learn how to create these certificates before continuing.
+使用 SSL 配置时，你**必须**创建 SSL 证书，否则你的 Web 服务器将无法启动。请参阅[创建 SSL 证书](/v1/guides/tutorials/ssl-certificates)文档页面，了解如何在继续之前创建这些证书。
 </Callout>
 
 <Callout>
-If you are using Caddy With Automatic SSL, you do not have to create SSL certificates manually, Caddy will take care of it automatically.
+如果你使用带自动 SSL 的 Caddy，则无需手动创建 SSL 证书，Caddy 会自动处理。
 </Callout>
 
-<Tabs items={['Nginx With SSL', 'Nginx Without SSL', 'Apache With SSL', 'Apache Without SSL', 'Caddy With Automatic SSL', 'Caddy Without SSL']}>
-<Tab value="Nginx With SSL">
-First, remove the default NGINX configuration.
+<Tabs items={['NGINX（SSL）', 'NGINX（无 SSL）', 'Apache（SSL）', 'Apache（无 SSL）', 'Caddy（自动 SSL）', 'Caddy（无 SSL）']}>
+<Tab value="NGINX（SSL）">
+首先，删除默认的 NGINX 配置。
 
 ```bash
 rm /etc/nginx/sites-enabled/default
 ```
 
-Now, you should paste the contents of the file below, replacing `<domain>` with your domain name being used in a file called
-`pterodactyl.conf` and place the file in `/etc/nginx/sites-available/`, or — if on RHEL, Rocky Linux, or AlmaLinux, `/etc/nginx/conf.d/`.
+现在，你应该粘贴下面文件的内容，将 `<domain>` 替换为你正在使用的域名，保存到名为
+`pterodactyl.conf` 的文件中，并将该文件放在 `/etc/nginx/sites-available/` 中，或者——如果在 RHEL、Rocky Linux 或 AlmaLinux 上，则放在 `/etc/nginx/conf.d/` 中。
 
 ```nginx title="pterodactyl.conf" {4,11,26-27}
 server {
@@ -91,9 +91,9 @@ server {
 }
 ```
 
-### Enabling Configuration
+### 启用配置
 
-The final step is to enable your NGINX configuration and restart it.
+最后一步是启用你的 NGINX 配置并重启它。
 
 ```bash
 # You do not need to symlink this file if you are using RHEL, Rocky Linux, or AlmaLinux.
@@ -104,15 +104,15 @@ sudo systemctl restart nginx
 ```
 </Tab>
 
-<Tab value="Nginx Without SSL">
-First, remove the default NGINX configuration.
+<Tab value="NGINX（无 SSL）">
+首先，删除默认的 NGINX 配置。
 
 ```bash
 rm /etc/nginx/sites-enabled/default
 ```
 
-Now, you should paste the contents of the file below, replacing `<domain>` with your domain name being used in a file called
-`pterodactyl.conf` and place the file in `/etc/nginx/sites-available/`, or — if on RHEL, Rocky Linux, or AlmaLinux, `/etc/nginx/conf.d/`.
+现在，你应该粘贴下面文件的内容，将 `<domain>` 替换为你正在使用的域名，保存到名为
+`pterodactyl.conf` 的文件中，并将该文件放在 `/etc/nginx/sites-available/` 中，或者——如果在 RHEL、Rocky Linux 或 AlmaLinux 上，则放在 `/etc/nginx/conf.d/` 中。
 
 ```nginx title="pterodactyl.conf" {4}
 server {
@@ -162,9 +162,9 @@ server {
 }
 ```
 
-### Enabling Configuration
+### 启用配置
 
-The final step is to enable your NGINX configuration and restart it.
+最后一步是启用你的 NGINX 配置并重启它。
 
 ```bash
 # You do not need to symlink this file if you are using RHEL, Rocky Linux, or AlmaLinux.
@@ -175,17 +175,17 @@ sudo systemctl restart nginx
 ```
 </Tab>
 
-<Tab value="Apache With SSL">
-First, remove the default Apache configuration.
+<Tab value="Apache（SSL）">
+首先，删除默认的 Apache 配置。
 
 ```bash
 a2dissite 000-default.conf
 ```
 
-Now, you should paste the contents of the file below, replacing `<domain>` with your domain name being used in a file called
-`pterodactyl.conf` and place the file in `/etc/apache2/sites-available`, or — if on RHEL, Rocky Linux, or AlmaLinux, `/etc/httpd/conf.d/`.
+现在，你应该粘贴下面文件的内容，将 `<domain>` 替换为你正在使用的域名，保存到名为
+`pterodactyl.conf` 的文件中，并将该文件放在 `/etc/apache2/sites-available` 中，或者——如果在 RHEL、Rocky Linux 或 AlmaLinux 上，则放在 `/etc/httpd/conf.d/` 中。
 
-Note: When using Apache, make sure you have the `libapache2-mod-php8.3` package installed or else PHP will not display on your webserver.
+注意：使用 Apache 时，请确保你已安装 `libapache2-mod-php8.3` 软件包，否则 PHP 将无法在你的 Web 服务器上显示。
 
 ```apache title="pterodactyl.conf" {3,12,26-27}
 <VirtualHost *:80>
@@ -218,10 +218,10 @@ Note: When using Apache, make sure you have the `libapache2-mod-php8.3` package 
 </VirtualHost>
 ```
 
-### Enabling Configuration
+### 启用配置
 
-Once you've created the file above, simply run the commands below. If you are on RHEL, Rocky Linux, or AlmaLinux you do not need to run the commands
-below! You only need to run `systemctl restart httpd`.
+创建上述文件后，只需运行下面的命令。如果你在 RHEL、Rocky Linux 或 AlmaLinux 上，则无需运行
+下面的命令！你只需运行 `systemctl restart httpd`。
 
 ```bash
 # You do not need to run any of these commands on RHEL, Rocky Linux, or AlmaLinux
@@ -232,17 +232,17 @@ sudo systemctl restart apache2
 ```
 </Tab>
 
-<Tab value="Apache Without SSL">
-First, remove the default Apache configuration.
+<Tab value="Apache（无 SSL）">
+首先，删除默认的 Apache 配置。
 
 ```bash
 a2dissite 000-default.conf
 ```
 
-Now, you should paste the contents of the file below, replacing `<domain>` with your domain name being used in a file called
-`pterodactyl.conf` and place the file in `/etc/apache2/sites-available`, or — if on RHEL, Rocky Linux, or AlmaLinux, `/etc/httpd/conf.d/`.
+现在，你应该粘贴下面文件的内容，将 `<domain>` 替换为你正在使用的域名，保存到名为
+`pterodactyl.conf` 的文件中，并将该文件放在 `/etc/apache2/sites-available` 中，或者——如果在 RHEL、Rocky Linux 或 AlmaLinux 上，则放在 `/etc/httpd/conf.d/` 中。
 
-Note: When using Apache, make sure you have the `libapache2-mod-php8.3` package installed or else PHP will not display on your webserver.
+注意：使用 Apache 时，请确保你已安装 `libapache2-mod-php8.3` 软件包，否则 PHP 将无法在你的 Web 服务器上显示。
 
 ```apache title="pterodactyl.conf" {3}
 <VirtualHost *:80>
@@ -262,10 +262,10 @@ Note: When using Apache, make sure you have the `libapache2-mod-php8.3` package 
 </VirtualHost>
 ```
 
-### Enabling Configuration
+### 启用配置
 
-Once you've created the file above, simply run the commands below. If you are on RHEL, Rocky Linux, or AlmaLinux you do not need to run the commands
-below! You only need to run `systemctl restart httpd`.
+创建上述文件后，只需运行下面的命令。如果你在 RHEL、Rocky Linux 或 AlmaLinux 上，则无需运行
+下面的命令！你只需运行 `systemctl restart httpd`。
 
 ```bash
 # You do not need to run any of these commands on RHEL, Rocky Linux, or AlmaLinux
@@ -275,18 +275,19 @@ sudo systemctl restart apache2
 ```
 </Tab>
 
-<Tab value="Caddy With Automatic SSL">
-Before adding our custom configuration, let's remove the default one. You can do it either by deleting the contents of config file or by deleting the config file completely and than creating a new one from scratch. The config file path is `/etc/caddy/Caddyfile`.
+<Tab value="Caddy（自动 SSL）">
+在添加我们的自定义配置之前，让我们先删除默认配置。你可以通过删除配置文件的内容，或者完全删除配置文件然后
+从头创建一个新文件来完成。配置文件路径为 `/etc/caddy/Caddyfile`。
 
-To delete the config file completely, run the following command:
+要完全删除配置文件，请运行以下命令：
 
 ```shell
 rm /etc/caddy/Caddyfile
 ```
 
-Then continue with an editor of your choice to write the config.
+然后使用你选择的编辑器继续编写配置。
 
-You should paste the contents of the file below, replacing `<domain>` with your domain name.
+你应该粘贴下面文件的内容，将 `<domain>` 替换为你的域名。
 
 ```shell title="Caddyfile" {10}
 {
@@ -342,32 +343,33 @@ You should paste the contents of the file below, replacing `<domain>` with your 
 ```
 
 <Callout>
-If you are using Cloudflare DNS in proxy mode, refer to [this tutorial](/v1/guides/tutorials/ssl-certificates#method-3-caddy-using-cloudflare-api), to see how to configure Caddy to use DNS challenge for obtaining SSL certificates.
+如果你在代理模式下使用 Cloudflare DNS，请参阅[本教程](/v1/guides/tutorials/ssl-certificates#method-3-caddy-using-cloudflare-api)，了解如何配置 Caddy 以使用 DNS 验证获取 SSL 证书。
 </Callout>
 
-### Enabling Configuration
+### 启用配置
 
-The final step is to restart Caddy.
+最后一步是重启 Caddy。
 
 ```bash
 systemctl restart caddy
 ```
 </Tab>
 
-<Tab value="Caddy Without SSL">
-Before adding our custom configuration, let's remove the default one. You can do it either by deleting the contents of config file or by deleting the config file completely and than creating a new one from scratch. The config file path is `/etc/caddy/Caddyfile`.
+<Tab value="Caddy（无 SSL）">
+在添加我们的自定义配置之前，让我们先删除默认配置。你可以通过删除配置文件的内容，或者完全删除配置文件然后
+从头创建一个新文件来完成。配置文件路径为 `/etc/caddy/Caddyfile`。
 
-To delete the config file completely, run the following command:
+要完全删除配置文件，请运行以下命令：
 
 ```shell
 rm /etc/caddy/Caddyfile
 ```
 
-Then continue with an editor of your choice to write the config.
+然后使用你选择的编辑器继续编写配置。
 
-You should paste the contents of the file below, replacing `<domain>` with your domain name.
+你应该粘贴下面文件的内容，将 `<domain>` 替换为你的域名。
 
-The only two differences are that we have suffixed the `<domain>` with `:80` and in the global config at `servers` directive, we have changed the port from `:443` to `:80`.
+唯一的两个区别是我们为 `<domain>` 添加了 `:80` 后缀，并且在 `servers` 指令的全局配置中，我们将端口从 `:443` 改为了 `:80`。
 
 ```shell title="Caddyfile" {10}
 {
@@ -421,9 +423,9 @@ The only two differences are that we have suffixed the `<domain>` with `:80` and
 }
 ```
 
-### Enabling Configuration
+### 启用配置
 
-The final step is to restart Caddy.
+最后一步是重启 Caddy。
 
 ```bash
 systemctl restart caddy

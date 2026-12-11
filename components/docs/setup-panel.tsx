@@ -45,12 +45,12 @@ export function SetupPanel({ fields = ALL_FIELDS }: { fields?: Field[] }) {
 
   return (
     <Widget
-      title="Your setup"
+      title="你的安装配置"
       actions={
         <Button onClick={resetSetup}>
           <span className="flex items-center gap-1.5">
             <RotateCcw aria-hidden className="size-3.5" strokeWidth={1.75} />
-            Reset
+            重置
           </span>
         </Button>
       }
@@ -60,9 +60,9 @@ export function SetupPanel({ fields = ALL_FIELDS }: { fields?: Field[] }) {
           switch (field) {
             case 'os':
               return (
-                <Row key={field} label="Operating system" icon={Server}>
+                <Row key={field} label="操作系统" icon={Server}>
                   <Segmented<Distro>
-                    label="Distribution"
+                    label="发行版"
                     value={distro}
                     onChange={(next) => set({ os: `${next}-${DEFAULT_VERSION[next]}` as OperatingSystem })}
                     options={[
@@ -71,7 +71,7 @@ export function SetupPanel({ fields = ALL_FIELDS }: { fields?: Field[] }) {
                     ]}
                   />
                   <Segmented
-                    label="Version"
+                    label="版本"
                     value={version}
                     onChange={(next) => set({ os: `${distro}-${next}` as OperatingSystem })}
                     options={VERSIONS[distro].map((v) => ({ value: v, label: v }))}
@@ -81,14 +81,14 @@ export function SetupPanel({ fields = ALL_FIELDS }: { fields?: Field[] }) {
             case 'php':
               return (
                 <Row key={field} label="PHP" icon={Code}>
-                  <Segmented label="PHP version" value={setup.php} onChange={(php) => set({ php })} options={PHP_VERSIONS.map((v) => ({ value: v, label: v }))} />
+                  <Segmented label="PHP 版本" value={setup.php} onChange={(php) => set({ php })} options={PHP_VERSIONS.map((v) => ({ value: v, label: v }))} />
                 </Row>
               );
             case 'webserver':
               return (
-                <Row key={field} label="Web server" icon={Globe}>
+                <Row key={field} label="Web 服务器" icon={Globe}>
                   <Segmented<WebServer>
-                    label="Web server"
+                    label="Web 服务器"
                     value={setup.webserver}
                     onChange={(webserver) => set({ webserver })}
                     options={[
@@ -121,7 +121,7 @@ export function SetupPanel({ fields = ALL_FIELDS }: { fields?: Field[] }) {
                         label: (
                           <span className="flex items-center gap-1.5">
                             <LockOpen aria-hidden className="size-3.5" strokeWidth={1.75} />
-                            HTTP only
+                            仅 HTTP
                           </span>
                         ),
                       },
@@ -131,9 +131,9 @@ export function SetupPanel({ fields = ALL_FIELDS }: { fields?: Field[] }) {
               );
             case 'domain':
               return (
-                <Row key={field} label="Panel domain" icon={Link}>
+                <Row key={field} label="Panel 域名" icon={Link}>
                   <TextField
-                    aria-label="Panel domain"
+                    aria-label="Panel 域名"
                     placeholder="panel.example.com"
                     value={setup.domain}
                     onChange={(event) => set({ domain: event.target.value })}
@@ -143,9 +143,9 @@ export function SetupPanel({ fields = ALL_FIELDS }: { fields?: Field[] }) {
               );
             case 'path':
               return (
-                <Row key={field} label="Install directory" icon={Folder}>
+                <Row key={field} label="安装目录" icon={Folder}>
                   <TextField
-                    aria-label="Install directory"
+                    aria-label="安装目录"
                     placeholder={DEFAULT_PATH}
                     value={setup.path}
                     onChange={(event) => set({ path: event.target.value })}

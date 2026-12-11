@@ -1,70 +1,70 @@
 ---
-title: Using Mounts
-description: Mount directories from the host file-system into server containers
+title: 使用挂载
+description: 将主机文件系统中的目录挂载到服务器容器中
 ---
 
 
 
-Mounts is a feature that allows administrators to mount other directories from the host file-system into a Server's container.
+挂载是一项功能，允许管理员将主机文件系统中的其他目录挂载到服务器的容器中。
 
-## Wings Configuration
+## Wings 配置
 
-For security reasons it is not possible to mount directories on a node by default. Directories that should be mountable have to be specified explicitly in the Wings configuration.
+出于安全考虑，默认情况下无法在节点上挂载目录。应当可挂载的目录必须在 Wings 配置中显式指定。
 
-In the Wings configuration file (`/etc/pterodactyl/config.yml`) the `allowed_mounts` field is used to list mountable directories. The listed directories and all their subdirectories can be mounted.
+在 Wings 配置文件（`/etc/pterodactyl/config.yml`）中，`allowed_mounts` 字段用于列出可挂载的目录。所列目录及其所有子目录都可以被挂载。
 
 ```yml
 allowed_mounts:
 - /example
 ```
 
-You have to restart Wings to apply new changes to your Wings config.
+你必须重启 Wings 才能使 Wings 配置的新更改生效。
 
-## Panel Configuration
+## 面板配置
 
-You have to configure mounts in admin Panel in order to use them with your servers. They consist of a source pad on the node and a target path where it will be mounted in the container.
+你必须在管理面板中配置挂载，才能让服务器使用它们。挂载由节点上的源路径和容器中的目标挂载路径组成。
 
-<Callout type="info" title="Path in the container">
-Mounts can be mounted to or inside of `/home/container` or any subdirectory of it. You can cross-mount servers such as Server A's directory into Server B. Keep in mind that the folder you want to mount into needs to exist for the mount to work.
+<Callout type="info" title="容器中的路径">
+挂载可以挂载到 `/home/container` 处或其中，或它的任意子目录中。你可以跨服务器挂载，例如将服务器 A 的目录挂载到服务器 B。请记住，你希望挂载到的文件夹必须存在，挂载才能正常工作。
 </Callout>
 
-### Creating a Mount
+### 创建挂载
 
-1. In the admin Panel go to **Mounts**.
-2. Create a new mount.
-3. Fill in the details as required.
-   - **Name**: Name for your mount.
-   - **Description**: Description for your mount.
-   - **Source**: The absolute path to the folder or files on the Node machine.
-   - **Target**: The absolute path where the mount will be placed inside of your server. If `/home/container` is in the path, make sure the folder exists beforehand.
-   - **Read Only**: Whether the mount will be read-only for the servers using it.
-   - **User Mountable**: Whether to allow users to self mount this mount.
-4. After creating the mount, you are required to add both **Eggs** and **Nodes** that this mount may be used on.
+1. 在管理面板中前往 **挂载**。
+2. 创建一个新挂载。
+3. 按要求填写详细信息。
+   - **名称**：挂载的名称。
+   - **描述**：挂载的描述。
+   - **源**：节点机器上文件夹或文件的绝对路径。
+   - **目标**：挂载在服务器内部放置位置的绝对路径。如果路径中包含 `/home/container`，请确保该文件夹事先存在。
+   - **只读**：挂载对于使用它的服务器是否为只读。
+   - **用户可挂载**：是否允许用户自行挂载此挂载。
+4. 创建挂载后，你必须添加可使用此挂载的 **Egg** 和 **节点**。
 
 <Callout type="warn">
-All servers using the same mounts will **only** share their contents when they are on the same node. Mounts are not synchronized between nodes.
+所有使用相同挂载的服务器**只有**在同一节点上时才会共享其内容。挂载不会在节点之间同步。
 </Callout>
 
-### Assigning a Mount to a Server
+### 为服务器分配挂载
 
-1. In the admin Panel navigate to the server you would like to use a mount with
-2. Go to the mounts page
-3. Click the **+** button
-4. Restart the server
+1. 在管理面板中导航到你想使用挂载的服务器
+2. 前往挂载页面
+3. 点击 **+** 按钮
+4. 重启服务器
 
-The files of the mount should become available in the target path in the container. You can temporarily change your server startup command to `ls <mount target>`, which should output the contents of the mount if configured correctly.
+挂载的文件应会出现在容器中的目标路径中。你可以临时将服务器启动命令改为 `ls <mount target>`，如果配置正确，它应会输出挂载的内容。
 
 <Callout type="warn">
-Mounts do not appear in the Panel's file manager, nor are they accessible via SFTP. However, the server itself will be able to see and use the mounts.
+挂载不会出现在面板的文件管理器中，也无法通过 SFTP 访问。但是，服务器本身将能够看到并使用这些挂载。
 </Callout>
 
-### Example Mount
+### 挂载示例
 
-The example mount below is stored in the path `/var/lib/pterodactyl/mounts`, which we add to the Wings `config.yml`
+下面的示例挂载存储在路径 `/var/lib/pterodactyl/mounts` 中，我们将其添加到 Wings 的 `config.yml`
 
 ```yml
 allowed_mounts:
   - /var/lib/pterodactyl/mounts
 ```
 
-![Garry's Mod Mount Example](/gmod_mount_example.png)
+![Garry's Mod 挂载示例](/gmod_mount_example.png)

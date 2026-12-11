@@ -1,47 +1,47 @@
 ---
-title: Building Extensions
-description: Create an extension with API endpoints, settings, pages, and additions to the Panel's interface.
+title: 构建扩展
+description: 创建带有 API 端点、设置、页面以及对面板界面增补的扩展。
 ---
 
-## Introduction
+## 简介
 
-An extension has a PHP backend that runs inside the Panel like a Laravel package, a React frontend that the Panel loads in the browser, or both. This guide builds an example extension, **Server Notes**, that adds a **Notes** page to every server, shows the notes above the console, stores them in its own database table, and has a setting for the maximum note length.
+扩展可以有一个像 Laravel 软件包一样在面板内运行的 PHP 后端、一个面板在浏览器中加载的 React 前端，或两者兼有。本指南构建一个示例扩展 **Server Notes**，它为每个服务器添加一个 **Notes** 页面，在控制台之上显示这些笔记，将它们存储在自己的数据库表中，并提供一个用于设置笔记最大长度的设置项。
 
-Read [Extensions](./index.mdx) first to learn how extensions are installed and managed.
+请先阅读[扩展](./index.mdx)，了解扩展的安装和管理方式。
 
-The guide has five parts:
+本指南分为五个部分：
 
-1. **Building Extensions** (this page): create the extension and write its manifest.
-2. [Backend](./backend.mdx): the service provider, routes, database, settings, and background work.
-3. [Frontend](./frontend.mdx): slots, screens, tabs, table columns, and component replacements.
-4. [Data and Styling](./data-and-styling.mdx): Panel data, your API, components, and translations.
-5. [Testing and Packaging](./testing-and-packaging.mdx): tests, builds, packages, and security.
+1. **构建扩展**（本页）：创建扩展并编写其清单文件。
+2. [后端](./backend.mdx)：服务提供者、路由、数据库、设置和后台工作。
+3. [前端](./frontend.mdx)：插槽、页面、选项卡、表格列和组件替换。
+4. [数据与样式](./data-and-styling.mdx)：面板数据、你的 API、组件和翻译。
+5. [测试与打包](./testing-and-packaging.mdx)：测试、构建、打包和安全。
 
-## Requirements
+## 环境要求
 
-You need:
+你需要：
 
-- A Pterodactyl 2.0 source checkout, set up as a development Panel.
-- PHP 8.3 or newer and Composer.
-- Node.js 22.12 or newer.
+- 一个 Pterodactyl 2.0 源代码检出，并配置为开发用面板。
+- PHP 8.3 或更高版本以及 Composer。
+- Node.js 22.12 或更高版本。
 
-Extensions created from a Panel checkout use its local `@pterodactyl/sdk` package. After installing the Panel's frontend dependencies, build the SDK test runtime from the Panel root:
+从面板检出的扩展会使用其本地的 `@pterodactyl/sdk` 软件包。安装完面板的前端依赖后，请在面板根目录构建 SDK 测试运行时：
 
 ```bash
 npm run sdk:testing
 ```
 
-Extension tests use this runtime. Rebuild it when you change the SDK source.
+扩展测试使用该运行时。更改 SDK 源代码后请重新构建它。
 
-## Creating an Extension
+## 创建扩展
 
-From your Panel checkout, run `p:extension:make`:
+在你的面板检出中运行 `p:extension:make`：
 
 ```bash
 php artisan p:extension:make server-notes --name="Server Notes" --description="Keep shared notes on each server."
 ```
 
-This creates the extension in the Panel's `extensions` directory. Install its frontend dependencies and build it:
+这会在面板的 `extensions` 目录中创建扩展。安装其前端依赖并构建它：
 
 ```bash
 cd extensions/server-notes
@@ -52,33 +52,33 @@ npm run build
 cd ../..
 ```
 
-Then install and enable it in your development Panel:
+然后在你的开发面板中安装并启用它：
 
 ```bash
 php artisan p:extension:install extensions/server-notes --enable
 ```
 
-`p:extension:make` accepts these options:
+`p:extension:make` 接受以下选项：
 
-| Option | Description |
+| 选项 | 描述 |
 | --- | --- |
-| `--name` | Display name. Defaults to the ID in title case. |
-| `--description` | Short description. |
-| `--author` | Author's name. |
-| `--prefix` | Tailwind prefix for the extension's classes, 2 to 12 lowercase letters. Defaults to one derived from the ID. |
-| `--no-ui` | Create a backend-only extension, with no frontend. |
-| `--out` | Create the extension in a different directory. |
-| `--force` | Replace an existing directory. |
+| `--name` | 显示名称。默认为标题大小写形式的 ID。 |
+| `--description` | 简短描述。 |
+| `--author` | 作者姓名。 |
+| `--prefix` | 扩展类名的 Tailwind 前缀，2 到 12 个小写字母。默认根据 ID 派生。 |
+| `--no-ui` | 创建仅含后端的扩展，不包含前端。 |
+| `--out` | 在其他目录中创建扩展。 |
+| `--force` | 替换已存在的目录。 |
 
-### Extension IDs
+### 扩展 ID
 
-The ID names your extension everywhere: its directory, URLs, and settings. It must start with a lowercase letter, contain only lowercase letters, numbers, and hyphens, and be at most 48 characters. `pterodactyl`, `panel`, and `core` are reserved.
+ID 在各地为你的扩展命名：其目录、URL 和设置。它必须以小写字母开头，只能包含小写字母、数字和连字符，且最多 48 个字符。`pterodactyl`、`panel` 和 `core` 为保留名称。
 
-The extension's directory must have the same name as its ID.
+扩展的目录名称必须与其 ID 相同。
 
-### Directory Structure
+### 目录结构
 
-With the files from this guide added, Server Notes looks like this:
+添加本指南中的文件后，Server Notes 的结构如下：
 
 ```text
 server-notes/
@@ -114,11 +114,11 @@ server-notes/
 └── vitest.config.mjs
 ```
 
-The command also creates sample client routes in `routes/client.php`, a `StatusController`, and a `ServerScreen` with a test. Server Notes replaces them with the files above. `openapi-ts.config.ts` and `scripts/externalize-api.mjs` generate API clients, and the GitHub Actions workflow runs type checks, tests, and builds. With `--no-ui`, the command creates only the manifest, provider, sample controller and routes, migrations directory, `.gitignore`, and `README.md`.
+该命令还会在 `routes/client.php` 中创建示例客户端路由、一个 `StatusController` 以及一个带有测试的 `ServerScreen`。Server Notes 会用上面的文件替换它们。`openapi-ts.config.ts` 和 `scripts/externalize-api.mjs` 用于生成 API 客户端，GitHub Actions 工作流会运行类型检查、测试和构建。使用 `--no-ui` 时，该命令只会创建清单文件、提供者、示例控制器和路由、迁移目录、`.gitignore` 和 `README.md`。
 
-## The Manifest
+## 清单文件
 
-The `extension.json` file in the extension's root tells the Panel what the extension is and how to load it:
+扩展根目录下的 `extension.json` 文件告诉面板该扩展是什么以及如何加载它：
 
 ```json
 {
@@ -152,29 +152,29 @@ The `extension.json` file in the extension's root tells the Panel what the exten
 }
 ```
 
-The `provider` and `autoload` keys load your PHP code. The `ui` key loads your frontend bundle and declares its pages. `ui.prefix` is the Tailwind prefix for your extension's classes, derived from the ID unless you pass `--prefix`. The Panel rejects a build whose Tailwind utilities or theme variables do not use it. Leave out the keys for any half you do not use. See the [Extension Reference](./reference.mdx#manifest) for every key.
+`provider` 和 `autoload` 键用于加载你的 PHP 代码。`ui` 键用于加载你的前端打包文件并声明其页面。`ui.prefix` 是扩展类名使用的 Tailwind 前缀，除非你传入 `--prefix`，否则由 ID 派生。面板会拒绝那些 Tailwind 工具类或主题变量未使用该前缀的构建。对于你不使用的部分，请省略相应键。有关每个键的说明，请参见[扩展参考](./reference.mdx#manifest)。
 
-### Icon
+### 图标
 
-Administrators see each extension as a card on the **Extensions** page. Without an `icon`, the card shows the extension's initials. Set `icon` to a [Lucide](https://lucide.dev/icons) icon name:
+管理员会在 **扩展** 页面上以卡片形式看到每个扩展。如果没有 `icon`，卡片会显示扩展名称的首字母。请把 `icon` 设置为 [Lucide](https://lucide.dev/icons) 图标名称：
 
 ```json
 "icon": "notebook-pen"
 ```
 
-Or ship an image in the extension and give its path:
+或者在扩展中附带图片并提供其路径：
 
 ```json
 "icon": "icon.png"
 ```
 
-The image must be a PNG, JPEG, or WebP file of at most 512 KB and 2048 pixels on each side. Use a square image of at least 128 pixels. `p:extension:pack` includes it in the package wherever it is, and `p:extension:doctor` warns if the Panel cannot show it. See [Extension Icons](./reference.mdx#extension-icons) for the full rules.
+图片必须是 PNG、JPEG 或 WebP 文件，大小不超过 512 KB，每边不超过 2048 像素。请使用至少 128 像素的正方形图片。无论它在哪里，`p:extension:pack` 都会把它包含在软件包中；如果面板无法显示它，`p:extension:doctor` 会给出警告。完整规则请参见[扩展图标](./reference.mdx#extension-icons)。
 
-### Compatibility
+### 兼容性
 
-Declare the versions your extension supports with `requires.panel`, `requires.sdk`, and `requires.php`. Constraints use Composer syntax, such as `^2.0` or `>=8.3 <9.0`. The values above match the development Panel and its SDK.
+使用 `requires.panel`、`requires.sdk` 和 `requires.php` 声明你的扩展支持的版本。约束使用 Composer 语法，例如 `^2.0` 或 `>=8.3 <9.0`。上面的值与开发面板及其 SDK 相匹配。
 
-To depend on another extension, declare its ID and version constraint under `requires.extensions`:
+要依赖另一个扩展，请在 `requires.extensions` 下声明其 ID 和版本约束：
 
 ```json
 "requires": {
@@ -184,8 +184,8 @@ To depend on another extension, declare its ID and version constraint under `req
 }
 ```
 
-The required extension must be enabled before yours can be. The Panel loads dependencies first, rejects dependency cycles, and skips extensions with unmet requirements. If a dependency fails, its dependents do not load either.
+所需的扩展必须先于你的扩展启用。面板会先加载依赖项，拒绝依赖循环，并跳过未满足要求的扩展。如果某个依赖失败，其依赖者也不会被加载。
 
-The `$schema` entry enables manifest completion in editors that support JSON Schema. The Panel validates the manifest when the package is installed and enabled.
+`$schema` 条目可在支持 JSON Schema 的编辑器中启用清单补全。面板在安装和启用软件包时会验证清单。
 
 <ManifestChecker />

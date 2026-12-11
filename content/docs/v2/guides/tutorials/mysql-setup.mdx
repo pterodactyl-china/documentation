@@ -1,30 +1,30 @@
 ---
-title: Setting Up MySQL
-description: Create the Panel's database, and database hosts that give your servers their own databases.
+title: 配置 MySQL
+description: 创建面板的数据库，以及为服务器提供独立数据库的数据库主机。
 ---
 
-## Introduction
+## 简介
 
-The Panel uses MySQL or MariaDB in two ways:
+面板以两种方式使用 MySQL 或 MariaDB：
 
-- **The Panel's own database** stores users, servers, and settings. You create it once, when you install the Panel.
-- **Database hosts** are optional. They let the Panel create databases for game servers, such as for a Minecraft plugin.
+- **面板自身的数据库**存储用户、服务器和设置。它在安装面板时创建一次。
+- **数据库主机**是可选的。它们让面板为游戏服务器创建数据库，例如供 Minecraft 插件使用。
 
-This guide uses MariaDB, which the installation guides install. The SQL is the same for MySQL.
+本指南使用 MariaDB，安装指南安装的也是它。MySQL 的 SQL 与之相同。
 
-## Signing In to MariaDB
+## 登录 MariaDB
 
-Run the MariaDB client as root:
+以 root 身份运行 MariaDB 客户端：
 
 ```bash
 mariadb -u root
 ```
 
-On a new installation, the system's root user signs in without a password. If you set a root password, add `-p` and the client asks for it.
+在全新安装中，系统的 root 用户无需密码即可登录。如果你设置了 root 密码，请加上 `-p`，客户端会提示输入。
 
-## Creating the Panel's Database
+## 创建面板的数据库
 
-Create a database and a user for the Panel. Replace `yourPassword` with a strong, unique password:
+为面板创建数据库和用户。请把 `yourPassword` 替换为一个强度高且唯一的密码：
 
 ```sql
 CREATE USER 'pterodactyl'@'127.0.0.1' IDENTIFIED BY 'yourPassword';
@@ -32,66 +32,66 @@ CREATE DATABASE panel;
 GRANT ALL PRIVILEGES ON panel.* TO 'pterodactyl'@'127.0.0.1' WITH GRANT OPTION;
 ```
 
-The user can only sign in from `127.0.0.1`, the same machine. If the database runs on a different machine from the Panel, use the Panel's IP address instead.
+该用户只能从 `127.0.0.1`（即同一台机器）登录。如果数据库与面板不在同一台机器上运行，请改用面板的 IP 地址。
 
-If you followed [Getting Started](../../panel/getting-started.mdx#creating-the-database), you already ran these statements.
+如果你已按照[快速开始](../../panel/getting-started.mdx#creating-the-database)操作过，那么这些语句已经执行过了。
 
-## Creating a Database Host
+## 创建数据库主机
 
-A database host is a MariaDB server where the Panel creates databases for game servers. It can be the Panel's own MariaDB server or a separate one.
+数据库主机是面板为其游戏服务器创建数据库的 MariaDB 服务器。它可以是面板自己的 MariaDB 服务器，也可以是独立的服务器。
 
-### Creating a User for the Panel
+### 为面板创建用户
 
-The Panel needs a MariaDB user that can create databases and users. Do not reuse the Panel's own database user.
+面板需要一个能够创建数据库和用户的 MariaDB 用户。不要复用面板自身的数据库用户。
 
-MariaDB only lets a user sign in from the address it was created for, and the Panel connects from the Panel server's IP address. On the database host, sign in to MariaDB and run the statements below. Replace `203.0.113.10` with the Panel server's IP address and `yourPassword` with a strong, unique password:
+MariaDB 只允许用户从为其创建时指定的地址登录，而面板会从面板服务器的 IP 地址连接。请在数据库主机上登录 MariaDB 并运行以下语句。请把 `203.0.113.10` 替换为面板服务器的 IP 地址，把 `yourPassword` 替换为一个强度高且唯一的密码：
 
 ```sql
 CREATE USER 'pterodactyluser'@'203.0.113.10' IDENTIFIED BY 'yourPassword';
 GRANT ALL PRIVILEGES ON *.* TO 'pterodactyluser'@'203.0.113.10' WITH GRANT OPTION;
 ```
 
-Use the IP address even when the database runs on the Panel's machine. The Panel connects to the address you enter as **Host** below, and when that is the machine's own IP address, the connection comes from that address, not from `127.0.0.1`.
+即使数据库运行在面板所在的机器上，也要使用 IP 地址。面板会连接你在下方 **主机** 中输入的地址，而当该地址是机器自身的 IP 地址时，连接来自该地址，而不是 `127.0.0.1`。
 
-### Allowing Connections From Game Servers
+### 允许来自游戏服务器的连接
 
-Game servers connect from inside their containers, so MariaDB must accept connections from addresses other than `127.0.0.1`.
+游戏服务器从其容器内部连接，因此 MariaDB 必须接受来自 `127.0.0.1` 以外地址的连接。
 
-By default, MariaDB only listens on `127.0.0.1`. To listen on every address, create `/etc/mysql/mariadb.conf.d/99-pterodactyl.cnf`:
+默认情况下，MariaDB 只监听 `127.0.0.1`。要监听所有地址，请创建 `/etc/mysql/mariadb.conf.d/99-pterodactyl.cnf`：
 
 ```ini title="/etc/mysql/mariadb.conf.d/99-pterodactyl.cnf"
 [mysqld]
 bind-address=0.0.0.0
 ```
 
-Then restart MariaDB:
+然后重启 MariaDB：
 
 ```bash
 systemctl restart mariadb
 ```
 
-If you use a firewall, allow port `3306` only from addresses that need it, such as your nodes. Game servers on the database's machine connect through `172.18.0.1`.
+如果你使用防火墙，请仅对需要它的地址（例如你的节点）开放 `3306` 端口。数据库所在机器上的游戏服务器会通过 `172.18.0.1` 连接。
 
-### Adding the Host to the Panel
+### 在面板中添加主机
 
-Open **Admin → Database Hosts**, click **New Database Host**, and fill in:
+打开 **管理 → 数据库主机**，点击 **新建数据库主机**，然后填写：
 
-- **Name:** A name to identify the host.
-- **Host:** The MariaDB server's IP address, such as its public IP address. The Panel connects to this address and shows it to users as the address to connect to, so it must work for both.
-- **Port:** Usually `3306`.
-- **Linked Node:** Optional. Servers on this node use this host by default.
-- **Username** and **Password:** The user you created above.
+- **名称：** 用于标识该主机的名称。
+- **主机：** MariaDB 服务器的 IP 地址，例如其公网 IP 地址。面板会连接该地址，并向用户显示该地址作为连接地址，因此它必须对两者都可用。
+- **端口：** 通常为 `3306`。
+- **关联的节点：** 可选。该节点上的服务器默认使用此主机。
+- **用户名** 和 **密码：** 你在上面创建的用户。
 
-Click **Create Host**. The Panel tests the connection before it saves the host.
+点击 **创建主机**。面板会在保存主机之前测试连接。
 
-## Creating Databases for Servers
+## 为服务器创建数据库
 
-A server's owner creates databases on the server's **Databases** page, up to the server's **Database Limit**. The limit is `0` by default. Set it when you create the server, or later on the server's **Build** tab in the admin area.
+服务器所有者可在服务器的 **数据库** 页面上创建数据库，数量上限为服务器的 **数据库上限**。该限制默认为 `0`。你可以在创建服务器时设置，也可以在之后于管理区域中服务器的 **构建** 选项卡上设置。
 
-The Panel creates the database on the host linked to the server's node, or on any host if none is linked. To stop the Panel from choosing a host that is not linked to the node, set this in your `.env` file:
+面板会在与服务器节点关联的主机上创建数据库，如果没有关联主机，则在任意主机上创建。要阻止面板选择与节点未关联的主机，请在 `.env` 文件中设置：
 
 ```bash
 PTERODACTYL_CLIENT_DATABASES_ALLOW_RANDOM=false
 ```
 
-Administrators can also create databases for a server, and choose the host, on the server's **Database** tab in the admin area.
+管理员也可以在管理区域中服务器的 **数据库** 选项卡上为服务器创建数据库，并选择主机。

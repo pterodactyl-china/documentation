@@ -1,6 +1,7 @@
 {
-  "title": "Panel Installation",
+  "title": "面板安装",
   "pages": [
+    "bt-panel",
     "debian",
     "centos7",
     "centos8"

@@ -1,148 +1,148 @@
 ---
-title: Troubleshooting
-description: Find and fix common problems with the Panel and Wings.
+title: 故障排查
+description: 查找并修复面板和 Wings 的常见问题。
 ---
 
-## Matching an Error
+## 匹配错误
 
-Paste an error message or log line below. If it matches a known problem, you see the cause and the fix. Every problem it knows is also covered on this page or the page it links to.
+在下方粘贴错误信息或日志行。如果它与已知问题匹配，你会看到原因和解决方法。它已知的每个问题也会在本页或其链接的页面中介绍。
 
 <TroubleshootingMatcher />
 
-## Reading Error Logs
+## 阅读错误日志 [#reading-error-logs]
 
-When the Panel shows an unexpected error, check its log first. To show the last 100 lines of today's log, run:
+当面板显示意外错误时，请先检查其日志。要显示今天日志的最后 100 行，请运行：
 
 ```bash
 tail -n 100 /var/www/pterodactyl/storage/logs/laravel-$(date +%F).log
 ```
 
-For Wings, read its service log on the node:
+对于 Wings，请在节点上阅读其服务日志：
 
 ```bash
 journalctl -u wings -n 100 --no-pager
 ```
 
-To collect the details support usually asks for, such as versions, main configuration values, and recent log lines, run `wings diagnostics` on the node. It asks whether to include your Panel's address and the logs, and whether to review the report before upload. Answer yes to the review so you can check it first.
+要收集支持人员通常会索取的详细信息，例如版本、主要配置值和最近的日志行，请在节点上运行 `wings diagnostics`。它会询问是否包含面板地址和日志，以及是否在上传前审阅报告。请对审阅回答是，以便你先检查一遍。
 
-### Finding the Error
+### 定位错误
 
-Each error in the Panel's log starts with a line that has the date and time in brackets, followed by a long stack trace. The dated line describes the problem, for example:
+面板日志中的每个错误都以一行带方括号日期和时间的内容开头，其后是长长的堆栈跟踪。带日期的那一行描述了问题，例如：
 
 ```text
 [2026-09-29 10:15:02] production.ERROR: file_put_contents(/var/www/pterodactyl/storage/framework/views/...): Failed to open stream: Permission denied
 ```
 
-Here the web server cannot write to `storage`, which usually means wrong file permissions. You can ignore the stack trace below the line.
+这里 Web 服务器无法写入 `storage`，通常意味着文件权限有误。你可以忽略该行下方的堆栈跟踪。
 
-To show only these lines, without stack traces, run:
+要只显示这些行而不显示堆栈跟踪，请运行：
 
 ```bash
 tail -n 1000 /var/www/pterodactyl/storage/logs/laravel-$(date +%F).log | grep "\[$(date +%Y)"
 ```
 
-Include these lines when you ask for help. Remove any passwords or keys first.
+在寻求帮助时请附上这些行。请先移除任何密码或密钥。
 
-## The Panel Shows a Blank Page
+## 面板显示空白页面
 
-If the Panel loads a blank page, open your browser's developer console to see the error.
+如果面板加载出空白页面，请打开浏览器的开发者控制台查看错误。
 
-An extension can stop pages from loading. To check, set `PTERODACTYL_EXTENSIONS_ENABLED=false` in `.env`, run `php artisan config:clear`, and reload. If the Panel works again, find the faulty extension with `php artisan p:extension:list` and disable it with `php artisan p:extension:disable`. See [Extensions](../extensions/index.mdx#troubleshooting).
+扩展可能导致页面无法加载。要检查这一点，请在 `.env` 中设置 `PTERODACTYL_EXTENSIONS_ENABLED=false`，运行 `php artisan config:clear`，然后刷新。如果面板恢复正常，请用 `php artisan p:extension:list` 找出有问题的扩展，并用 `php artisan p:extension:disable` 将其禁用。参见[扩展](../extensions/index.mdx#troubleshooting)。
 
-If the log says `The Vite manifest has not been generated yet`, the frontend has not been built. See [Building From Source](./requirements.mdx#building-from-source).
+如果日志显示 `The Vite manifest has not been generated yet`，说明前端尚未构建。参见[从源代码构建](./requirements.mdx#building-from-source)。
 
 ## 502 Bad Gateway
 
-NGINX and Caddy pass PHP requests to PHP-FPM through a socket, such as `/run/php/php8.3-fpm.sock`. A `502 Bad Gateway` means that socket does not exist: PHP-FPM is stopped, or your web server configuration names a PHP version that is not installed. This often follows a PHP upgrade.
+NGINX 和 Caddy 通过套接字把 PHP 请求传递给 PHP-FPM，例如 `/run/php/php8.3-fpm.sock`。`502 Bad Gateway` 意味着该套接字不存在：PHP-FPM 已停止，或者你的 Web 服务器配置指定的 PHP 版本尚未安装。这通常发生在 PHP 升级之后。
 
 ```bash
 systemctl status php8.3-fpm
 ls /run/php/
 ```
 
-Make sure your web server configuration names a socket that `ls` shows, then reload the web server. See [Updating the Web Server](../guides/configuration/php-upgrade.mdx#updating-the-web-server).
+请确认你的 Web 服务器配置指定的套接字出现在 `ls` 的输出中，然后重新加载 Web 服务器。参见[更新 Web 服务器](../guides/configuration/php-upgrade.mdx#updating-the-web-server)。
 
-## Sign-In Fails With a CSRF or 419 Error
+## 登录失败，出现 CSRF 或 419 错误
 
-If signing in fails with `CSRF token mismatch.` or `419 Page Expired`, your browser is not sending the session cookie back. Usually `APP_URL` in `.env` does not match the address you open the Panel at:
+如果登录失败并出现 `CSRF token mismatch.` 或 `419 Page Expired`，说明你的浏览器没有把会话 Cookie 发送回来。通常是 `.env` 中的 `APP_URL` 与你打开面板所用的地址不一致：
 
-- If `APP_URL` starts with `https://`, `php artisan p:environment:setup` sets `SESSION_SECURE_COOKIE=true`. Browsers then send the cookie only over HTTPS, so signing in over plain HTTP always fails.
-- The Panel treats only requests from the host in `APP_URL` as signed-in browser requests. A different domain or IP address does not work.
+- 如果 `APP_URL` 以 `https://` 开头，`php artisan p:environment:setup` 会设置 `SESSION_SECURE_COOKIE=true`。此时浏览器只通过 HTTPS 发送该 Cookie，因此通过纯 HTTP 登录总会失败。
+- 面板只把来自 `APP_URL` 中主机的请求视为已登录的浏览器请求。使用其他域名或 IP 地址均无效。
 
-Set `APP_URL` to the exact address you use, then clear the configuration cache:
+请把 `APP_URL` 设置为你要使用的确切地址，然后清除配置缓存：
 
 ```bash
 php artisan config:clear
 ```
 
-Behind a reverse proxy or Cloudflare, also set `TRUSTED_PROXIES`, as described in [Reverse Proxies](./additional-configuration.mdx#reverse-proxies).
+在反向代理或 Cloudflare 之后，还需要设置 `TRUSTED_PROXIES`，如[反向代理](./additional-configuration.mdx#reverse-proxies)中所述。
 
-## Cannot Connect to a Server
+## 无法连接到服务器
 
-### Basic Checks
+### 基础检查
 
-- **Wings is running.** Check it with `systemctl status wings`.
-- **The browser shows no errors.** Open the developer console and look for red errors.
-- **The node's configuration matches.** Wings' `/etc/pterodactyl/config.yml` must match the node's **Configuration** tab under **Admin → Nodes**.
-- **The firewall allows Wings' ports.** Wings uses `8080` (or the node's **Daemon Port**) for its API, and `2022` for SFTP.
-- **No ad blocker is blocking the Panel or Wings.**
-- **The Panel can reach Wings.** On the Panel's server, run `curl https://node.example.com:8080` with your node's domain.
-- **The Panel and Wings use the same scheme.** If the Panel uses HTTPS, Wings must too.
-- **Certificates are valid.** If Wings uses HTTPS, check that its certificate has not expired.
+- **Wings 正在运行。** 使用 `systemctl status wings` 检查它。
+- **浏览器没有报错。** 打开开发者控制台，查找红色错误。
+- **节点配置一致。** Wings 的 `/etc/pterodactyl/config.yml` 必须与 **管理 → 节点** 下该节点的 **配置** 选项卡一致。
+- **防火墙允许 Wings 的端口。** Wings 使用 `8080`（或节点的 **守护进程端口**）作为其 API 端口，使用 `2022` 作为 SFTP 端口。
+- **没有广告拦截器拦截面板或 Wings。**
+- **面板能够访问 Wings。** 在面板服务器上，使用节点的域名运行 `curl https://node.example.com:8080`。
+- **面板和 Wings 使用相同的协议。** 如果面板使用 HTTPS，Wings 也必须如此。
+- **证书有效。** 如果 Wings 使用 HTTPS，请确认其证书尚未过期。
 
-`Could not establish a connection to the machine running this server` means Wings did not answer at all. `There was an error while communicating with the machine running this server` means Wings answered with an error; find the message's `request_id` in the Wings log.
+`Could not establish a connection to the machine running this server` 表示 Wings 完全没有响应。`There was an error while communicating with the machine running this server` 表示 Wings 返回了错误；请在 Wings 日志中查找该消息的 `request_id`。
 
-### Advanced Checks
+### 进阶检查
 
-- **Run Wings in debug mode.** Stop Wings and run `wings --debug` to see its errors. For help, ask on [Discord](https://discord.gg/pterodactyl).
-- **Check DNS.** Use `dig` or `nslookup` to confirm your domains point to the right addresses.
-- **Check Cloudflare.** Turn off Cloudflare's proxy (the orange cloud) for your Wings domain.
-- **Check NAT.** If Wings is behind a firewall, such as pfSense, forward the correct ports to it.
-- **Add host entries.** When the Panel and Wings share a server, an `/etc/hosts` entry pointing the Panel's domain at the server can help.
+- **以调试模式运行 Wings。** 停止 Wings 并运行 `wings --debug` 查看其错误。如需帮助，请在 [Discord](https://discord.gg/pterodactyl) 上提问。Discord 在中国大陆通常无法直接访问，也可以到[翼龙中国社区](https://bbs.pterodactyl.top/)或 [QQ 频道](https://pd.qq.com/s/6zt1zz145)求助。
+- **检查 DNS。** 使用 `dig` 或 `nslookup` 确认你的域名指向正确的地址。
+- **检查 Cloudflare。** 为你的 Wings 域名关闭 Cloudflare 代理（橙色云朵）。
+- **检查 NAT。** 如果 Wings 位于防火墙（例如 pfSense）之后，请把正确的端口转发给它。
+- **添加主机条目。** 当面板和 Wings 共用一台服务器时，在 `/etc/hosts` 中添加一条将面板域名指向该服务器的条目会有所帮助。
 
-## The Console Does Not Connect
+## 控制台无法连接
 
-The console does not go through the Panel. Your browser connects straight to Wings, at the node's FQDN and Daemon Port. If the console stays disconnected or shows "Server connection failed", check:
+控制台不经过面板。你的浏览器直接连接到 Wings，使用节点的 FQDN 和守护进程端口。如果控制台一直处于断开状态或显示“Server connection failed”，请检查：
 
-- **The scheme.** If the Panel uses HTTPS, the node must use SSL too. Browsers block insecure connections from a secure page.
-- **The certificate.** Open `https://<node FQDN>:8080` in your browser. Any certificate warning there also breaks the console.
-- **The origin.** Wings only accepts console connections from pages at the `remote` address in its `config.yml`. It must match your browser's address bar exactly, including `https://`, with no trailing slash. List any other Panel addresses under `allowed_origins`. See [Panel Connection](../wings/configuration.mdx#panel-connection).
+- **协议。** 如果面板使用 HTTPS，节点也必须使用 SSL。浏览器会阻止从安全页面发起的不安全连接。
+- **证书。** 在浏览器中打开 `https://<node FQDN>:8080`。那里出现的任何证书警告也会导致控制台中断。
+- **来源。** Wings 只接受来自其 `config.yml` 中 `remote` 地址页面的控制台连接。该地址必须与浏览器地址栏完全一致，包括 `https://`，且末尾不带斜杠。其他面板地址请列在 `allowed_origins` 下。参见[面板连接](../wings/configuration.mdx#panel-connection)。
 
-"Server connection rejected" means Wings and the Panel disagree on the node's token. Run the auto-deploy command from the node's **Configuration** tab again with `--override`, and restart Wings.
+“Server connection rejected” 表示 Wings 和面板对节点令牌的认知不一致。请再次从节点的 **配置** 选项卡运行自动部署命令并加上 `--override`，然后重启 Wings。
 
-## SFTP Login Fails
+## SFTP 登录失败
 
-- **Use the right username:** your Panel username, a period, and the server's 8-character ID, such as `admin.1a2b3c4d`. Copy it from **SFTP Details** on the server's **Settings** page.
-- **Use the right port.** Wings' SFTP server listens on `2022` by default, not `22`.
-- **Use your Panel password**, or an SSH key you added to your account.
-- **Subusers need the SFTP permission.** The server's owner and administrators always have it.
-- **Wait after repeated failures.** Wings and the Panel rate-limit login attempts.
+- **使用正确的用户名：** 你的面板用户名、一个英文句点，以及服务器的 8 位 ID，例如 `admin.1a2b3c4d`。请在服务器 **设置** 页面的 **SFTP 详情** 中复制它。
+- **使用正确的端口。** Wings 的 SFTP 服务器默认监听 `2022`，而不是 `22`。
+- **使用你的面板密码**，或你添加到账户中的 SSH 密钥。
+- **子用户需要 SFTP 权限。** 服务器所有者和管理员始终拥有该权限。
+- **多次失败后请等待。** Wings 和面板都会对登录尝试进行速率限制。
 
-On the node, `journalctl -u wings` shows why Wings refused a login, for example `failed to validate user credentials (invalid format)` for a badly formatted username.
+在节点上，`journalctl -u wings` 会显示 Wings 拒绝登录的原因，例如用户名格式不正确时会显示 `failed to validate user credentials (invalid format)`。
 
-## Wings Does Not Start
+## Wings 无法启动
 
-Run `journalctl -u wings -n 50 --no-pager`, or stop the service and run `wings --debug`. Look for the last error before Wings exits:
+运行 `journalctl -u wings -n 50 --no-pager`，或停止服务并运行 `wings --debug`。查找 Wings 退出前的最后一个错误：
 
-- **`Configuration File Not Found`:** `/etc/pterodactyl/config.yml` does not exist. See [Configuring Wings](../wings/installing.mdx#configuring-wings).
-- **`failed to configure HTTPS server`:** SSL is on, but the certificate or key file is missing. See [Creating SSL Certificates](../guides/tutorials/ssl-certificates.mdx).
-- **`address already in use`:** another program uses Wings' API or SFTP port.
-- **`failed to configure docker environment`:** Docker is not running. Start it with `systemctl enable --now docker`.
-- **`failed to load server configurations`:** Wings could not get its servers from the Panel. If the error ends in `(HTTP/403)`, the node's token does not match; run the auto-deploy command again with `--override`. Otherwise, check that `remote` is reachable from the node.
+- **`Configuration File Not Found`：** `/etc/pterodactyl/config.yml` 不存在。参见[配置 Wings](../wings/installing.mdx#configuring-wings)。
+- **`failed to configure HTTPS server`：** SSL 已开启，但证书或密钥文件缺失。参见[创建 SSL 证书](../guides/tutorials/ssl-certificates.mdx)。
+- **`address already in use`：** 另一个程序占用了 Wings 的 API 或 SFTP 端口。
+- **`failed to configure docker environment`：** Docker 未运行。使用 `systemctl enable --now docker` 启动它。
+- **`failed to load server configurations`：** Wings 无法从面板获取其服务器。如果错误以 `(HTTP/403)` 结尾，说明节点的令牌不匹配；请再次运行自动部署命令并加上 `--override`。否则，请确认可以从节点访问 `remote`。
 
-## Invalid MAC Exception
+## Invalid MAC 异常
 
 <Callout type="warn">
-This error only happens when `APP_KEY` does not match the key that encrypted the data, usually because a database backup was restored into a new installation without the original `.env` file. **Always restore the `.env` file together with the database.**
+此错误只在 `APP_KEY` 与加密数据所用的密钥不一致时发生，通常是因为把数据库备份恢复到了新安装中却没有原 `.env` 文件。**请始终把 `.env` 文件与数据库一起恢复。**
 </Callout>
 
-The log shows it as an invalid MAC when decrypting. The only fix is to restore the original `APP_KEY` in `.env`. If that key is lost, the encrypted data cannot be recovered.
+日志会把它显示为解密时的无效 MAC。唯一的解决办法是在 `.env` 中恢复原始的 `APP_KEY`。如果该密钥已丢失，则加密数据无法恢复。
 
-## Servers Have No Internet Access
+## 服务器无法访问互联网 [#servers-have-no-internet-access]
 
-This is usually DNS. By default, Wings gives containers the DNS servers `1.1.1.1` and `1.0.0.1`, which some hosts block.
+这通常是 DNS 问题。默认情况下，Wings 为容器分配 DNS 服务器 `1.1.1.1` 和 `1.0.0.1`，而某些主机屏蔽了它们。
 
-To find your host's DNS servers, try:
+要查找你主机的 DNS 服务器，请尝试：
 
 ```bash
 # NetworkManager
@@ -152,17 +152,17 @@ nmcli -g ip4.dns,ip6.dns dev show
 resolvectl status
 ```
 
-Or look in `/etc/resolv.conf` or `/etc/network/interfaces`.
+或者查看 `/etc/resolv.conf` 或 `/etc/network/interfaces`。
 
-Replace `1.1.1.1` and `1.0.0.1` under `docker.network.dns` in Wings' `/etc/pterodactyl/config.yml` with your host's servers. Restart Wings, then restart the server so its container uses the new servers.
+请把 Wings 的 `/etc/pterodactyl/config.yml` 中 `docker.network.dns` 下的 `1.1.1.1` 和 `1.0.0.1` 替换为你主机的 DNS 服务器。重启 Wings，然后重启服务器，使其容器使用新的 DNS 服务器。
 
-## Schedules Do Not Run
+## 计划任务未运行
 
-- **Check the queue worker's log** with `journalctl -xeu pteroq`, and restart it with `systemctl restart pteroq`.
-- **Clear the scheduler's cache** with `php /var/www/pterodactyl/artisan schedule:clear-cache`.
-- **Check the cron entry.** Run `crontab -l` as root and confirm the scheduler line from [Getting Started](./getting-started.mdx#scheduler) is there.
-- **Check PHP.** Compare `php -v` with the [requirements](./requirements.mdx).
-- **Test the schedule on its own.** Make its first task something visible in the console, such as `say test` on a Minecraft server, to tell whether the schedule or its tasks are the problem.
-- **Check the time zones.** Schedules at the wrong time usually mean mismatched time zones. Compare the system's (`timedatectl`), the Panel's (`APP_TIMEZONE` in `.env`), and Wings' (`timezone` in `config.yml`).
-- **Check the database and Redis.** Run `systemctl status mariadb` and `systemctl status redis-server`. If either is stopped, check its log with `journalctl -xeu`.
-- **Check the Panel's log**, as described in [Reading Error Logs](#reading-error-logs).
+- **检查队列工作进程的日志**（`journalctl -xeu pteroq`），并用 `systemctl restart pteroq` 重启它。
+- **清除调度器的缓存**（`php /var/www/pterodactyl/artisan schedule:clear-cache`）。
+- **检查 cron 条目。** 以 root 身份运行 `crontab -l`，确认[快速开始](./getting-started.mdx#scheduler)中的调度器行存在。
+- **检查 PHP。** 将 `php -v` 与[环境要求](./requirements.mdx)进行对比。
+- **单独测试该计划任务。** 把它的第一个任务设为控制台中可见的内容，例如在 Minecraft 服务器上执行 `say test`，以判断是计划任务本身还是其任务出了问题。
+- **检查时区。** 计划任务在错误的时间运行通常意味着时区不一致。请对比系统的（`timedatectl`）、面板的（`.env` 中的 `APP_TIMEZONE`）以及 Wings 的（`config.yml` 中的 `timezone`）。
+- **检查数据库和 Redis。** 运行 `systemctl status mariadb` 和 `systemctl status redis-server`。如果其中之一已停止，请用 `journalctl -xeu` 检查其日志。
+- **检查面板日志**，如[阅读错误日志](#reading-error-logs)中所述。

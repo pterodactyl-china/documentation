@@ -1,26 +1,26 @@
 ---
-title: Creating a Custom Image
-description: Build your own Docker image for an egg, when the official images do not fit.
+title: 创建自定义镜像
+description: 当官方镜像无法满足需求时，为 egg 构建你自己的 Docker 镜像。
 ---
 
-## Introduction
+## 简介
 
-If none of the [official images](./egg-docker-images.mdx) has what your server needs, build your own. This guide builds a small Debian-based image the same way the official images are built.
+如果没有一个[官方镜像](./egg-docker-images.mdx)包含你的服务器所需的内容，请自行构建。本指南按照官方镜像的构建方式构建一个精简的 Debian 镜像。
 
-You need Docker on the build machine, either a node or your own computer.
+你需要在构建机器上安装 Docker，可以是节点或你自己的电脑。
 
-## How Wings Runs an Image
+## Wings 如何运行镜像
 
-The image must work with how Wings runs containers:
+镜像必须与 Wings 运行容器的方式相兼容：
 
-- **The server's files are at `/home/container`.** Wings mounts the server's directory there. Set the image's working directory to `/home/container`.
-- **The server does not run as root.** Wings runs the container as its `pterodactyl` system user, whose user ID differs between nodes. Do not rely on root, or on a specific user name or ID.
-- **The startup command is in the `STARTUP` variable.** Wings does not run the command itself. It passes it in the `STARTUP` environment variable, with the egg's variables still written as `{{NAME}}`. The entrypoint must expand and run it.
-- **The stop command `^C` goes to the main process.** If the entrypoint starts the server with `exec`, the server receives the signal and can shut down cleanly.
+- **服务器文件位于 `/home/container`。** Wings 会把服务器的目录挂载到那里。请把镜像的工作目录设置为 `/home/container`。
+- **服务器不以 root 身份运行。** Wings 会以其 `pterodactyl` 系统用户运行容器，该用户 ID 在不同节点上有所不同。不要依赖 root，也不要依赖特定的用户名或 ID。
+- **启动命令位于 `STARTUP` 变量中。** Wings 不直接运行该命令，而是通过 `STARTUP` 环境变量传递它，其中 egg 的变量仍写为 `{{NAME}}`。入口脚本必须展开并运行它。
+- **停止命令 `^C` 会发送给主进程。** 如果入口脚本使用 `exec` 启动服务器，服务器会收到该信号并能够正常关闭。
 
-## The Dockerfile
+## Dockerfile
 
-Create a directory for the image containing a `Dockerfile`:
+为镜像创建一个包含 `Dockerfile` 的目录：
 
 ```dockerfile title="Dockerfile"
 FROM --platform=$TARGETOS/$TARGETARCH debian:bookworm-slim
@@ -38,11 +38,11 @@ COPY --chmod=755 ./entrypoint.sh /entrypoint.sh
 CMD ["/bin/bash", "/entrypoint.sh"]
 ```
 
-Install everything the server needs to run in the `RUN` step. The `container` user and the `USER` and `HOME` variables give programs a normal home directory.
+请在 `RUN` 步骤中安装服务器运行所需的一切。`container` 用户以及 `USER` 和 `HOME` 变量为程序提供正常的家目录。
 
-## The Entrypoint
+## 入口脚本
 
-Next to the `Dockerfile`, create `entrypoint.sh`:
+在 `Dockerfile` 旁边创建 `entrypoint.sh`：
 
 ```bash title="entrypoint.sh"
 #!/bin/bash
@@ -63,17 +63,17 @@ printf "\033[1m\033[33mcontainer@pterodactyl~ \033[0m%s\n" "$PARSED"
 exec env ${PARSED}
 ```
 
-Like the official images, the last line runs the command directly, not through a shell, so `&&` and `|` do not work in the startup command. If an egg needs them, change the last line to `exec bash -c "${PARSED}"`.
+与官方镜像一样，最后一行直接运行命令而不通过 shell，因此启动命令中的 `&&` 和 `|` 不起作用。如果某个 egg 需要它们，请把最后一行改为 `exec bash -c "${PARSED}"`。
 
-## Building the Image
+## 构建镜像
 
-Build and tag the image. To use it on other nodes, push it to a registry such as the GitHub Container Registry:
+构建并标记镜像。要在其他节点上使用它，请将其推送到镜像仓库，例如 GitHub Container Registry：
 
 ```bash
 docker build -t ghcr.io/your-name/my-image:latest .
 docker push ghcr.io/your-name/my-image:latest
 ```
 
-Then add `ghcr.io/your-name/my-image:latest` to the egg's **Docker Images**.
+然后把 `ghcr.io/your-name/my-image:latest` 添加到 egg 的 **Docker 镜像**。
 
-To test on one node without a registry, build the image on that node and prefix its name with `~`, such as `~my-image:latest`. Wings then uses the local image instead of pulling it. See [Local Images](./egg-docker-images.mdx#local-images).
+要在没有镜像仓库的情况下在一个节点上测试，请在该节点上构建镜像并在其名称前加上 `~`，例如 `~my-image:latest`。这样 Wings 会使用本地镜像而不是拉取它。参见[本地镜像](./egg-docker-images.mdx#local-images)。

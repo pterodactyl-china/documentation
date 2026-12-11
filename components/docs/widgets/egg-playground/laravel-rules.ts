@@ -391,24 +391,24 @@ function isUrl(value: string | null, protocols: Array<string | null>): boolean {
  * ------------------------------------------------------------------ */
 
 const MESSAGES: Record<string, string> = {
-  Required: 'The value field is required.',
-  Filled: 'The value field is required.',
-  String: 'The value must be a string.',
-  Integer: 'The value must be an integer.',
-  Numeric: 'The value must be a number.',
-  Boolean: 'The value field must be true or false.',
-  In: 'The selected value is invalid.',
-  NotIn: 'The selected value is invalid.',
-  Regex: 'The value format is invalid.',
-  NotRegex: 'The value field format is invalid.',
-  AlphaDash: 'The value may only contain letters, numbers, and dashes.',
-  AlphaNum: 'The value may only contain letters and numbers.',
-  Alpha: 'The value may only contain letters.',
-  Lowercase: 'The value field must be lowercase.',
-  Uppercase: 'The value field must be uppercase.',
-  Url: 'The value format is invalid.',
-  Accepted: 'The value must be accepted.',
-  Declined: 'The value field must be declined.',
+  Required: '该值不能为空。',
+  Filled: '该值不能为空。',
+  String: '该值必须是字符串。',
+  Integer: '该值必须是整数。',
+  Numeric: '该值必须是数字。',
+  Boolean: '该值必须为 true 或 false。',
+  In: '选中的值无效。',
+  NotIn: '选中的值无效。',
+  Regex: '值的格式无效。',
+  NotRegex: '值的格式无效。',
+  AlphaDash: '该值只能包含字母、数字和短横线。',
+  AlphaNum: '该值只能包含字母和数字。',
+  Alpha: '该值只能包含字母。',
+  Lowercase: '该值必须为小写。',
+  Uppercase: '该值必须为大写。',
+  Url: '值的格式无效。',
+  Accepted: '必须接受该值。',
+  Declined: '必须拒绝该值。',
 };
 
 const EMULATED = [
@@ -429,29 +429,29 @@ function message(rule: ParsedRule, numeric: boolean): string {
   if (name !== rule.name) return `validation.${rule.name.replace(/(.)(?=[A-Z])/gu, '$1_').toLowerCase()}`;
   switch (name) {
     case 'Min':
-      return numeric ? `The value must be at least ${p[0]}.` : `The value must be at least ${p[0]} characters.`;
+      return numeric ? `该值必须至少为 ${p[0]}。` : `该值必须至少为 ${p[0]} 个字符。`;
     case 'Max':
-      return numeric ? `The value may not be greater than ${p[0]}.` : `The value may not be greater than ${p[0]} characters.`;
+      return numeric ? `该值不得大于 ${p[0]}。` : `该值不得大于 ${p[0]} 个字符。`;
     case 'Between':
-      return numeric ? `The value must be between ${p[0]} and ${p[1]}.` : `The value must be between ${p[0]} and ${p[1]} characters.`;
+      return numeric ? `该值必须介于 ${p[0]} 和 ${p[1]} 之间。` : `该值必须介于 ${p[0]} 和 ${p[1]} 个字符之间。`;
     case 'Size':
-      return numeric ? `The value must be ${p[0]}.` : `The value must be ${p[0]} characters.`;
+      return numeric ? `该值必须为 ${p[0]}。` : `该值必须为 ${p[0]} 个字符。`;
     case 'Digits':
-      return `The value must be ${p[0]} digits.`;
+      return `该值必须为 ${p[0]} 位数字。`;
     case 'DigitsBetween':
-      return `The value must be between ${p[0]} and ${p[1]} digits.`;
+      return `该值必须介于 ${p[0]} 和 ${p[1]} 位数字之间。`;
     case 'StartsWith':
-      return `The value field must start with one of the following: ${p.join(', ')}.`;
+      return `该值必须以以下之一开头：${p.join('、')}。`;
     case 'EndsWith':
-      return `The value field must end with one of the following: ${p.join(', ')}.`;
+      return `该值必须以以下之一结尾：${p.join('、')}。`;
     default:
-      return MESSAGES[name] ?? 'The value is invalid.';
+      return MESSAGES[name] ?? '该值无效。';
   }
 }
 
 function requireParams(rule: ParsedRule, count: number) {
   if (rule.params.length < count) {
-    throw new RuleError(`Validation rule ${canonical(rule.name).replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase()} requires at least ${count} parameters.`);
+    throw new RuleError(`Validation 规则 ${canonical(rule.name).replace(/([a-z])([A-Z])/g, '$1_$2').toLowerCase()} 至少需要 ${count} 个参数。`);
   }
 }
 
@@ -569,7 +569,7 @@ export function validateVariable(rules: string, input: string): ValidationResult
     if (rule.name === '') continue;
 
     if (!rule.known) {
-      results.push({ raw: rule.raw, state: 'unknown', detail: 'Not a Laravel rule. The Panel refuses to save a rule set that contains it.' });
+      results.push({ raw: rule.raw, state: 'unknown', detail: '不是 Laravel 规则。Panel 会拒绝保存包含它的规则集。' });
       continue;
     }
     if (stopped) {
@@ -579,7 +579,7 @@ export function validateVariable(rules: string, input: string): ValidationResult
 
     const implicit = IMPLICIT.has(rule.name);
     if (value === null && hasNullable && !implicit) {
-      results.push({ raw: rule.raw, state: 'skipped', detail: 'Skipped: the value is empty and the rules include nullable.' });
+      results.push({ raw: rule.raw, state: 'skipped', detail: '已跳过：值为空，且规则中包含 nullable。' });
       continue;
     }
 
@@ -591,7 +591,7 @@ export function validateVariable(rules: string, input: string): ValidationResult
           state: 'pass',
           detail:
             sizeRule && !hasNumeric && value !== null && isNumeric(value)
-              ? `Counts characters (${mbStrlen(value)}), not the number, because the rules have no integer or numeric rule.`
+              ? `按字符数计算（${mbStrlen(value)}），而不是按数字，因为规则中没有 integer 或 numeric。`
               : undefined,
         });
       } else {
@@ -601,19 +601,19 @@ export function validateVariable(rules: string, input: string): ValidationResult
     } catch (error) {
       if (error instanceof RuleError) {
         failed.push(rule.name);
-        results.push({ raw: rule.raw, state: 'error', detail: `The Panel errors on this rule: ${error.message}` });
-        stopped = 'Skipped: the Panel stops at the error above.';
+        results.push({ raw: rule.raw, state: 'error', detail: `Panel 在此规则上出错：${error.message}` });
+        stopped = '已跳过：Panel 在上面的错误处停止。';
         continue;
       } else if (error instanceof NotEmulated) {
         uncertain = true;
-        results.push({ raw: rule.raw, state: 'panel', detail: 'Checked by the Panel. This page does not emulate it.' });
+        results.push({ raw: rule.raw, state: 'panel', detail: '由 Panel 检查。此页面不会模拟它。' });
       } else {
         throw error;
       }
     }
 
-    if (hasBail && failed.length > 0) stopped = 'Skipped: bail stops at the first failure.';
-    else if (failed.some((name) => IMPLICIT.has(name))) stopped = `Skipped: ${failed.find((name) => IMPLICIT.has(name))!.toLowerCase()} already failed.`;
+    if (hasBail && failed.length > 0) stopped = '已跳过：bail 在第一次失败处停止。';
+    else if (failed.some((name) => IMPLICIT.has(name))) stopped = `已跳过：${failed.find((name) => IMPLICIT.has(name))!.toLowerCase()} 已失败。`;
   }
 
   const passes = results.every((r) => r.state === 'pass' || r.state === 'skipped' || r.state === 'panel');

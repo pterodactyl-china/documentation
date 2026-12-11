@@ -1,71 +1,71 @@
 ---
-title: Upgrading From 1.x
-description: Upgrade a native 1.x Panel installation to Pterodactyl 2.0.
+title: 从 1.x 升级
+description: 将原生的 1.x 面板安装升级到 Pterodactyl 2.0。
 ---
 
-<Callout type="warn" title="Test the upgrade first">
-Try the upgrade on a copy of your Panel first; see [Testing the Upgrade](./testing-the-upgrade.mdx).
+<Callout type="warn" title="先测试升级">
+请先在你的面板副本上尝试升级；参见[测试升级](./testing-the-upgrade.mdx)。
 </Callout>
 
-## Introduction
+## 简介
 
-This guide upgrades a native 1.x Panel, installed with the [1.x installation guide](/v1/panel/getting-started), to 2.0. First read [Changes From 1.x](./changes-from-v1.mdx) to see which changes affect your Panel.
+本指南将使用 [1.x 安装指南](/v1/panel/getting-started)安装的原生 1.x 面板升级到 2.0。请先阅读 [1.x 以来的变化](./changes-from-v1.mdx)，了解哪些变更会影响你的面板。
 
-You install 2.0 in a new directory next to 1.x, migrate the database, then swap the directories. Your 1.x files stay unchanged, so you can switch back if something goes wrong. Game servers keep running; only the Panel goes offline.
+你会把 2.0 安装到 1.x 旁边的新目录中，迁移数据库，然后交换两个目录。你的 1.x 文件保持不变，因此如果出现问题你可以切换回去。游戏服务器会继续运行；只有面板会离线。
 
-Enter your install directory, PHP version, and web server below to fill them into the commands on this page.
+在下方输入你的安装目录、PHP 版本和 Web 服务器，以便填入本页的命令中。
 
 <SetupPanel fields={['path', 'php', 'webserver']} />
 
 <UpgradeChecklist />
 
-## Upgrading Using AI
+## 使用 AI 升级
 
-An AI assistant is a tool you can choose to use, at your own risk. If you do, give it this guide: click **Copy Markdown** at the top of this page, or point it at `https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1.md`. [Using AI With Pterodactyl](../project/using-ai.mdx) has an upgrade prompt.
+AI 助手是你可以选择使用的工具，风险自负。如果你使用它，请给它这份指南：点击本页顶部的 **复制 Markdown**，或让它访问 `https://docs.pterodactyl.top/v2/upgrading/upgrading-from-v1.md`。[在 Pterodactyl 中使用 AI](../project/using-ai.mdx)提供了一个升级提示词。
 
-You are responsible for every command you run, whoever suggested it. Check each one against this page, keep your backups, and try the upgrade on a copy first. If something breaks, the community can help with the steps on this page, not with what an assistant told you to do.
+无论命令是谁建议的，你都要对执行的每条命令负责。请逐条对照本页核查，保留备份，并先在副本上尝试升级。如果出现问题，社区可以帮助你解决本页中的步骤，但无法帮助你处理助手让你做的事情。
 
-## Before You Upgrade
+## 升级之前
 
-### Update to the Latest 1.x Release
+### 更新到最新的 1.x 发行版 [#update-to-the-latest-1x-release]
 
-You need Panel 1.12.0 or newer. We recommend updating to the latest 1.x release first with the [1.x update guide](/v1/panel/updating).
+你需要面板 1.12.0 或更高版本。我们建议先使用 [1.x 更新指南](/v1/panel/updating)更新到最新的 1.x 发行版。
 
-If your database is from an older release, the upgrade stops before changing anything and asks you to update 1.x first.
+如果你的数据库来自较旧的发行版，升级会在更改任何内容之前停止，并要求你先更新 1.x。
 
 <StepDone step="latest-1x" />
 
-### Install the Intl PHP Extension
+### 安装 PHP intl 扩展 [#install-the-intl-php-extension]
 
-Pterodactyl 2.0 needs PHP 8.3 or newer and the `intl` extension. The 1.x installation guide does not install `intl`, so add it:
+Pterodactyl 2.0 需要 PHP 8.3 或更高版本以及 `intl` 扩展。1.x 安装指南不会安装 `intl`，因此请添加它：
 
 ```bash
 apt install php8.3-intl
 ```
 
-If `php -v` shows a version older than 8.3, upgrade PHP first with [Upgrading PHP](../guides/configuration/php-upgrade.mdx).
+如果 `php -v` 显示的版本低于 8.3，请先通过[升级 PHP](../guides/configuration/php-upgrade.mdx) 升级 PHP。
 
 <StepDone step="intl" />
 
-### Update Your Billing Module
+### 更新你的计费模块 [#update-your-billing-module]
 
-Pterodactyl 2.0 removes the Application API's nest endpoints, so any billing module that requests `/api/application/nests/...` stops working after the upgrade.
+Pterodactyl 2.0 移除了 Application API 的 nest 端点，因此任何请求 `/api/application/nests/...` 的计费模块在升级后都会停止工作。
 
-If you use the official [WHMCS module](https://github.com/pterodactyl/whmcs), update it before you upgrade the Panel; the updated module works with 1.x and 2.0. For any other billing module, ask its developer whether it supports 2.0.
+如果你使用官方 [WHMCS 模块](https://github.com/pterodactyl/whmcs)，请在升级面板前更新它；更新后的模块同时兼容 1.x 和 2.0。对于其他计费模块，请向其开发者咨询是否支持 2.0。
 
 <StepDone step="billing" />
 
-<Callout type="warn" title="Do not use p:upgrade">
-Do not use `php artisan p:upgrade` or the 1.x update steps to move to 2.0. They unpack 2.0 on top of your 1.x files and leave your Panel offline. Follow the steps below instead.
+<Callout type="warn" title="不要使用 p:upgrade">
+不要使用 `php artisan p:upgrade` 或 1.x 的更新步骤来迁移到 2.0。它们会把 2.0 解压覆盖到你的 1.x 文件上，导致面板离线。请改为遵循以下步骤。
 </Callout>
 
-## Upgrade Steps
+## 升级步骤
 
-The commands use the `www-data` user and `pteroq` service from the 1.x installation guide, plus the install directory and PHP version from **Your setup** above. Change anything else that differs on your system.
+这些命令使用 1.x 安装指南中的 `www-data` 用户和 `pteroq` 服务，以及上方 **你的安装配置** 中的安装目录和 PHP 版本。请根据你的系统更改其他任何不同的内容。
 
-### Enter Maintenance Mode
+### 进入维护模式 [#enter-maintenance-mode]
 
-Put the Panel into maintenance mode and stop the queue worker:
+让面板进入维护模式并停止队列工作进程：
 
 ```bash
 cd /var/www/pterodactyl
@@ -75,9 +75,9 @@ systemctl stop pteroq
 
 <StepDone step="maintenance" />
 
-### Back Up Your Panel
+### 备份面板 [#back-up-your-panel]
 
-Back up the database, your `.env` file, and the Panel directory:
+备份数据库、你的 `.env` 文件以及面板目录：
 
 ```bash
 mysqldump --single-transaction --routines --triggers panel > /root/panel-1.x.sql
@@ -85,13 +85,13 @@ cp /var/www/pterodactyl/.env /root/panel-1.x.env
 tar -czf /root/panel-1.x-files.tar.gz -C /var/www/pterodactyl .
 ```
 
-**Keep a copy of your `.env` file somewhere safe.** It holds your `APP_KEY`, without which the Panel cannot read node tokens, database passwords, two-factor secrets, or API keys.
+**请把 `.env` 文件的副本保存在安全的地方。** 它包含你的 `APP_KEY`，没有它面板无法读取节点令牌、数据库密码、两步验证密钥或 API 密钥。
 
 <StepDone step="backup" />
 
-### Download 2.0
+### 下载 2.0 [#download-20]
 
-Download 2.0.0 and unpack it in a new directory:
+下载 2.0.0 并将其解压到新目录中：
 
 ```bash
 mkdir /var/www/pterodactyl-2.0
@@ -99,25 +99,25 @@ cd /var/www/pterodactyl-2.0
 curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz | tar -xzv
 ```
 
-Then copy your `.env` file from 1.x. It needs no changes:
+然后从 1.x 复制你的 `.env` 文件。它无需任何更改：
 
 ```bash
 cp /var/www/pterodactyl/.env /var/www/pterodactyl-2.0/.env
 ```
 
-Do not run `php artisan key:generate`. The Panel must keep using your existing key.
+不要运行 `php artisan key:generate`。面板必须继续使用你现有的密钥。
 
 <StepDone step="download" />
 
-### Install Dependencies
+### 安装依赖 [#install-dependencies]
 
-Install the PHP dependencies with Composer:
+使用 Composer 安装 PHP 依赖：
 
 ```bash
 COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader
 ```
 
-If Composer reports a missing PHP extension, install it and run the command again. To check that PHP has everything the Panel needs, run:
+如果 Composer 报告缺少 PHP 扩展，请安装它并再次运行该命令。要检查 PHP 是否具备面板所需的一切，请运行：
 
 ```bash
 composer check-platform-reqs --no-dev
@@ -125,18 +125,18 @@ composer check-platform-reqs --no-dev
 
 <StepDone step="dependencies" />
 
-### Migrate the Database
+### 迁移数据库 [#migrate-the-database]
 
-Put the new directory into maintenance mode too, then run the database migrations:
+让新目录也进入维护模式，然后运行数据库迁移：
 
 ```bash
 php artisan down
 php artisan migrate --force
 ```
 
-The migration took under ten seconds on our test installation. It adds tables for tags and extensions and does not change your existing data.
+在我们测试环境中，迁移耗时不到十秒。它会为标签和扩展添加数据表，并且不会更改你的现有数据。
 
-1.x updates also ran the database seeder to update the default eggs. In 2.0 this is optional. To update the default eggs, run:
+1.x 的更新还会运行数据库填充程序来更新默认 egg。在 2.0 中这是可选的。要更新默认 egg，请运行：
 
 ```bash
 php artisan db:seed --force
@@ -144,9 +144,9 @@ php artisan db:seed --force
 
 <StepDone step="migrate" />
 
-### Switch to 2.0
+### 切换到 2.0 [#switch-to-20]
 
-Give the web server user ownership of the new directory, then swap the two directories:
+把新目录的所有权交给 Web 服务器用户，然后交换两个目录：
 
 ```bash
 chown -R www-data:www-data /var/www/pterodactyl-2.0
@@ -154,10 +154,10 @@ mv /var/www/pterodactyl /var/www/pterodactyl-1.x
 mv /var/www/pterodactyl-2.0 /var/www/pterodactyl
 ```
 
-Next, add the `/assets/` block to the Panel's web server configuration. It serves `public/assets`, where themes and extensions publish their files, as plain files: it never passes them to PHP, and it refuses hidden files. The full configuration is on [Webserver Configuration](../panel/webserver-configuration.mdx).
+接下来，把 `/assets/` 配置块添加到面板的 Web 服务器配置中。它以纯文件形式提供 `public/assets`（主题和扩展在此发布其文件）：绝不会把它们交给 PHP，并会拒绝隐藏文件。完整配置见 [Web 服务器配置](../panel/webserver-configuration.mdx)。
 
 <ShowFor webserver="nginx">
-Add this block inside the Panel's `server` block in `/etc/nginx/sites-available/pterodactyl.conf`, next to `location /`. If you use SSL, add it to the `server` block that listens on port 443:
+把此配置块添加到 `/etc/nginx/sites-available/pterodactyl.conf` 中面板的 `server` 块内，与 `location /` 并列。如果你使用 SSL，请把它添加到监听 443 端口的 `server` 块：
 
 ```nginx
 location ^~ /assets/ {
@@ -169,7 +169,7 @@ location ^~ /assets/ {
 }
 ```
 
-Then check the configuration and reload NGINX:
+然后检查配置并重新加载 NGINX：
 
 ```bash
 nginx -t
@@ -178,7 +178,7 @@ systemctl reload nginx
 </ShowFor>
 
 <ShowFor webserver="apache">
-Add this block inside the Panel's `<VirtualHost>` in `/etc/apache2/sites-available/pterodactyl.conf`, after the existing `<Directory>` block. If you use SSL, add it to the `<VirtualHost *:443>`:
+把此配置块添加到 `/etc/apache2/sites-available/pterodactyl.conf` 中面板的 `<VirtualHost>` 内，位于现有 `<Directory>` 块之后。如果你使用 SSL，请把它添加到 `<VirtualHost *:443>`：
 
 ```apache
 <Directory "/var/www/pterodactyl/public/assets">
@@ -191,7 +191,7 @@ Add this block inside the Panel's `<VirtualHost>` in `/etc/apache2/sites-availab
 </Directory>
 ```
 
-Then check the configuration and reload Apache:
+然后检查配置并重新加载 Apache：
 
 ```bash
 apachectl configtest
@@ -200,7 +200,7 @@ systemctl reload apache2
 </ShowFor>
 
 <ShowFor webserver="caddy">
-In `/etc/caddy/Caddyfile`, add the `@assets-dotfiles` and `@php` lines to the Panel's site block, and add `@php` to your existing `php_fastcgi` line:
+在 `/etc/caddy/Caddyfile` 中，把 `@assets-dotfiles` 和 `@php` 行添加到面板的站点块中，并把 `@php` 添加到现有的 `php_fastcgi` 行：
 
 ```text
 @assets-dotfiles path_regexp ^/assets/(.*/)?\.
@@ -210,14 +210,14 @@ respond @assets-dotfiles 403
 php_fastcgi @php unix//run/php/php8.3-fpm.sock {
 ```
 
-Then reload Caddy:
+然后重新加载 Caddy：
 
 ```bash
 systemctl reload caddy
 ```
 </ShowFor>
 
-Finally, clear the caches and restart PHP and the queue worker:
+最后，清除缓存并重启 PHP 和队列工作进程：
 
 ```bash
 cd /var/www/pterodactyl
@@ -228,9 +228,9 @@ systemctl start pteroq
 
 <StepDone step="switch" />
 
-### Exit Maintenance Mode
+### 退出维护模式 [#exit-maintenance-mode]
 
-When you are ready, bring the Panel back online:
+准备好后，让面板重新上线：
 
 ```bash
 php artisan up
@@ -238,59 +238,59 @@ php artisan up
 
 <StepDone step="online" />
 
-## What Stays the Same
+## 保持不变的部分
 
-You do not need to change these:
+你不需要更改以下内容：
 
-- **Server configuration.** Your cron entry and `pteroq` service work unchanged.
-- **Environment file.** Your `.env` file works as is. 2.0 still reads 1.x setting names such as `CACHE_DRIVER`.
-- **Wings.** Wings 1.13.2 and 1.13.3 work with the 2.0 Panel. You can upgrade Wings later.
-- **Users.** Passwords, two-factor authentication, and SSH keys keep working.
-- **API keys.** Existing Application and Client API keys keep working.
-- **Servers.** Servers, subusers, schedules, backups, databases, and SFTP access keep working.
-- **Settings.** Your Panel settings are kept.
+- **服务器配置。** 你的 cron 条目和 `pteroq` 服务可照常工作。
+- **环境文件。** 你的 `.env` 文件可直接使用。2.0 仍会读取 `CACHE_DRIVER` 等 1.x 的设置名。
+- **Wings**。 Wings 1.13.2 和 1.13.3 可与 2.0 面板配合使用。你可以稍后再升级 Wings。
+- **用户。** 密码、两步验证和 SSH 密钥继续可用。
+- **API 密钥。** 现有的 Application 和 Client API 密钥继续可用。
+- **服务器。** 服务器、子用户、计划任务、备份、数据库和 SFTP 访问继续可用。
+- **设置。** 你的面板设置会被保留。
 
-## After Upgrading
+## 升级之后
 
-### Review Egg Tags
+### 检查 Egg 标签 [#review-egg-tags]
 
-Pterodactyl 2.0 replaces nests with tags. The upgrade converts your nests like this:
+Pterodactyl 2.0 用标签取代了 nest。升级会按以下方式转换你的 nest：
 
-- A nest named after a built-in game, such as Minecraft or Rust, gives its eggs that game's tag.
-- A custom nest with two or more eggs becomes a tag with the same name.
-- A custom nest with only one egg does not become a tag. Its egg has no tag after the upgrade.
+- 以内置游戏命名的 nest（例如 Minecraft 或 Rust）会使其 egg 获得该游戏的标签。
+- 包含两个或更多 egg 的自定义 nest 会变成同名标签。
+- 只包含一个 egg 的自定义 nest 不会变成标签。升级后其 egg 没有标签。
 
-Check your eggs after the upgrade and add any tags you need.
+升级后请检查你的 egg，并添加所需的任何标签。
 
-The `nests` table stays in your database, but 2.0 no longer updates it.
+`nests` 表仍保留在数据库中，但 2.0 不再更新它。
 
 <StepDone step="egg-tags" />
 
-### Keep Your 1.x Files
+### 保留你的 1.x 文件 [#keep-your-1x-files]
 
-Keep `/var/www/pterodactyl-1.x` and your backups until you are sure the upgrade worked. You need them to go back to 1.x.
+在确认升级成功之前，请保留 `/var/www/pterodactyl-1.x` 和你的备份。回退到 1.x 需要它们。
 
 <StepDone step="keep-1x" />
 
-## Troubleshooting
+## 故障排查
 
-### The Migration Stops With a Missing Migration Error
+### 迁移因缺少迁移而停止
 
-If your database is missing a 1.x migration, the upgrade stops with a message like this:
+如果你的数据库缺少某项 1.x 迁移，升级会以类似下面的消息停止：
 
 ```text
 This database is missing 1 Pterodactyl Panel 1.x migration(s), starting with 2024_07_13_091852_clear_unused_allocation_notes.
 ```
 
-Nothing has been changed yet. To fix it:
+此时尚未更改任何内容。要解决此问题：
 
-1. Bring 1.x back online by running `php artisan up` and `systemctl start pteroq` in `/var/www/pterodactyl`.
-2. Update 1.x to the latest 1.x release and run `php artisan migrate --force`.
-3. Start this guide again from the beginning.
+1. 在 `/var/www/pterodactyl` 中运行 `php artisan up` 和 `systemctl start pteroq`，让 1.x 重新上线。
+2. 把 1.x 更新到最新的 1.x 发行版并运行 `php artisan migrate --force`。
+3. 从头重新开始本指南。
 
-## Rolling Back
+## 回滚 [#rolling-back]
 
-To go back to 1.x, swap the directories back and restore your database backup:
+要回到 1.x，请把目录交换回来并恢复数据库备份：
 
 ```bash
 cd /var/www/pterodactyl
@@ -312,22 +312,22 @@ systemctl start pteroq
 php artisan up
 ```
 
-Do not use `php artisan migrate:rollback`. It cannot undo the upgrade.
+不要使用 `php artisan migrate:rollback`。它无法撤销升级。
 
-Rolling back only restores the Panel. Anything 2.0 changed outside the Panel stays changed:
+回滚只会恢复面板。2.0 在面板之外更改的任何内容都将保持更改：
 
-- **Servers created on 2.0** still exist on your Wings nodes. Delete their files by hand.
-- **Database passwords changed on 2.0** no longer match. Rotate them again from 1.x.
-- **Backups created on 2.0** stay in your backup storage.
+- **在 2.0 上创建的服务器**仍存在于你的 Wings 节点上。请手动删除它们的文件。
+- **在 2.0 上更改的数据库密码**将不再匹配。请从 1.x 重新轮换它们。
+- **在 2.0 上创建的备份**仍保留在你的备份存储中。
 
-Any other changes made in the Panel after the upgrade are lost.
+升级后在面板中所做的任何其他更改都会丢失。
 
-## Known Limitations
+## 已知限制
 
-This guide has only been tested with Panel 1.15.1, MariaDB 10.11, and Wings 1.13.2 on Ubuntu 24.04. Not yet tested:
+本指南仅在 Ubuntu 24.04 上使用面板 1.15.1、MariaDB 10.11 和 Wings 1.13.2 进行过测试。尚未测试：
 
-- Large production databases.
-- MySQL, and other MariaDB versions.
-- Moving from a native installation to the [Docker image](../panel/docker.mdx).
-- HTTPS, multiple nodes, server transfers, and S3 backups.
-- Extensions.
+- 大型生产数据库。
+- MySQL 以及其他 MariaDB 版本。
+- 从原生安装迁移到 [Docker 镜像](../panel/docker.mdx)。
+- HTTPS、多节点、服务器迁移和 S3 备份。
+- 扩展。

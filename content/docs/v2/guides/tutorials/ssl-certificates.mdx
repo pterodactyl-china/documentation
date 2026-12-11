@@ -1,19 +1,19 @@
 ---
-title: Creating SSL Certificates
-description: Get free certificates from Let's Encrypt for the Panel and for Wings.
+title: 创建 SSL 证书
+description: 为面板和 Wings 从 Let's Encrypt 获取免费证书。
 ---
 
-## Introduction
+## 简介
 
-If the Panel uses HTTPS, Wings must too, because browsers do not let a secure page connect to an insecure service. You usually need one certificate for the Panel's domain and one for each node's domain.
+如果面板使用 HTTPS，Wings 也必须如此，因为浏览器不允许安全页面连接到不安全的服务。通常你需要一个用于面板域名的证书，以及每个节点域名各一个证书。
 
-This guide uses [Certbot](https://certbot.eff.org/) to get free certificates from Let's Encrypt. Certbot stores each one in `/etc/letsencrypt/live/<domain>/`, where the Panel's [web server configurations](../../panel/webserver-configuration.mdx) and Wings expect it.
+本指南使用 [Certbot](https://certbot.eff.org/) 从 Let's Encrypt 获取免费证书。Certbot 会把每个证书存储在 `/etc/letsencrypt/live/<domain>/`，面板的 [Web 服务器配置](../../panel/webserver-configuration.mdx)和 Wings 都会在该位置查找它。
 
-Caddy gets and renews the Panel's certificate itself. If you use Caddy, you only need this guide for your nodes.
+Caddy 会自行获取并续期面板的证书。如果你使用 Caddy，则只需为节点参考本指南。
 
-## Installing Certbot
+## 安装 Certbot
 
-Install Certbot and the plugin for your web server:
+安装 Certbot 以及适用于你的 Web 服务器的插件：
 
 ```bash
 apt update
@@ -23,13 +23,13 @@ apt -y install certbot python3-certbot-nginx
 apt -y install certbot python3-certbot-apache
 ```
 
-On a node without a web server, install `certbot` on its own.
+在没有 Web 服务器的节点上，请单独安装 `certbot`。
 
-## Creating a Certificate
+## 创建证书
 
-Let's Encrypt verifies that you control the domain by connecting to it on port `80`. The domain must point at the server, and port `80` must be open.
+Let's Encrypt 通过连接域名的 `80` 端口来验证你对该域名的控制权。域名必须指向该服务器，并且 `80` 端口必须开放。
 
-For the Panel, use your web server's plugin. `--deploy-hook` reloads the web server after each renewal so it uses the new certificate. Replace `panel.example.com` with your Panel's domain:
+对于面板，请使用你的 Web 服务器插件。`--deploy-hook` 会在每次续期后重新加载 Web 服务器，以便其使用新证书。请把 `panel.example.com` 替换为你面板的域名：
 
 ```bash
 # NGINX:
@@ -38,21 +38,21 @@ certbot certonly --nginx -d panel.example.com --deploy-hook "systemctl reload ng
 certbot certonly --apache -d panel.example.com --deploy-hook "systemctl reload apache2"
 ```
 
-For a node without a web server, Certbot runs a temporary web server on port `80`, now and at each renewal. Wings reads its certificate at startup, so the hook restarts it:
+对于没有 Web 服务器的节点，Certbot 会在 `80` 端口上运行一个临时 Web 服务器，现在以及每次续期时都是如此。Wings 在启动时读取其证书，因此该钩子会重启它：
 
 ```bash
 certbot certonly --standalone -d node.example.com --deploy-hook "systemctl restart wings"
 ```
 
-If the Panel and Wings share a server and a domain, one certificate serves both. Create it with your web server's plugin and both hooks: `--deploy-hook "systemctl reload nginx && systemctl restart wings"`.
+如果面板和 Wings 共用一台服务器和同一个域名，一个证书即可同时服务两者。请使用 Web 服务器插件并同时指定两个钩子来创建它：`--deploy-hook "systemctl reload nginx && systemctl restart wings"`。
 
-## Using Cloudflare
+## 使用 Cloudflare
 
-If your domain uses Cloudflare's proxy, or port `80` is not reachable, Let's Encrypt cannot connect to your server. Certbot can instead prove that you control the domain by adding a DNS record through Cloudflare's API.
+如果你的域名使用了 Cloudflare 的代理，或者 `80` 端口无法访问，Let's Encrypt 将无法连接到你的服务器。此时 Certbot 可以通过 Cloudflare 的 API 添加 DNS 记录来证明你对该域名的控制权。
 
-Create an API token: in the Cloudflare dashboard, open **My Profile → API Tokens**, click **Create Token**, and use the **Edit zone DNS** template. Under **Zone Resources**, select your domain, then create and copy the token.
+创建 API 令牌：在 Cloudflare 控制台中打开 **我的资料 → API 令牌**，点击 **创建令牌**，并使用 **Edit zone DNS** 模板。在 **区域资源** 下选择你的域名，然后创建并复制该令牌。
 
-Install the Cloudflare plugin and save the token in a file only root can read:
+安装 Cloudflare 插件，并把令牌保存到只有 root 可读的文件中：
 
 ```bash
 apt -y install python3-certbot-dns-cloudflare
@@ -61,18 +61,18 @@ echo "dns_cloudflare_api_token = <your token>" > /root/.secrets/cloudflare.ini
 chmod 600 /root/.secrets/cloudflare.ini
 ```
 
-Create the certificate:
+创建证书：
 
 ```bash
 certbot certonly --dns-cloudflare --dns-cloudflare-credentials /root/.secrets/cloudflare.ini -d panel.example.com --deploy-hook "systemctl reload nginx"
 ```
 
-## Renewing Certificates
+## 续期证书
 
-Let's Encrypt certificates last 90 days. The Certbot package includes a timer that renews them before they expire and runs each certificate's deploy hook. To test renewal, run:
+Let's Encrypt 证书有效期为 90 天。Certbot 软件包包含一个定时器，会在证书过期前续期并运行每个证书的部署钩子。要测试续期，请运行：
 
 ```bash
 certbot renew --dry-run
 ```
 
-If a certificate has expired, browsers show an insecure connection error for the Panel, or the Panel cannot connect to Wings. Run `certbot renew`, then reload your web server and restart Wings.
+如果证书已过期，浏览器会为面板显示不安全连接错误，或者面板无法连接到 Wings。请运行 `certbot renew`，然后重新加载 Web 服务器并重启 Wings。

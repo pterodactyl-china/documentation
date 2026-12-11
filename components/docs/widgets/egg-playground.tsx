@@ -83,7 +83,7 @@ function Neutral({ children }: { children: ReactNode }) {
 function TryRow({ items }: { items: Array<{ label: string; run: () => void }> }) {
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
-      <span className="text-ui-sm text-fg-subtle">Try:</span>
+      <span className="text-ui-sm text-fg-subtle">试试：</span>
       {items.map((item) => (
         <button
           key={item.label}
@@ -163,10 +163,10 @@ const VARIABLE_PRESETS = {
       variable('Build Number', 'BUILD_NUMBER', 'latest', 'required|string|max:20'),
     ],
     tries: [
-      { label: 'Jar name without .jar', apply: (s) => edit(s, 'SERVER_JARFILE', { value: 'paper' }) },
-      { label: 'Hide the jar file from users', apply: (s) => edit(s, 'SERVER_JARFILE', { viewable: false }) },
-      { label: 'Typo in a placeholder', apply: (s) => ({ ...s, startup: 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JAR}}' }) },
-      { label: 'Empty Build Number', apply: (s) => edit(s, 'BUILD_NUMBER', { value: '' }) },
+      { label: '不带 .jar 的 Jar 文件名', apply: (s) => edit(s, 'SERVER_JARFILE', { value: 'paper' }) },
+      { label: '对用户隐藏 jar 文件', apply: (s) => edit(s, 'SERVER_JARFILE', { viewable: false }) },
+      { label: '占位符拼写错误', apply: (s) => ({ ...s, startup: 'java -Xms128M -Xmx{{SERVER_MEMORY}}M -jar {{SERVER_JAR}}' }) },
+      { label: '空的构建编号', apply: (s) => edit(s, 'BUILD_NUMBER', { value: '' }) },
     ],
   },
   source: {
@@ -180,9 +180,9 @@ const VARIABLE_PRESETS = {
       variable('Tickrate', 'TICKRATE', '22', 'required|integer|max:100', '66'),
     ],
     tries: [
-      { label: '200 players', apply: (s) => edit(s, 'MAX_PLAYERS', { value: '200' }) },
-      { label: '200 players without integer', apply: (s) => edit(s, 'MAX_PLAYERS', { value: '200', rules: 'required|max:128' }) },
-      { label: 'Map name with a space', apply: (s) => edit(s, 'SRCDS_MAP', { value: 'gm construct' }) },
+      { label: '200 名玩家', apply: (s) => edit(s, 'MAX_PLAYERS', { value: '200' }) },
+      { label: '200 名玩家但没有 integer 规则', apply: (s) => edit(s, 'MAX_PLAYERS', { value: '200', rules: 'required|max:128' }) },
+      { label: '带空格的地图名称', apply: (s) => edit(s, 'SRCDS_MAP', { value: 'gm construct' }) },
     ],
   },
   node: {
@@ -195,10 +195,10 @@ const VARIABLE_PRESETS = {
       variable('Auto Update', 'AUTO_UPDATE', '0', 'required|boolean'),
     ],
     tries: [
-      { label: 'Auto Update set to true', apply: (s) => edit(s, 'AUTO_UPDATE', { value: 'true' }) },
-      { label: 'Extra Arguments without nullable', apply: (s) => edit(s, 'NODE_ARGS', { rules: 'string' }) },
-      { label: 'Add {{P_SERVER_UUID}} to the command', apply: (s) => ({ ...s, startup: `${s.startup} --id {{P_SERVER_UUID}}` }) },
-      { label: 'An egg variable named TZ', apply: (s) => ({ ...s, variables: [...s.variables, { ...variable('Time Zone', 'TZ', 'UTC', 'required|string'), id: Date.now() }] }) },
+      { label: '将 Auto Update 设为 true', apply: (s) => edit(s, 'AUTO_UPDATE', { value: 'true' }) },
+      { label: 'Extra Arguments 未加 nullable', apply: (s) => edit(s, 'NODE_ARGS', { rules: 'string' }) },
+      { label: '在命令中添加 {{P_SERVER_UUID}}', apply: (s) => ({ ...s, startup: `${s.startup} --id {{P_SERVER_UUID}}` }) },
+      { label: '名为 TZ 的 egg 变量', apply: (s) => ({ ...s, variables: [...s.variables, { ...variable('Time Zone', 'TZ', 'UTC', 'required|string'), id: Date.now() }] }) },
     ],
   },
 } satisfies Record<string, VariablePreset>;
@@ -220,14 +220,14 @@ function RuleList({ result }: { result: ValidationResult }) {
     <div className="mt-3 border-t border-hairline pt-3">
       <div className="flex flex-wrap items-center gap-1.5">
         {result.passes ? (
-          <Status tone={result.uncertain ? 'yellow' : 'green'}>{result.uncertain ? 'saves, if the Panel agrees' : 'saves'}</Status>
+          <Status tone={result.uncertain ? 'yellow' : 'green'}>{result.uncertain ? '可保存，前提是 Panel 认可' : '可保存'}</Status>
         ) : (
-          <Status tone="red">rejected</Status>
+          <Status tone="red">已拒绝</Status>
         )}
         <span className="mx-1 text-fg-faint" aria-hidden="true">
           ·
         </span>
-        {result.rules.length === 0 && <span className="text-ui-sm text-fg-subtle">No rules.</span>}
+        {result.rules.length === 0 && <span className="text-ui-sm text-fg-subtle">无规则。</span>}
         {result.rules.map((rule, i) => {
           const tone = RULE_TONE[rule.state];
           return tone ? (
@@ -241,10 +241,10 @@ function RuleList({ result }: { result: ValidationResult }) {
       </div>
       {(details.length > 0 || result.trimmed || result.value === null || result.splitRegex) && (
         <ul className="mt-2 space-y-1 text-note">
-          {result.value === null && <li className="text-fg-muted">The value is empty, so the Panel checks it as null and saves an empty value.</li>}
-          {result.trimmed && <li className="text-fg-muted">The Panel trims the spaces at the ends and saves &quot;{result.value}&quot;.</li>}
+          {result.value === null && <li className="text-fg-muted">值为空，因此 Panel 会按 null 校验并保存一个空值。</li>}
+          {result.trimmed && <li className="text-fg-muted">Panel 会去掉两端的空格并保存为 &quot;{result.value}&quot;。</li>}
           {result.splitRegex && (
-            <li className="text-red">The Panel splits the rules at every |, which cuts this regular expression in two.</li>
+            <li className="text-red">Panel 会按每个 | 拆分规则，从而把这个正则表达式切成两段。</li>
           )}
           {details.map((rule, i) => {
             const tone = RULE_TONE[rule.state];
@@ -273,40 +273,40 @@ function VariableCard({
   onChange: (change: Partial<VariableDraft>) => void;
   onRemove: () => void;
 }) {
-  const nameProblem = envNameProblem(draft.env) ?? (duplicate ? 'Another variable uses this name. The container ends up with only one of them.' : null);
+  const nameProblem = envNameProblem(draft.env) ?? (duplicate ? '另一个变量使用了此名称。容器最终只会得到其中一个。' : null);
   const defaultResult = useMemo(() => validateVariable(draft.rules, draft.defaultValue), [draft.rules, draft.defaultValue]);
 
   return (
     <div className="@container rounded-lg border border-hairline bg-surface p-3">
       <div className="grid grid-cols-2 gap-2.5 @xl:grid-cols-6">
-        <Field label="Name" className="@xl:col-span-2">
-          <Input label="Name" value={draft.name} onChange={(name) => onChange({ name })} />
+        <Field label="名称" className="@xl:col-span-2">
+          <Input label="名称" value={draft.name} onChange={(name) => onChange({ name })} />
         </Field>
-        <Field label="Environment variable" className="@xl:col-span-2">
-          <Input label="Environment variable" value={draft.env} onChange={(env) => onChange({ env })} />
+        <Field label="环境变量" className="@xl:col-span-2">
+          <Input label="环境变量" value={draft.env} onChange={(env) => onChange({ env })} />
           {nameProblem && <p className="mt-1 text-note text-red">{nameProblem}</p>}
         </Field>
-        <Field label="Default value" className="@xl:col-span-2">
-          <Input label="Default value" value={draft.defaultValue} onChange={(defaultValue) => onChange({ defaultValue })} />
+        <Field label="默认值" className="@xl:col-span-2">
+          <Input label="默认值" value={draft.defaultValue} onChange={(defaultValue) => onChange({ defaultValue })} />
         </Field>
-        <Field label="Value a user saves" className="@xl:col-span-2">
-          <Input label="Value a user saves" value={draft.value} onChange={(value) => onChange({ value })} placeholder="(empty)" />
+        <Field label="用户保存的值" className="@xl:col-span-2">
+          <Input label="用户保存的值" value={draft.value} onChange={(value) => onChange({ value })} placeholder="（空）" />
         </Field>
-        <Field label="Input rules" className="col-span-2 @xl:col-span-4">
-          <Input label="Input rules" value={draft.rules} onChange={(rules) => onChange({ rules })} />
+        <Field label="输入规则" className="col-span-2 @xl:col-span-4">
+          <Input label="输入规则" value={draft.rules} onChange={(rules) => onChange({ rules })} />
         </Field>
       </div>
       <div className="mt-2.5 flex items-center justify-between gap-3">
         <Check checked={draft.viewable} onChange={(viewable) => onChange({ viewable })}>
-          Users can view
+          用户可见
         </Check>
         <button type="button" onClick={onRemove} className="text-ui-sm text-fg-subtle transition-colors hover:text-red">
-          Remove
+          移除
         </button>
       </div>
       <RuleList result={result} />
       {!defaultResult.passes && (
-        <p className="mt-2 text-note text-yellow">The default value fails these rules too, so a user can&apos;t save it back unchanged.</p>
+        <p className="mt-2 text-note text-yellow">默认值也无法通过这些规则，因此用户无法原样重新保存它。</p>
       )}
     </div>
   );
@@ -333,7 +333,7 @@ function SegmentView({ segment, rejected }: { segment: Segment; rejected: Set<nu
     case 'variable': {
       const tone = rejected.has(segment.index) ? 'bg-red/10 text-red' : 'bg-green/10 text-green';
       if (segment.text === '') {
-        return <span title={`{{${segment.placeholder}}} is empty`} className="mx-px inline-block h-[1.1em] w-[3px] translate-y-[3px] rounded-sm bg-yellow" />;
+        return <span title={`{{${segment.placeholder}}} 为空`} className="mx-px inline-block h-[1.1em] w-[3px] translate-y-[3px] rounded-sm bg-yellow" />;
       }
       return (
         <span title={`{{${segment.placeholder}}}`} className={`rounded-sm ${tone}`}>
@@ -378,22 +378,22 @@ export function EggVariablePlayground() {
     const name = placeholder.slice(2, -2);
     const match = variables.find((v) => v.env !== name && v.env.toUpperCase() === name.toUpperCase());
     if (['SERVER_MEMORY', 'SERVER_IP', 'SERVER_PORT'].includes(name.toUpperCase()) && name !== name.toUpperCase()) {
-      return `Placeholders are case-sensitive. Write {{${name.toUpperCase()}}}.`;
+      return `占位符区分大小写。请写 {{${name.toUpperCase()}}}。`;
     }
-    if (match) return `Placeholders are case-sensitive. The variable is {{${match.env}}}.`;
+    if (match) return `占位符区分大小写。变量是 {{${match.env}}}。`;
     if (CONTAINER_ONLY.includes(name)) {
-      return `The Startup page leaves it as written, because the Panel only fills in SERVER_MEMORY, SERVER_IP, SERVER_PORT, and the egg's variables. The container does have ${name}.`;
+      return `启动页面会原样保留它，因为 Panel 只会填充 SERVER_MEMORY、SERVER_IP、SERVER_PORT 以及该 egg 的变量。容器中确实存在 ${name}。`;
     }
     const close = variables.find((v) => v.env && (v.env.toUpperCase().startsWith(name.toUpperCase()) || name.toUpperCase().startsWith(v.env.toUpperCase())));
-    return `No variable has this name, so the Startup page shows it as written.${close ? ` Did you mean {{${close.env}}}?` : ''}`;
+    return `没有变量使用此名称，因此启动页面会原样显示它。${close ? ` 你是不是想写 {{${close.env}}}？` : ''}`;
   };
 
   return (
     <Widget
-      title="Startup command playground"
+      title="启动命令实验场"
       actions={
         <Segmented
-          label="Example egg"
+          label="示例 egg"
           value={preset}
           onChange={choosePreset}
           options={(Object.keys(VARIABLE_PRESETS) as VariablePresetId[]).map((id) => ({ value: id, label: VARIABLE_PRESETS[id].label }))}
@@ -401,32 +401,32 @@ export function EggVariablePlayground() {
       }
     >
       <div className="@container">
-      <Field label="Startup command">
-        <TextField aria-label="Startup command" value={startup} onChange={(event) => setState((s) => ({ ...s, startup: event.target.value }))} />
+      <Field label="启动命令">
+        <TextField aria-label="启动命令" value={startup} onChange={(event) => setState((s) => ({ ...s, startup: event.target.value }))} />
       </Field>
       <div className="mt-2.5 grid grid-cols-2 gap-2.5 @md:grid-cols-3">
-        <Field label="Memory (MiB)">
-          <Input label="Memory in MiB" value={server.memory} onChange={(memory) => setState((s) => ({ ...s, server: { ...s.server, memory } }))} />
+        <Field label="内存（MiB）">
+          <Input label="内存（MiB）" value={server.memory} onChange={(memory) => setState((s) => ({ ...s, server: { ...s.server, memory } }))} />
         </Field>
-        <Field label="Allocation IP">
-          <Input label="Allocation IP" value={server.ip} onChange={(ip) => setState((s) => ({ ...s, server: { ...s.server, ip } }))} />
+        <Field label="分配 IP">
+          <Input label="分配 IP" value={server.ip} onChange={(ip) => setState((s) => ({ ...s, server: { ...s.server, ip } }))} />
         </Field>
-        <Field label="Allocation port">
-          <Input label="Allocation port" value={server.port} onChange={(port) => setState((s) => ({ ...s, server: { ...s.server, port } }))} />
+        <Field label="分配端口">
+          <Input label="分配端口" value={server.port} onChange={(port) => setState((s) => ({ ...s, server: { ...s.server, port } }))} />
         </Field>
       </div>
 
       <TryRow items={VARIABLE_PRESETS[preset].tries.map((t: VariablePreset['tries'][number]) => ({ label: t.label, run: () => setState((s) => t.apply(s)) }))} />
 
-      <Section title="On the Startup page" aside={<span className="text-ui-sm text-fg-subtle">What users see as the startup command</span>}>
+      <Section title="在启动页面上" aside={<span className="text-ui-sm text-fg-subtle">用户看到的启动命令</span>}>
         <pre className="rounded-lg border border-hairline bg-black p-4 font-mono text-mono-lg leading-relaxed whitespace-pre-wrap text-fg-strong [overflow-wrap:anywhere]">
           {rendered.segments ? rendered.segments.map((segment, i) => <SegmentView key={i} segment={segment} rejected={rejected} />) : rendered.command}
         </pre>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-ui-sm text-fg-subtle">
-          <Legend tone="bg-blue">built in</Legend>
-          <Legend tone="bg-green">variable</Legend>
-          <Legend tone="bg-yellow">hidden or empty</Legend>
-          <Legend tone="bg-red">rejected or not filled in</Legend>
+          <Legend tone="bg-blue">内置</Legend>
+          <Legend tone="bg-green">变量</Legend>
+          <Legend tone="bg-yellow">隐藏或空</Legend>
+          <Legend tone="bg-red">已拒绝或未填写</Legend>
         </div>
         {rendered.unresolved.length > 0 && (
           <ul className="mt-3 space-y-1 text-note">
@@ -438,11 +438,11 @@ export function EggVariablePlayground() {
           </ul>
         )}
         {rejected.size > 0 && (
-          <p className="mt-2 text-note text-fg-muted">The Panel refuses to save a rejected value, so the server keeps the value it had before.</p>
+          <p className="mt-2 text-note text-fg-muted">Panel 拒绝保存被拒绝的值，因此服务器会保留之前的值。</p>
         )}
       </Section>
 
-      <Section title="Variables">
+      <Section title="变量">
         <div className="space-y-3">
           {variables.map((draft, i) => (
             <VariableCard
@@ -464,31 +464,31 @@ export function EggVariablePlayground() {
               }))
             }
           >
-            Add variable
+            添加变量
           </Button>
         </div>
       </Section>
 
       <details className="group mt-6 rounded-lg border border-hairline">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2.5 text-ui-sm text-fg-muted hover:text-white">
-          <span>
-            In the container: {environment.filter((row) => !row.dropped).length} environment variables
-          </span>
+            <span>
+              容器中：{environment.filter((row) => !row.dropped).length} 个环境变量
+            </span>
           <span className="text-fg-subtle transition-transform group-open:rotate-90" aria-hidden="true">
             ›
           </span>
         </summary>
         <div className="border-t border-hairline px-3 pb-3">
           <p className="mt-3 text-note text-fg-muted">
-            Wings does not fill in the placeholders. It passes the command as written in STARTUP, next to these variables, and leaves running it to the image&apos;s entrypoint. Hidden variables are here too.
+            Wings 不会填充占位符。它会将这些变量与 STARTUP 中写好的命令一起传递，交由镜像的 entrypoint 执行。隐藏的变量也在这里。
           </p>
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[28rem] text-left">
               <thead>
                 <tr className="text-ui-sm text-fg-subtle">
-                  <th className="py-1 pr-3 font-normal">Name</th>
-                  <th className="py-1 pr-3 font-normal">Value</th>
-                  <th className="py-1 font-normal">Set by</th>
+                  <th className="py-1 pr-3 font-normal">名称</th>
+                  <th className="py-1 pr-3 font-normal">值</th>
+                  <th className="py-1 font-normal">设置者</th>
                 </tr>
               </thead>
               <tbody>
@@ -496,12 +496,12 @@ export function EggVariablePlayground() {
                   <tr key={i} className="border-t border-hairline align-top">
                     <td className={`py-1.5 pr-3 font-mono text-mono-md ${row.dropped ? 'text-red line-through' : 'text-fg-strong'}`}>{row.name}</td>
                     <td className="py-1.5 pr-3 font-mono text-mono-md break-all text-fg-muted">
-                      {row.value === '' ? <span className="text-fg-faint">(empty)</span> : row.value}
+                      {row.value === '' ? <span className="text-fg-faint">（空）</span> : row.value}
                       {(row.note || row.dropped) && (
                         <p className={`mt-0.5 font-sans text-note ${row.dropped ? 'text-red' : 'text-fg-subtle'}`}>{row.dropped ?? row.note}</p>
                       )}
                     </td>
-                    <td className="py-1.5 text-ui-sm whitespace-nowrap text-fg-subtle">{row.source}</td>
+                    <td className="py-1.5 text-ui-sm whitespace-nowrap text-fg-subtle">{row.source === 'Egg variable' ? 'Egg 变量' : row.source}</td>
                   </tr>
                 ))}
               </tbody>
@@ -576,10 +576,10 @@ const PARSER_SAMPLES: Record<ParserId, ParserSample> = {
       'max-players': '{{env.MAX_PLAYERS}}',
     }),
     tries: [
-      { label: 'Use {{env.SERVER_PORT}}', apply: (d) => ({ ...d, find: withFind(d.find, 'server-port', '{{env.SERVER_PORT}}') }) },
-      { label: 'Use {{server.allocations.default.port}}', apply: (d) => ({ ...d, find: withFind(d.find, 'server-port', '{{server.allocations.default.port}}') }) },
-      { label: 'Only replace the default motd', apply: (d) => ({ ...d, find: withFind(d.find, 'motd', { 'A Minecraft Server': '{{env.SERVER_NAME}}' }) }) },
-      { label: 'Only if the port is 25565', apply: (d) => ({ ...d, find: withFind(d.find, 'server-port', { '25565': '{{server.build.default.port}}' }) }) },
+      { label: '使用 {{env.SERVER_PORT}}', apply: (d) => ({ ...d, find: withFind(d.find, 'server-port', '{{env.SERVER_PORT}}') }) },
+      { label: '使用 {{server.allocations.default.port}}', apply: (d) => ({ ...d, find: withFind(d.find, 'server-port', '{{server.allocations.default.port}}') }) },
+      { label: '仅替换默认 motd', apply: (d) => ({ ...d, find: withFind(d.find, 'motd', { 'A Minecraft Server': '{{env.SERVER_NAME}}' }) }) },
+      { label: '仅当端口为 25565 时', apply: (d) => ({ ...d, find: withFind(d.find, 'server-port', { '25565': '{{server.build.default.port}}' }) }) },
     ],
   },
   ini: {
@@ -604,9 +604,9 @@ const PARSER_SAMPLES: Record<ParserId, ParserSample> = {
       '[/Script/Engine.GameSession].MaxPlayers': '{{env.MAX_PLAYERS}}',
     }),
     tries: [
-      { label: 'Section name in lowercase', apply: (d) => ({ ...d, find: withFind(d.find, 'sessionsettings.Port', '{{server.build.default.port}}', 'SessionSettings.Port') }) },
-      { label: 'A password with # in it', apply: (d) => ({ ...d, input: d.input.replace(/^ServerPassword=.*$/m, 'ServerPassword=hunter#2') }) },
-      { label: 'A line without =', apply: (d) => ({ ...d, input: d.input.replace('RCONPort=27020', 'RCONPort=27020\nRCONEnabled') }) },
+      { label: '节名使用小写', apply: (d) => ({ ...d, find: withFind(d.find, 'sessionsettings.Port', '{{server.build.default.port}}', 'SessionSettings.Port') }) },
+      { label: '密码中包含 #', apply: (d) => ({ ...d, input: d.input.replace(/^ServerPassword=.*$/m, 'ServerPassword=hunter#2') }) },
+      { label: '一行没有 =', apply: (d) => ({ ...d, input: d.input.replace('RCONPort=27020', 'RCONPort=27020\nRCONEnabled') }) },
     ],
   },
   json: {
@@ -626,9 +626,9 @@ const PARSER_SAMPLES: Record<ParserId, ParserSample> = {
       name: '{{env.SERVER_NAME}}',
     }),
     tries: [
-      { label: 'Only if host is 127.0.0.1', apply: (d) => ({ ...d, find: withFind(d.find, 'server.host', { '127.0.0.1': '0.0.0.0' }) }) },
-      { label: 'Set a key inside a string', apply: (d) => ({ ...d, find: withFind(d.find, 'name.short', 'App') }) },
-      { label: 'The file does not exist yet', apply: (d) => ({ ...d, exists: false }) },
+      { label: '仅当 host 为 127.0.0.1 时', apply: (d) => ({ ...d, find: withFind(d.find, 'server.host', { '127.0.0.1': '0.0.0.0' }) }) },
+      { label: '在字符串中设置一个键', apply: (d) => ({ ...d, find: withFind(d.find, 'name.short', 'App') }) },
+      { label: '文件尚不存在', apply: (d) => ({ ...d, exists: false }) },
     ],
   },
   file: {
@@ -649,9 +649,9 @@ const PARSER_SAMPLES: Record<ParserId, ParserSample> = {
       'maxplayers=': 'maxplayers={{env.MAX_PLAYERS}}',
     }),
     tries: [
-      { label: 'Match world instead of world=', apply: (d) => ({ ...d, find: withFind(d.find, 'world', 'world=/home/container/saves/Worlds/{{env.WORLD_NAME}}.wld', 'world=') }) },
-      { label: 'A line the file does not have', apply: (d) => ({ ...d, find: withFind(d.find, 'password=', 'password=hunter2') }) },
-      { label: 'The file does not exist yet', apply: (d) => ({ ...d, exists: false }) },
+      { label: '匹配 world 而不是 world=', apply: (d) => ({ ...d, find: withFind(d.find, 'world', 'world=/home/container/saves/Worlds/{{env.WORLD_NAME}}.wld', 'world=') }) },
+      { label: '文件中不存在的一行', apply: (d) => ({ ...d, find: withFind(d.find, 'password=', 'password=hunter2') }) },
+      { label: '文件尚不存在', apply: (d) => ({ ...d, exists: false }) },
     ],
   },
   yaml: {
@@ -662,7 +662,7 @@ const PARSER_SAMPLES: Record<ParserId, ParserSample> = {
       'listeners[0].query_port': '{{server.build.default.port}}',
       'servers.*.address': { 'regex:^(127\\.0\\.0\\.1|localhost)(:\\d{1,5})?$': '{{config.docker.interface}}$2' },
     }),
-    tries: [{ label: 'Use {{env.SERVER_IP}}', apply: (d) => ({ ...d, find: withFind(d.find, 'listeners[0].host', '{{env.SERVER_IP}}:{{server.build.default.port}}') }) }],
+    tries: [{ label: '使用 {{env.SERVER_IP}}', apply: (d) => ({ ...d, find: withFind(d.find, 'listeners[0].host', '{{env.SERVER_IP}}:{{server.build.default.port}}') }) }],
   },
   xml: {
     file: 'serverconfig.xml',
@@ -671,15 +671,15 @@ const PARSER_SAMPLES: Record<ParserId, ParserSample> = {
       'ServerSettings.Port': '{{server.build.default.port}}',
       'ServerSettings.Name': "[value='{{env.SERVER_NAME}}']",
     }),
-    tries: [{ label: 'Use {{server.build.port}}', apply: (d) => ({ ...d, find: withFind(d.find, 'ServerSettings.Port', '{{server.build.port}}') }) }],
+    tries: [{ label: '使用 {{server.build.port}}', apply: (d) => ({ ...d, find: withFind(d.find, 'ServerSettings.Port', '{{server.build.port}}') }) }],
   },
 };
 
 const PARSERS: ParserId[] = ['properties', 'ini', 'json', 'file', 'yaml', 'xml'];
 
 const NOT_PREVIEWED: Record<'yaml' | 'xml', string> = {
-  yaml: 'Wings reads the YAML into a map and sets keys the same way as the json parser: dots for nesting, [0] for a list item, and * for every item. It then writes the whole file back with keys sorted, four-space indents, and no comments.',
-  xml: "Wings turns the key into an element path, creates missing elements (unless the key has a *), and sets each element's text. A value written as [name='value'] sets that attribute instead. It writes the file back with two-space indents.",
+  yaml: 'Wings 将 YAML 读取为映射，并使用与 json 解析器相同的方式设置键：用点表示嵌套，用 [0] 表示列表项，用 * 表示每一项。然后它会将整个文件写回，键会排序，缩进为四个空格，且不保留注释。',
+  xml: "Wings 将键转换为元素路径，创建缺失的元素（除非键中包含 *），并设置每个元素的文本。写成 [name='value'] 的值则会设置该属性。它会以两个空格的缩进将文件写回。",
 };
 
 function initialDrafts(): Record<ParserId, ParserDraft> {
@@ -751,12 +751,12 @@ function diffLines(before: string[], after: string[], positional: boolean): { ma
 }
 
 const OUTCOME: Record<Outcome['status'], { tone: Tone | null; label: string }> = {
-  changed: { tone: 'green', label: 'set' },
-  added: { tone: 'blue', label: 'added' },
-  unchanged: { tone: null, label: 'same' },
-  skipped: { tone: 'yellow', label: 'skipped' },
-  none: { tone: 'red', label: 'not applied' },
-  error: { tone: 'red', label: 'error' },
+  changed: { tone: 'green', label: '已设置' },
+  added: { tone: 'blue', label: '已添加' },
+  unchanged: { tone: null, label: '相同' },
+  skipped: { tone: 'yellow', label: '已跳过' },
+  none: { tone: 'red', label: '未应用' },
+  error: { tone: 'red', label: '错误' },
 };
 
 function splitLines(text: string): string[] {
@@ -771,17 +771,16 @@ function FileView({ before, after, positional }: { before: string; after: string
   const { marks, removed } = diffLines(beforeLines, afterLines, positional);
   const changed = marks.filter((mark) => mark === 'changed').length;
   const reformatted = marks.filter((mark) => mark === 'reformatted').length;
-  const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
   const summary = [
-    changed ? `${plural(changed, 'line')} new or changed` : '',
-    reformatted ? `${plural(reformatted, 'line')} only re-spaced` : '',
-    removed ? `${plural(removed, 'line')} from the original gone` : '',
+    changed ? `${changed} 行新增或更改` : '',
+    reformatted ? `${reformatted} 行仅重新排版` : '',
+    removed ? `${removed} 行从原文件中移除` : '',
   ].filter(Boolean);
 
   return (
     <>
       <div className="overflow-x-auto rounded-lg border border-hairline bg-black py-3 font-mono text-mono-lg leading-relaxed">
-        {afterLines.length === 0 && <p className="px-4 text-fg-faint">(empty file)</p>}
+        {afterLines.length === 0 && <p className="px-4 text-fg-faint">（空文件）</p>}
         {afterLines.map((line, i) => (
           <div key={i} className={`flex min-w-max ${marks[i] === 'changed' ? 'bg-green/10' : ''}`}>
             <span className={`w-1 shrink-0 ${marks[i] === 'changed' ? 'bg-green' : marks[i] === 'reformatted' ? 'bg-fg-faint' : ''}`} aria-hidden="true" />
@@ -790,7 +789,7 @@ function FileView({ before, after, positional }: { before: string; after: string
           </div>
         ))}
       </div>
-      <p className="mt-2 text-ui-sm text-fg-subtle">{summary.length ? `${summary.join(', ')}.` : 'No lines changed.'}</p>
+      <p className="mt-2 text-ui-sm text-fg-subtle">{summary.length ? `${summary.join('，')}。` : '没有行发生变化。'}</p>
     </>
   );
 }
@@ -850,10 +849,10 @@ export function ConfigParserPlayground() {
   const panel = useMemo((): PanelState => {
     try {
       const find = parseOrderedJson(draft.find);
-      if (find.t !== 'object' && find.t !== 'array') return { error: 'find must be a JSON object.' };
+      if (find.t !== 'object' && find.t !== 'array') return { error: 'find 必须是 JSON 对象。' };
       return { replacements: panelReplacements(find, { uuid: env.P_SERVER_UUID, ip: server.ip, port: server.port, memory: server.memory, env }) };
     } catch (error) {
-      if (error instanceof JsonSyntaxError) return { error: `Not valid JSON: ${error.message}.` };
+      if (error instanceof JsonSyntaxError) return { error: `不是有效的 JSON：${error.message}。` };
       throw error;
     }
   }, [draft.find, env, server.ip, server.port, server.memory]);
@@ -866,37 +865,37 @@ export function ConfigParserPlayground() {
 
   const rowNotes = (r: PanelReplacement) => {
     const notes: Array<{ tone: Tone; text: string; placeholder?: string }> = r.notes.map((n) => ({ tone: n.tone, text: n.text, placeholder: n.placeholder }));
-    if (r.matchIsInt) notes.push({ tone: 'red', text: `PHP stores the key "${r.match}" as a number, and Wings can't read a number here.` });
-    if (r.ifValueIsInt) notes.push({ tone: 'red', text: `PHP stores "${r.ifValue}" as a number, and Wings can't read a number as if_value.` });
+    if (r.matchIsInt) notes.push({ tone: 'red', text: `PHP 将键 "${r.match}" 存储为数字，而 Wings 无法在这里读取数字。` });
+    if (r.ifValueIsInt) notes.push({ tone: 'red', text: `PHP 将 "${r.ifValue}" 存储为数字，而 Wings 无法将数字作为 if_value 读取。` });
     if (parser !== 'file') {
       const looked = lookupConfigurationValue(r.replaceWith, server.dockerInterface);
-      if (looked.note) notes.push({ tone: looked.note.tone, text: `Wings: ${looked.note.text}` });
+      if (looked.note) notes.push({ tone: looked.note.tone, text: `Wings：${looked.note.text}` });
     }
     if (r.ifValue !== null && !r.ifValueIsInt) {
       if (parser === 'properties') {
-        notes.push({ tone: 'blue', text: `Wings only replaces the value when it is exactly "${r.ifValue}".` });
+        notes.push({ tone: 'blue', text: `Wings 仅在值恰好为 "${r.ifValue}" 时才替换它。` });
       } else if (parser === 'json' || parser === 'yaml') {
         notes.push({
           tone: 'yellow',
           text: r.ifValue.startsWith('regex:')
-            ? 'Wings runs a regex: if_value only when the key is missing, so it never changes a value that is already there.'
-            : `Wings compares if_value with the whole ${r.match.includes('.*') ? 'item' : 'document'}, not the key, so this only sets the key when it is missing.`,
+            ? 'Wings 仅在键缺失时才运行 regex: if_value，因此它永远不会更改已经存在的值。'
+            : `Wings 将 if_value 与整个${r.match.includes('.*') ? '项' : '文档'}进行比较，而不是与键比较，因此它只会在键缺失时设置该键。`,
         });
       } else {
-        notes.push({ tone: 'yellow', text: `The ${parser} parser ignores if_value.` });
+        notes.push({ tone: 'yellow', text: `${parser} 解析器会忽略 if_value。` });
       }
     }
     if (parser === 'xml' && r.replaceWith.type === 'string') {
       const attribute = /^\[(\w+)='(.*)'\]$/.exec(lookupConfigurationValue(r.replaceWith, server.dockerInterface).value);
-      if (attribute) notes.push({ tone: 'blue', text: `Wings sets the ${attribute[1]} attribute to "${attribute[2]}" instead of the element's text.` });
+      if (attribute) notes.push({ tone: 'blue', text: `Wings 会将 ${attribute[1]} 属性设置为 "${attribute[2]}"，而不是设置元素的文本。` });
     }
     return notes;
   };
 
   return (
-    <Widget title="Configuration file playground">
+    <Widget title="配置文件实验场">
       <div className="@container">
-      <Segmented label="Parser" value={parser} onChange={setParser} options={PARSERS.map((p) => ({ value: p, label: p }))} />
+      <Segmented label="解析器" value={parser} onChange={setParser} options={PARSERS.map((p) => ({ value: p, label: p }))} />
       <TryRow
         items={sample.tries.map((t) => ({
           label: t.label,
@@ -906,7 +905,7 @@ export function ConfigParserPlayground() {
 
       <div className="mt-5 grid gap-5 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0">
-          <Label>The egg&apos;s configuration files</Label>
+          <Label>egg 的配置文件</Label>
           <p className="mb-1.5 font-mono text-mono-md text-fg-subtle">
             &quot;{sample.file}&quot;: {'{'} &quot;parser&quot;: &quot;{parser}&quot;, &quot;find&quot;:
           </p>
@@ -914,37 +913,37 @@ export function ConfigParserPlayground() {
           <p className="mt-1.5 font-mono text-mono-md text-fg-subtle">{'}'}</p>
         </div>
         <div className="min-w-0">
-          <Label>The server</Label>
+          <Label>服务器</Label>
           <div className="grid grid-cols-2 gap-2.5">
-            <Field label="Allocation IP">
-              <Input label="Allocation IP" value={server.ip} onChange={(ip) => setServer((s) => ({ ...s, ip }))} />
+            <Field label="分配 IP">
+              <Input label="分配 IP" value={server.ip} onChange={(ip) => setServer((s) => ({ ...s, ip }))} />
             </Field>
-            <Field label="Allocation port">
-              <Input label="Allocation port" value={server.port} onChange={(port) => setServer((s) => ({ ...s, port }))} />
+            <Field label="分配端口">
+              <Input label="分配端口" value={server.port} onChange={(port) => setServer((s) => ({ ...s, port }))} />
             </Field>
-            <Field label="Memory (MiB)">
-              <Input label="Memory in MiB" value={server.memory} onChange={(memory) => setServer((s) => ({ ...s, memory }))} />
+            <Field label="内存（MiB）">
+              <Input label="内存（MiB）" value={server.memory} onChange={(memory) => setServer((s) => ({ ...s, memory }))} />
             </Field>
-            <Field label="Docker interface">
-              <Input label="Docker interface" value={server.dockerInterface} onChange={(dockerInterface) => setServer((s) => ({ ...s, dockerInterface }))} />
+            <Field label="Docker 接口">
+              <Input label="Docker 接口" value={server.dockerInterface} onChange={(dockerInterface) => setServer((s) => ({ ...s, dockerInterface }))} />
             </Field>
           </div>
-          <Field label="Variables, one NAME=value per line" className="mt-2.5">
-            <TextArea label="Variables" value={variablesText} onChange={setVariablesText} rows={3} />
+          <Field label="变量，每行一个 NAME=value" className="mt-2.5">
+            <TextArea label="变量" value={variablesText} onChange={setVariablesText} rows={3} />
           </Field>
-          <p className="mt-1.5 text-note text-fg-subtle">{'{{env.*}}'} also sees STARTUP, P_SERVER_UUID, and P_SERVER_LOCATION.</p>
+          <p className="mt-1.5 text-note text-fg-subtle">{'{{env.*}}'} 还能看到 STARTUP、P_SERVER_UUID 和 P_SERVER_LOCATION。</p>
         </div>
       </div>
 
       <div className="mt-5">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <Label>The file before the server starts</Label>
+          <Label>服务器启动前的文件</Label>
           <Check checked={draft.exists} onChange={(exists) => setDraft({ exists })}>
-            The file exists
+            文件存在
           </Check>
         </div>
         <TextArea
-          label={`${sample.file} before`}
+          label={`${sample.file} 启动前`}
           value={draft.exists ? draft.input : ''}
           onChange={(input) => setDraft({ input })}
           rows={Math.min(14, Math.max(5, draft.input.split('\n').length))}
@@ -952,17 +951,16 @@ export function ConfigParserPlayground() {
         />
       </div>
 
-      <Section title="1. What the Panel sends Wings">
+      <Section title="1. Panel 发送给 Wings 的内容">
         {'error' in panel ? (
           <p className="text-note text-red">{panel.error}</p>
         ) : replacements.length === 0 ? (
-          <p className="text-note text-fg-subtle">No settings. Add keys to find.</p>
+          <p className="text-note text-fg-subtle">没有设置。请向 find 添加键。</p>
         ) : (
           <>
             {dropped && (
               <p className="mb-2 rounded-lg border border-red/30 bg-red/10 px-3 py-2 text-note text-red">
-                Wings can&apos;t read this file&apos;s settings, so it drops all of them and only rewrites the file. A key that is a whole number, such as
-                &quot;25565&quot;, reaches Wings as a number.
+                Wings 无法读取此文件的设置，因此它会丢弃所有设置，只重写文件。像 &quot;25565&quot; 这样的整数键会以数字形式到达 Wings。
               </p>
             )}
             <ul className="rounded-lg border border-hairline bg-surface px-3 py-1">
@@ -975,23 +973,23 @@ export function ConfigParserPlayground() {
       </Section>
 
       <Section
-        title="2. The file after Wings updates it"
-        aside={result && (result.ok ? <Status tone="green">updated</Status> : <Status tone="red">left unchanged</Status>)}
+        title="2. Wings 更新后的文件"
+        aside={result && (result.ok ? <Status tone="green">已更新</Status> : <Status tone="red">保持不变</Status>)}
       >
         {!previewable ? (
           <div className="rounded-lg border border-yellow/30 bg-yellow/10 px-3 py-2 text-note text-fg-muted">
-            <p className="text-yellow">Wings supports the {parser} parser, but this page can&apos;t preview it.</p>
+            <p className="text-yellow">Wings 支持 {parser} 解析器，但此页面无法预览它。</p>
             <p className="mt-1">{NOT_PREVIEWED[parser as 'yaml' | 'xml']}</p>
           </div>
         ) : !result ? (
-          <p className="text-note text-fg-subtle">Fix the find rules first.</p>
+          <p className="text-note text-fg-subtle">请先修正 find 规则。</p>
         ) : (
           <>
             {!result.ok && (
               <p className="mb-2 rounded-lg border border-red/30 bg-red/10 px-3 py-2 text-note text-red">
                 {draft.exists
-                  ? 'Wings can’t update the file, logs this error, and starts the server with the file as it was: '
-                  : 'Wings creates an empty file, can’t parse it, and leaves it empty: '}
+                  ? 'Wings 无法更新文件，会记录此错误，并使用原来的文件启动服务器：'
+                  : 'Wings 会创建一个空文件，无法解析它，并将其保持为空：'}
                 {result.error}
               </p>
             )}

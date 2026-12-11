@@ -1,8 +1,8 @@
 {
-  "title": "API Reference (1.x)",
+  "title": "API 参考（1.x）",
   "pages": [
     "index",
-    "---Client API---",
+    "---客户端 API---",
     "client-general",
     "client-account",
     "client-server",
@@ -14,7 +14,7 @@
     "client-server-backups",
     "client-server-startup",
     "client-server-settings",
-    "---Application API---",
+    "---应用 API---",
     "application-users",
     "application-nodes",
     "application-nodes-allocations",

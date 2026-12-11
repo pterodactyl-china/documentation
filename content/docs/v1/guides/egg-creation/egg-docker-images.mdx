@@ -1,83 +1,83 @@
 ---
-title: Egg Docker Images
-description: Available Docker images and yolks for Pterodactyl eggs
+title: Egg Docker 镜像
+description: 可用于 Pterodactyl egg 的 Docker 镜像和 yolks
 ---
 
-The [Pterodactyl yolks repository](https://github.com/pterodactyl/yolks) provides a variety of Docker images (called yolks) specifically designed for use with Pterodactyl eggs.
+[Pterodactyl yolks 仓库](https://github.com/pterodactyl/yolks)提供了各种专门为 Pterodactyl egg 设计的 Docker 镜像（称为 yolks）。
 
-These images provide the necessary runtime environments for game servers, bots, utilities, databases, and other services.
-Pterodactyl eggs run within Docker containers.
-The **Docker image** for an egg defines the base operating system and software environment available to the server. Choosing the right image is important:
+这些镜像为游戏服务器、机器人、实用工具、数据库和其他服务提供了必要的运行时环境。
+Pterodactyl egg 在 Docker 容器中运行。
+egg 的 **Docker 镜像**定义了服务器可用的基础操作系统和软件环境。选择正确的镜像很重要：
 
-- Pterodactyl maintains an official repository of images (called **Yolks**) covering many common games, languages, and services.
-- You may also use a [Custom Docker Image](/v1/guides/egg-creation/creating-custom-image) for unique requirements.
+- Pterodactyl 维护着一个官方镜像仓库（称为 **Yolks**），涵盖许多常见游戏、语言和服务。
+- 你也可以针对特殊需求使用[自定义 Docker 镜像](/v1/guides/egg-creation/creating-custom-image)。
 
-## Categories of Yolks
+## Yolks 分类
 
-### General Purpose
+### 通用
 
-| Image | Description |
+| 镜像 | 描述 |
 |-------|-------------|
-| `oses` | Base operating system images used to build other yolks. Includes core utilities for most container environments. |
-| `installers` | Includes tools like `curl` and `wget`, commonly used to simplify and speed up installation scripts. |
+| `oses` | 用于构建其他 yolks 的基础操作系统镜像。包含大多数容器环境的核心工具。 |
+| `installers` | 包含 `curl` 和 `wget` 等工具，通常用于简化和加速安装脚本。 |
 
-### Programming Languages
+### 编程语言
 
-| Image | Description |
+| 镜像 | 描述 |
 |-------|-------------|
-| `go` | An environment for Go (Golang) applications. Used for servers or tools written in Go. |
-| `java` | Supports running Java applications, including Minecraft servers and Java-based tools. |
-| `nodejs` | Provides Node.js and npm for JavaScript-based apps like bots, utilities, etc. |
-| `python` | Used to run or build Python applications, scripts, or automation tools. |
-| `rust` | Provides an environment for building or running applications developed in Rust. |
+| `go` | 用于 Go (Golang) 应用程序的环境。用于以 Go 编写的服务器或工具。 |
+| `java` | 支持运行 Java 应用程序，包括 Minecraft 服务器和基于 Java 的工具。 |
+| `nodejs` | 为基于 JavaScript 的应用（如机器人、实用工具等）提供 Node.js 和 npm。 |
+| `python` | 用于运行或构建 Python 应用程序、脚本或自动化工具。 |
+| `rust` | 提供用于构建或运行以 Rust 开发的应用程序的环境。 |
 
-### Databases
+### 数据库
 
-| Image | Description |
+| 镜像 | 描述 |
 |-------|-------------|
-| `mariadb` | A drop-in replacement for MySQL, used for web apps and game server databases. |
-| `mongodb` | A NoSQL database suited for dynamic data structures and fast performance. |
-| `postgres` | Relational SQL database known for advanced features and data integrity. |
-| `redis` | In-memory data structure store, used for caching and high-performance applications. |
+| `mariadb` | MySQL 的即插即用替代品，用于 Web 应用和游戏服务器数据库。 |
+| `mongodb` | 适用于动态数据结构和快速性能的 NoSQL 数据库。 |
+| `postgres` | 关系型 SQL 数据库，以高级功能和数据完整性著称。 |
+| `redis` | 内存数据结构存储，用于缓存和高性能应用。 |
 
-### Game Tools
+### 游戏工具
 
-| Image | Description |
+| 镜像 | 描述 |
 |-------|-------------|
-| `steamcmd` | Allows downloading and managing game servers from Steam (e.g. ARK, CS:GO, Valheim). |
-| `wine` | Runs Windows-based applications in Linux containers — useful for games that don't have Linux builds. |
+| `steamcmd` | 允许从 Steam 下载和管理游戏服务器（例如 ARK、CS:GO、Valheim）。 |
+| `wine` | 在 Linux 容器中运行基于 Windows 的应用程序——适用于没有 Linux 版本的游戏。 |
 
-### Other
+### 其他
 
-| Image | Description |
+| 镜像 | 描述 |
 |-------|-------------|
-| `mono` | Environment for .NET applications using the Mono runtime. Supports C# programs and older .NET games. |
-| `voice` | Optimized for voice servers or tools like TeamSpeak or Mumble. |
+| `mono` | 使用 Mono 运行时的 .NET 应用程序环境。支持 C# 程序和较旧的 .NET 游戏。 |
+| `voice` | 针对语音服务器或 TeamSpeak、Mumble 等工具进行优化。 |
 
-## Architecture Support
+## 架构支持
 
-Most yolks support both `amd64` and `arm64` architectures. Always check the image documentation to confirm compatibility with your server hardware.
+大多数 yolks 同时支持 `amd64` 和 `arm64` 架构。请始终查看镜像文档，以确认与你的服务器硬件的兼容性。
 
-## Custom Images
+## 自定义镜像
 
-Requirements:
-- Must include all runtime dependencies.
-- Must set `ENV USER=container HOME=/home/container` and `WORKDIR /home/container`.
-- Use Alpine/Debian minimal bases where possible.
+要求：
+- 必须包含所有运行时依赖。
+- 必须设置 `ENV USER=container HOME=/home/container` 和 `WORKDIR /home/container`。
+- 尽可能使用 Alpine/Debian 最小基础镜像。
 
-If you want to build your own Docker image for an egg, refer to the [Creating a Custom Docker Image](/v1/guides/egg-creation/creating-custom-image) guide for best practices on building and tagging images for Pterodactyl.
+如果你想为 egg 构建自己的 Docker 镜像，请参阅[创建自定义 Docker 镜像](/v1/guides/egg-creation/creating-custom-image)指南，了解为 Pterodactyl 构建和标记镜像的最佳实践。
 
-## Providing Multiple Images
+## 提供多个镜像
 
-An egg can offer **multiple Docker images** for the server owner to choose from. To do this, list each image on a new line in the egg's Docker Image field (in the egg configuration). You can optionally prepend a display name to each image using the format:
+一个 egg 可以提供**多个 Docker 镜像**供服务器所有者选择。为此，请在 egg 的 Docker Image 字段（在 egg 配置中）中将每个镜像列在新的一行。你可以选择使用以下格式为每个镜像添加显示名称前缀：
 `Display Name|docker/image:tag`
 
-For example, you might offer two Java images for a Minecraft egg:
+例如，你可以为 Minecraft egg 提供两个 Java 镜像：
 - `Java 17|ghcr.io/pterodactyl/yolks:java_17`
 - `Java 21|ghcr.io/pterodactyl/yolks:java_21`
 
-This would present the user with a dropdown choice between **"Java 17"** and **"Java 21"** when deploying the server. The text before the `|` is the friendly name shown in the panel, and the text after the `|` is the actual Docker image to use.
+这样在部署服务器时，会向用户呈现一个在 **"Java 17"** 和 **"Java 21"** 之间选择的下拉列表。`|` 之前的文本是显示在面板中的友好名称，`|` 之后的文本是实际要使用的 Docker 镜像。
 
 <Callout type="info">
-If you're not sure which image to use for your egg, start with one of the [Official Yolks](https://github.com/pterodactyl/yolks) that closely matches your server's requirements. These images are maintained by the community and cover most common use cases.
+如果你不确定为 egg 使用哪个镜像，请先从与你的服务器需求最接近的[官方 Yolks](https://github.com/pterodactyl/yolks) 之一开始。这些镜像由社区维护，涵盖大多数常见用例。
 </Callout>

@@ -1,28 +1,28 @@
 ---
-title: Requirements
-description: The software Pterodactyl 2.0 needs, and how it works with Wings.
+title: 环境要求
+description: Pterodactyl 2.0 所需的软件，以及它与 Wings 的配合方式。
 ---
 
-## Introduction
+## 简介
 
-The Panel needs the software below. The [Docker image](./docker.mdx) includes everything except the database and Redis.
+面板需要以下软件。[Docker 镜像](./docker.mdx)除数据库和 Redis 外已包含全部内容。
 
-## Panel Requirements
+## 面板要求
 
-Your server needs:
+你的服务器需要：
 
-- PHP 8.3 or 8.4
+- PHP 8.3 或 8.4
 - Composer 2
-- MariaDB 10.11 or 11, or MySQL 8 or 9
+- MariaDB 10.11 或 11，或 MySQL 8 或 9
 - Redis
-- A web server, such as NGINX, that serves the Panel's `public` directory
-- A queue worker and a cron entry for the scheduler
+- 一个 Web 服务器（例如 NGINX），用于提供面板的 `public` 目录
+- 一个队列工作进程和一个用于调度器的 cron 条目
 
-The Panel is tested against each of these PHP and database versions. Other databases, such as PostgreSQL and SQLite, are not supported.
+面板已针对上述各个 PHP 和数据库版本进行测试。其他数据库（例如 PostgreSQL 和 SQLite）不受支持。
 
-### PHP Extensions
+### PHP 扩展
 
-Most PHP installations include some required extensions, such as OpenSSL, Sodium, and Tokenizer. These usually need a separate install:
+大多数 PHP 安装已包含一些必需的扩展，例如 OpenSSL、Sodium 和 Tokenizer。以下扩展通常需要单独安装：
 
 - BCMath
 - Intl
@@ -31,48 +31,48 @@ Most PHP installations include some required extensions, such as OpenSSL, Sodium
 - XML
 - Zip
 
-On Ubuntu and Debian, install PHP 8.3 with every required extension. Debian, Ubuntu 26.04 and Ubuntu 22.04 first need a PHP repository from [Getting Started](./getting-started.mdx#installing-dependencies):
+在 Ubuntu 和 Debian 上，安装 PHP 8.3 及所有必需的扩展。Debian、Ubuntu 26.04 和 Ubuntu 22.04 需要先从[快速开始](./getting-started.mdx#installing-dependencies)安装 PHP 软件源：
 
 ```bash
 apt -y install php8.3 php8.3-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,zip,intl}
 ```
 
-To check that PHP has everything, run this from the Panel directory:
+要确认 PHP 已具备所有内容，请在面板目录中运行：
 
 ```bash
 composer check-platform-reqs --no-dev
 ```
 
-If PHP-FPM uses a different PHP installation than the command line, give it the same extensions.
+如果 PHP-FPM 使用的 PHP 安装与命令行不同，请为其安装相同的扩展。
 
-### Building From Source
+### 从源代码构建 [#building-from-source]
 
-Release downloads and the Docker image include the built frontend. A Panel installed from a branch or a source checkout has to build it, which needs Node.js 22.12 or newer. From the Panel directory, run:
+发行版下载包和 Docker 镜像已包含构建好的前端。从分支或源代码检出安装的面板需要自行构建前端，这需要 Node.js 22.12 或更高版本。在面板目录中运行：
 
 ```bash
 npm ci
 npm run build:production
 ```
 
-## Operating Systems
+## 操作系统
 
-Pterodactyl officially supports two ways to run the Panel:
+Pterodactyl 正式支持两种运行面板的方式：
 
-- A native installation on Ubuntu 22.04, 24.04 or 26.04, or Debian 12 or 13. See [Getting Started](./getting-started.mdx).
-- The [Docker image](./docker.mdx), which supports AMD64 and ARM64.
+- 在 Ubuntu 22.04、24.04 或 26.04，或 Debian 12 或 13 上进行原生安装。参见[快速开始](./getting-started.mdx)。
+- [Docker 镜像](./docker.mdx)，支持 AMD64 和 ARM64。
 
-Other Linux distributions may work, but often need changed installation steps, and we cannot help with them. The upgrade from 1.x was tested on Ubuntu 24.04.
+其他 Linux 发行版可能也能使用，但通常需要修改安装步骤，我们无法为其提供帮助。从 1.x 的升级已在 Ubuntu 24.04 上测试。
 
-## Wings
+## Wings [#wings]
 
-Wings runs on each node and manages your game servers with Docker. Install it separately. It is not part of the Panel image.
+Wings 运行在每个节点上，使用 Docker 管理你的游戏服务器。它需要单独安装，不属于面板镜像的一部分。
 
-There is no Wings version table for 2.0 yet. Wings 1.13.2 and 1.13.3 work with the 2.0 Panel, and handled all of this in testing without changes:
+2.0 目前还没有 Wings 版本对照表。Wings 1.13.2 和 1.13.3 可与 2.0 面板配合使用，并在测试中无需改动即可处理以下所有内容：
 
-- Power actions and server status.
-- Files and the console.
-- SFTP, with passwords and with SSH keys.
-- Schedules.
-- Backups.
+- 电源操作和服务器状态。
+- 文件和控制台。
+- SFTP，支持密码和 SSH 密钥。
+- 计划任务。
+- 备份。
 
 {/* Verified against panel v2.0.0-beta.1: composer.json, Dockerfile, package.json, and the CI test matrix (PHP 8.3/8.4, mariadb:10.11/11, mysql:8/9) and install workflow. */}

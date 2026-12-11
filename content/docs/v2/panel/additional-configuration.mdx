@@ -1,32 +1,32 @@
 ---
-title: Additional Configuration
-description: Configure backups, reverse proxies, reCAPTCHA, two-factor authentication, and telemetry.
+title: 其他配置
+description: 配置备份、反向代理、reCAPTCHA、两步验证和遥测。
 ---
 
-## Backups
+## 备份
 
-The backup driver in the Panel's `.env` file sets where server backups are stored.
+面板 `.env` 文件中的备份驱动决定服务器备份的存储位置。
 
-After you change drivers, users can still download and delete backups made with the previous one. If you move from S3 to local backups, keep your S3 settings in `.env` so older backups stay available.
+更改驱动后，用户仍然可以下载和删除使用之前驱动创建的备份。如果你从 S3 迁移到本地备份，请把 S3 设置保留在 `.env` 中，以便旧备份仍然可用。
 
-### Local Backups
+### 本地备份
 
-By default, Wings stores backups on each node. To set this explicitly, add to `.env`:
+默认情况下，Wings 把备份存储在每个节点上。要显式设置这一点，请在 `.env` 中添加：
 
 ```bash
 APP_BACKUP_DRIVER=wings
 ```
 
-Wings stores them in the `backup_directory` set in its `config.yml`:
+Wings 将它们存储在 `config.yml` 中设置的 `backup_directory` 里：
 
 ```yml
 system:
   backup_directory: /path/to/backup/storage
 ```
 
-### S3 Backups
+### S3 备份
 
-To store backups in Amazon S3 or S3-compatible storage, add to `.env`:
+要把备份存储在 Amazon S3 或兼容 S3 的存储中，请在 `.env` 中添加：
 
 ```bash
 APP_BACKUP_DRIVER=s3
@@ -38,44 +38,44 @@ AWS_BACKUPS_BUCKET=
 AWS_ENDPOINT=
 ```
 
-For services that need path-style addresses, such as `domain.com/bucket` instead of `bucket.domain.com`, also add:
+对于需要 path-style 地址的服务（例如使用 `domain.com/bucket` 而不是 `bucket.domain.com`），还需添加：
 
 ```bash
 AWS_USE_PATH_STYLE_ENDPOINT=true
 ```
 
-#### Multipart Uploads
+#### 分段上传
 
-Backups upload to S3 in parts of up to 5 GB, and each upload link is valid for 60 minutes. To change these, set `BACKUP_MAX_PART_SIZE` in bytes and `BACKUP_PRESIGNED_URL_LIFESPAN` in minutes. For 1 GB parts and 120-minute links:
+备份以最大 5 GB 的分段上传到 S3，每个上传链接有效期为 60 分钟。要更改这些设置，请以字节为单位设置 `BACKUP_MAX_PART_SIZE`，以分钟为单位设置 `BACKUP_PRESIGNED_URL_LIFESPAN`。例如使用 1 GB 的分段和 120 分钟的链接：
 
 ```bash
 BACKUP_MAX_PART_SIZE=1073741824
 BACKUP_PRESIGNED_URL_LIFESPAN=120
 ```
 
-#### Storage Class
+#### 存储类别
 
-To use a different S3 storage class, set `AWS_BACKUPS_STORAGE_CLASS`. The default is `STANDARD`:
+要使用其他 S3 存储类别，请设置 `AWS_BACKUPS_STORAGE_CLASS`。默认值为 `STANDARD`：
 
 ```bash
 AWS_BACKUPS_STORAGE_CLASS=STANDARD_IA
 ```
 
-## Reverse Proxies
+## 反向代理 [#reverse-proxies]
 
-Behind a reverse proxy, such as Cloudflare, NGINX, Apache, or Caddy, the Panel must trust the proxy. Otherwise it thinks it is served over HTTP instead of HTTPS, and you may be unable to sign in.
+在反向代理（例如 Cloudflare、NGINX、Apache 或 Caddy）之后，面板必须信任该代理。否则它会认为自己是通过 HTTP 而不是 HTTPS 提供服务，你可能无法登录。
 
-Set `TRUSTED_PROXIES` in `.env` to your proxies' IP addresses, separated by commas. For a proxy on the same machine:
+请把 `.env` 中的 `TRUSTED_PROXIES` 设置为代理的 IP 地址，多个地址用逗号分隔。对于同一台机器上的代理：
 
 ```bash
 TRUSTED_PROXIES=127.0.0.1
 ```
 
-`TRUSTED_PROXIES=*` trusts every proxy, but we recommend listing the addresses.
+`TRUSTED_PROXIES=*` 会信任所有代理，但我们建议列出具体地址。
 
 ### NGINX
 
-When NGINX is the proxy, its `location` block must pass these headers to the Panel:
+当 NGINX 作为代理时，其 `location` 块必须把这些头传递给面板：
 
 ```nginx
 proxy_set_header X-Real-IP $remote_addr;
@@ -89,7 +89,7 @@ proxy_request_buffering off;
 
 ### Cloudflare
 
-With Cloudflare's proxy, set `TRUSTED_PROXIES` to [Cloudflare's IP ranges](https://www.cloudflare.com/ips/):
+使用 Cloudflare 的代理时，请把 `TRUSTED_PROXIES` 设置为 [Cloudflare 的 IP 范围](https://www.cloudflare.com/ips/)：
 
 ```bash
 TRUSTED_PROXIES=173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22
@@ -97,93 +97,93 @@ TRUSTED_PROXIES=173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,14
 
 ## reCAPTCHA
 
-Invisible reCAPTCHA protects the login page from brute-force attacks. Suspicious login attempts may get a reCAPTCHA challenge.
+Invisible reCAPTCHA 可保护登录页面免受暴力破解攻击。可疑的登录尝试可能会收到 reCAPTCHA 质询。
 
-### Using Your Own Keys
+### 使用你自己的密钥
 
-The Panel ships with shared reCAPTCHA keys. Create your own in the [reCAPTCHA admin console](https://www.google.com/recaptcha/admin), then enter them under **Admin → Settings → Advanced**, in **reCAPTCHA Website Key** and **reCAPTCHA Secret Key**.
+面板自带共享的 reCAPTCHA 密钥。请在 [reCAPTCHA 管理控制台](https://www.google.com/recaptcha/admin)中创建你自己的密钥，然后在 **管理 → 设置 → 高级** 中填入 **reCAPTCHA 站点密钥** 和 **reCAPTCHA 密钥**。
 
-### Turning Off reCAPTCHA
+### 关闭 reCAPTCHA
 
 <Callout type="warn">
-We do not recommend turning off reCAPTCHA. It makes brute-force attacks on user accounts harder.
+我们不建议关闭 reCAPTCHA。它会让针对用户账户的暴力破解攻击更加困难。
 </Callout>
 
-If users have trouble signing in, or your Panel is not reachable from the internet, turn off **reCAPTCHA Enabled** under **Admin → Settings → Advanced**.
+如果用户无法登录，或者你的面板无法从互联网访问，请在 **管理 → 设置 → 高级** 下关闭 **启用 reCAPTCHA**。
 
-If you cannot sign in, change it in the database. Open the database console:
+如果你自己无法登录，请在数据库中更改它。打开数据库控制台：
 
 ```bash
 mariadb -u root
 ```
 
-Then run:
+然后运行：
 
 ```sql
 INSERT INTO panel.settings (`key`, value) VALUES ('settings::recaptcha:enabled', 'false')
     ON DUPLICATE KEY UPDATE value = 'false';
 ```
 
-## Two-Factor Authentication
+## 两步验证
 
-To require two-factor authentication for every user, set **Require 2-Factor Authentication** under **Admin → Settings → General**.
+要为所有用户强制启用两步验证，请在 **管理 → 设置 → 常规** 下设置 **要求双因素认证**。
 
-### Removing the Requirement Without the Panel
+### 不通过面板移除该要求
 
-If you cannot sign in to change it, open the database console with `mariadb -u root` and run:
+如果你无法登录面板来更改它，请使用 `mariadb -u root` 打开数据库控制台并运行：
 
 ```sql
 INSERT INTO panel.settings (`key`, value) VALUES ('settings::pterodactyl:auth:2fa_required', 0)
     ON DUPLICATE KEY UPDATE value = 0;
 ```
 
-### Turning Off Two-Factor Authentication for a User
+### 为某个用户关闭两步验证
 
-If a user loses their authenticator, run this from `/var/www/pterodactyl` and enter their email address when asked:
+如果用户丢失了身份验证器，请在 `/var/www/pterodactyl` 中运行下面的命令，并在提示时输入其电子邮件地址：
 
 ```bash
 php artisan p:user:disable2fa
 ```
 
-## Telemetry
+## 遥测 [#telemetry]
 
-Once a day, the Panel sends anonymous statistics about itself and its nodes to the Pterodactyl team. Telemetry is on by default.
+面板每天会向 Pterodactyl 团队发送一次关于自身及其节点的匿名统计信息。遥测默认开启。
 
-The data is not sold or used for advertising. We may publish combined statistics, or share them with others, to help improve Pterodactyl.
+这些数据不会被出售或用于广告。我们可能会发布汇总统计信息或与他人分享，以帮助改进 Pterodactyl。
 
-### What Is Collected
+### 收集的内容
 
-To see exactly what your Panel sends, run:
+要查看你的面板确切发送了什么，请运行：
 
 ```bash
 php artisan p:telemetry
 ```
 
-It includes:
+其中包括：
 
-- **Panel:**
-  - A random ID for your Panel installation.
-  - The Panel version and PHP version.
-  - The backup, cache, and database drivers, and the database version.
-- **Totals:**
-  - Allocations and used allocations.
-  - Backups and their total size.
-  - Eggs, locations, and mounts.
-  - Nodes and servers, including suspended servers.
-  - Users, including administrators.
-- **For each node:**
-  - Its ID and Wings version.
-  - Docker's version, cgroup driver and version, storage driver, and container counts.
-  - The system's architecture, CPU threads, memory, kernel version, and operating system.
+- **面板：**
+  - 你的面板安装的随机 ID。
+  - 面板版本和 PHP 版本。
+  - 备份、缓存和数据库驱动，以及数据库版本。
+- **总计：**
+  - 分配和已使用的分配。
+  - 备份及其总大小。
+  - Egg、位置和挂载。
+  - 节点和服务器，包括已暂停的服务器。
+  - 用户，包括管理员。
+- **对于每个节点：**
+  - 其 ID 和 Wings 版本。
+  - Docker 的版本、cgroup 驱动及版本、存储驱动和容器数量。
+  - 系统的架构、CPU 线程数、内存、内核版本和操作系统。
 
-The collection code is in `app/Services/Telemetry/TelemetryCollectionService.php`.
+收集代码位于 `app/Services/Telemetry/TelemetryCollectionService.php`。
 
-### Turning Telemetry Off or On
+### 关闭或开启遥测
 
-To turn telemetry off, set this in `.env`:
+要关闭遥测，请在 `.env` 中设置：
 
 ```bash
 PTERODACTYL_TELEMETRY_ENABLED=false
 ```
 
-To turn it back on, set it to `true` or remove the line. You can also choose during `php artisan p:environment:setup`, or pass it `--telemetry=false`.
+要重新开启，请将其设为 `true` 或删除该行。你也可以在 `php artisan p:environment:setup` 期间选择，或向其传入 `--telemetry=false`。

@@ -1,41 +1,41 @@
 ---
-title: Changes From 1.x
-description: The changes in Pterodactyl 2.0 that affect existing 1.x installations.
+title: 1.x 以来的变化
+description: Pterodactyl 2.0 中影响现有 1.x 安装的变更。
 ---
 
-## Introduction
+## 简介
 
-This page lists the 2.0 changes that affect 1.x installations, and how likely each one is to affect you. To upgrade, follow [Upgrading From 1.x](./upgrading-from-v1.mdx).
+本页列出了影响 1.x 安装的 2.0 变更，以及每一项影响你的可能性。要升级，请遵循[从 1.x 升级](./upgrading-from-v1.mdx)。
 
 <ImpactIndex />
 
-## High Impact Changes
+## 高影响变更
 
-### PHP 8.3 and the Intl Extension
+### PHP 8.3 与 Intl 扩展 [#php-83-and-the-intl-extension]
 
-**Likelihood Of Impact: High**
+**影响可能性：高**
 
-The Panel now needs PHP 8.3 or newer and the `intl` PHP extension. 1.x also ran on PHP 8.2, and the 1.x installation guide does not install `intl`. On Ubuntu, install it with:
+面板现在需要 PHP 8.3 或更高版本以及 `intl` PHP 扩展。1.x 也支持在 PHP 8.2 上运行，而 1.x 安装指南不会安装 `intl`。在 Ubuntu 上，请使用以下命令安装：
 
 ```bash
 apt install php8.3-intl
 ```
 
-If `php -v` shows a version older than 8.3, upgrade PHP first with [Upgrading PHP](../guides/configuration/php-upgrade.mdx). [Requirements](../panel/requirements.mdx) has the full list.
+如果 `php -v` 显示的版本低于 8.3，请先通过[升级 PHP](../guides/configuration/php-upgrade.mdx) 升级 PHP。[环境要求](../panel/requirements.mdx)提供了完整列表。
 
-### Upgrading With p:upgrade
+### 使用 p:upgrade 升级 [#upgrading-with-pupgrade]
 
-**Likelihood Of Impact: High**
+**影响可能性：高**
 
-Do not use `php artisan p:upgrade` or the 1.x update steps to move to 2.0. Both unpack the new release over your 1.x files, which leaves your Panel offline.
+不要使用 `php artisan p:upgrade` 或 1.x 的更新步骤来迁移到 2.0。两者都会把新发行版解压覆盖到你的 1.x 文件上，从而导致面板离线。
 
-Instead, follow [Upgrading From 1.x](./upgrading-from-v1.mdx), which installs 2.0 in a new directory.
+请改为遵循[从 1.x 升级](./upgrading-from-v1.mdx)，它会把 2.0 安装到新目录中。
 
-### Nest Endpoints Removed From the Application API
+### Application API 中的 Nest 端点已移除 [#nest-endpoints-removed-from-the-application-api]
 
-**Likelihood Of Impact: High**
+**影响可能性：高**
 
-The `/api/application/nests` endpoints are removed and now return `404`. Use the egg and tag endpoints instead:
+`/api/application/nests` 端点已被移除，现在返回 `404`。请改用 egg 和标签端点：
 
 | 1.x | 2.0 |
 | --- | --- |
@@ -44,67 +44,67 @@ The `/api/application/nests` endpoints are removed and now return `404`. Use the
 | `GET /api/application/nests/{nest}/eggs` | `GET /api/application/eggs?filter[tag]={slug}` |
 | `GET /api/application/nests/{nest}/eggs/{egg}` | `GET /api/application/eggs/{egg}` |
 
-When the upgrade turns a nest with two or more eggs into a tag, the tag stores the nest's ID in its `legacy_nest_id` attribute, so integrations that stored nest IDs can find the matching tag. Not every nest becomes a tag; see [Review Egg Tags](./upgrading-from-v1.mdx#review-egg-tags). To get an egg's tags, add `?include=tags` to an egg request. The tag endpoints need the same read permission as the egg endpoints.
+当升级过程把包含两个或更多 egg 的 nest 转换为标签时，该标签会把 nest 的 ID 存放在其 `legacy_nest_id` 属性中，这样存储了 nest ID 的集成就能找到对应的标签。并非每个 nest 都会变成标签；参见[检查 Egg 标签](./upgrading-from-v1.mdx#review-egg-tags)。要获取 egg 的标签，请在 egg 请求中加上 `?include=tags`。标签端点需要与 egg 端点相同的读取权限。
 
-This mostly affects billing modules. If you use the official [WHMCS module](https://github.com/pterodactyl/whmcs), update it before you upgrade the Panel; the updated module works with 1.x and 2.0. For any other billing module, ask its developer whether it supports 2.0.
+这主要影响计费模块。如果你使用官方 [WHMCS 模块](https://github.com/pterodactyl/whmcs)，请在升级面板前更新它；更新后的模块同时兼容 1.x 和 2.0。对于其他计费模块，请向其开发者咨询是否支持 2.0。
 
-Existing API keys keep working, as do the other Application API requests billing modules make, such as creating, suspending, and deleting servers.
+现有 API 密钥仍然可用，计费模块发出的其他 Application API 请求（例如创建、暂停和删除服务器）同样如此。
 
-## Medium Impact Changes
+## 中等影响变更
 
-### The /assets/ Web Server Block
+### /assets/ 的 Web 服务器配置块 [#the-assets-web-server-block]
 
-**Likelihood Of Impact: Medium**
+**影响可能性：中**
 
-The 2.0 web server configuration adds a block for `/assets/`. It serves the Panel's `public/assets` directory, where themes and extensions publish their files, as plain files: it never passes them to PHP, and it refuses hidden files.
+2.0 的 Web 服务器配置为 `/assets/` 添加了一个配置块。它以纯文件形式提供面板的 `public/assets` 目录（主题和扩展在此发布其文件）：绝不会把它们交给 PHP，并会拒绝隐藏文件。
 
-The Panel loads without the block, but add it to your configuration when you upgrade. [Switch to 2.0](./upgrading-from-v1.mdx#switch-to-20) shows it for NGINX, Apache, and Caddy. The Docker image already includes it.
+没有该配置块面板也能加载，但升级时请把它添加到你的配置中。[切换到 2.0](./upgrading-from-v1.mdx#switch-to-20)展示了 NGINX、Apache 和 Caddy 的配置。Docker 镜像已包含它。
 
-### Nests Are Replaced by Tags
+### Nest 已被标签取代 [#nests-are-replaced-by-tags]
 
-**Likelihood Of Impact: Medium**
+**影响可能性：中**
 
-Eggs are now grouped with tags instead of nests. An egg can have several tags, and nodes can have tags too. The upgrade turns your nests into tags; [Review Egg Tags](./upgrading-from-v1.mdx#review-egg-tags) explains how.
+egg 现在使用标签而不是 nest 进行分组。一个 egg 可以有多个标签，节点也可以有标签。升级过程会把你的 nest 转换为标签；[检查 Egg 标签](./upgrading-from-v1.mdx#review-egg-tags)介绍了具体做法。
 
-Your eggs keep working, and 2.0 can import egg files exported from 1.x.
+你的 egg 仍可正常使用，并且 2.0 可以导入从 1.x 导出的 egg 文件。
 
-The `nests` table stays in your database, but 2.0 no longer updates it. Eggs and servers created on 2.0 do not belong to a nest.
+`nests` 表仍保留在数据库中，但 2.0 不再更新它。在 2.0 上创建的 egg 和服务器不属于任何 nest。
 
-### Changes to 1.x Panel Files
+### 对 1.x 面板文件的更改 [#changes-to-1x-panel-files]
 
-**Likelihood Of Impact: Medium**
+**影响可能性：中**
 
-The upgrade installs 2.0 in a new directory and copies only your `.env` file. Anything you changed or added in the 1.x Panel directory stays behind, such as an edited theme, a modified page, or files from an addon installer.
+升级会在新目录中安装 2.0，并且只复制你的 `.env` 文件。你在 1.x 面板目录中所更改或添加的任何内容都会留在原处，例如编辑过的主题、修改过的页面，或来自插件安装器的文件。
 
-You cannot copy these changes across: 2.0 has a rebuilt frontend and a new admin area, so changes to 1.x source files do not apply. Rebuild them for 2.0 instead:
+你无法把这些更改复制过来：2.0 重建了前端并使用了新的管理区域，因此对 1.x 源文件的更改并不适用。请改为针对 2.0 重新实现它们：
 
-- To change colors, corners, or console colors, create a [theme](../guides/customization/themes.mdx). Themes need no frontend build.
-- To add pages or features, use an [extension](../extensions/index.mdx).
+- 要更改配色、圆角或控制台配色，请创建[主题](../guides/customization/themes.mdx)。主题无需构建前端。
+- 要添加页面或功能，请使用[扩展](../extensions/index.mdx)。
 
-Both keep working when you update the Panel.
+两者在更新面板后都能继续正常工作。
 
-### Database Versions
+### 数据库版本 [#database-versions]
 
-**Likelihood Of Impact: Medium**
+**影响可能性：中**
 
-The Panel is tested with MariaDB 10.11 and 11, and MySQL 8 and 9. The 1.x minimums, MySQL 5.7 and MariaDB 10.2, are not tested with 2.0. If you run an older database server, upgrade it first.
+面板已针对 MariaDB 10.11 和 11，以及 MySQL 8 和 9 进行测试。1.x 的最低要求 MySQL 5.7 和 MariaDB 10.2 未针对 2.0 测试。如果你运行较旧的数据库服务器，请先升级它。
 
-## Low Impact Changes
+## 低影响变更
 
-### Admin API
+### Admin API [#admin-api]
 
-**Likelihood Of Impact: Low**
+**影响可能性：低**
 
-2.0 adds an Admin API at `/api/admin`, which the new admin area uses to manage the Panel, including eggs, tags, settings, and extensions. The Client and Application APIs keep their paths. See the [API overview](../api/index.mdx).
+2.0 在 `/api/admin` 添加了 Admin API，新的管理区域使用它来管理面板，包括 egg、标签、设置和扩展。Client API 和 Application API 保留其路径。参见 [API 概览](../api/index.mdx)。
 
-### Building the Frontend
+### 构建前端 [#building-the-frontend]
 
-**Likelihood Of Impact: Low**
+**影响可能性：低**
 
-This affects you only if you build the Panel from source. The release archive and the Docker image include the built frontend. The frontend builds with npm and Vite instead of Yarn and Webpack, needs Node.js 22.12 or newer, and does not need the `--openssl-legacy-provider` option.
+仅当你从源代码构建面板时才会受影响。发行压缩包和 Docker 镜像已包含构建好的前端。前端改用 npm 和 Vite 而不是 Yarn 和 Webpack 构建，需要 Node.js 22.12 或更高版本，并且不再需要 `--openssl-legacy-provider` 选项。
 
-### Docker Image
+### Docker 镜像 [#docker-image]
 
-**Likelihood Of Impact: Low**
+**影响可能性：低**
 
-The Panel Docker image now includes the queue worker and the scheduler, so you need no separate worker service or cron entry. It does not run database migrations when it starts; run them yourself in each deployment. See [Docker Deployment](../panel/docker.mdx).
+面板 Docker 镜像现在包含队列工作进程和调度器，因此你不需要单独的工作进程服务或 cron 条目。它在启动时不会执行数据库迁移；请在每次部署时自行运行迁移。参见 [Docker 部署](../panel/docker.mdx)。

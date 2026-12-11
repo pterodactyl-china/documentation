@@ -1,13 +1,13 @@
 ---
-title: Upgrading PHP
-description: Upgrade PHP to the latest version for your Pterodactyl Panel
+title: 升级 PHP
+description: 为你的 Pterodactyl Panel 将 PHP 升级到最新版本
 ---
 
 
 
-This documentation includes instructions for upgrading your system to the latest version of PHP. Please reference the table below to check what version you need for your version of Pterodactyl.
+本文档包含将你的系统升级到最新版 PHP 的说明。请参考下表，查看你的 Pterodactyl 版本需要哪个 PHP 版本。
 
-| Panel Version | PHP Version |
+| 面板版本 | PHP 版本 |
 | --- | --- |
 | 1.0.0 - 1.2.0 | 7.3, 7.4 |
 | 1.3.0+ | 7.4, 8.0 |
@@ -16,9 +16,9 @@ This documentation includes instructions for upgrading your system to the latest
 | 1.11.4+ | 8.1, 8.2, 8.3 |
 | 1.11.10+ | 8.2, 8.3 |
 
-## Install PHP
+## 安装 PHP
 
-In order to install PHP 8.3, you will need to run the following command. Please keep in mind different operating systems may have slightly different requirements for how this command is formatted.
+要安装 PHP 8.3，你需要运行以下命令。请记住，不同的操作系统对该命令的格式可能有略微不同的要求。
 
 ```bash
 # Add additional repository for PHP
@@ -27,28 +27,28 @@ apt -y update
 apt -y install php8.3 php8.3-{cli,gd,mysql,common,mbstring,tokenizer,bcmath,xml,fpm,curl,zip}
 ```
 
-## Update Composer
+## 更新 Composer
 
-As of `Panel@1.3.0` we require `composer` v2. To update composer you will need to run the following command which will perform the composer self-update process and move you over to version 2.
+自 `Panel@1.3.0` 起，我们要求使用 `composer` v2。要更新 composer，你需要运行以下命令，它会执行 composer 自我更新流程并将你切换到版本 2。
 
 ```bash
 composer self-update --2
 ```
 
-## Webserver Configuration
+## Web 服务器配置
 
 <Tabs items={['NGINX', 'Apache']}>
 <Tab value="NGINX">
 
-After upgrading to PHP 8.3, you will most likely need to update your NGINX configuration. Your configuration file is most likely called `pterodactyl.conf` and located in the `/etc/nginx/sites-available/` directory, or if on CentOS, `/etc/nginx/conf.d/`.
+升级到 PHP 8.3 后，你很可能需要更新 NGINX 配置。你的配置文件很可能名为 `pterodactyl.conf`，位于 `/etc/nginx/sites-available/` 目录中，如果是在 CentOS 上，则位于 `/etc/nginx/conf.d/`。
 
-Make sure to update the path in the command below to reflect the actual location of your configuration file.
+请务必更新下方命令中的路径，以反映你配置文件的实际位置。
 
 ```bash
 sed -i -e 's/php[7|8].[0-9]-fpm.sock/php8.3-fpm.sock/' /etc/nginx/sites-available/pterodactyl.conf
 ```
 
-Once you have edited the file run the command below to reload nginx and apply your changes.
+编辑文件后，运行下方命令重新加载 nginx 并应用你的更改。
 
 ```bash
 systemctl reload nginx
@@ -57,7 +57,7 @@ systemctl reload nginx
 </Tab>
 <Tab value="Apache">
 
-Run the commands below to disable all previous PHP versions and enable PHP 8.3 when serving requests.
+运行下方命令，禁用所有先前的 PHP 版本，并在处理请求时启用 PHP 8.3。
 
 ```bash
 # Hint: a2dismod = a2_disable_module
@@ -70,6 +70,6 @@ a2enmod php8.3
 </Tab>
 </Tabs>
 
-### Return to the 1.X.X Upgrade Guide
+### 返回 1.X.X 升级指南
 
-After completing the PHP upgrade, return to the [Panel upgrade guide](/v1/panel/updating) to continue with the update process.
+完成 PHP 升级后，返回 [面板升级指南](/v1/panel/updating) 继续更新流程。

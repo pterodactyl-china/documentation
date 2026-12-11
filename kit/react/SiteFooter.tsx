@@ -4,9 +4,9 @@
 // and the bar always list the same places. Pure markup: no state, no script,
 // so Astro renders it without an island and Next as a server component.
 import type { CSSProperties } from 'react';
-import { DISCORD_URL, GITHUB_URL, MENUS, SITES, resolveHref, type NavLink, type SiteId } from '../core/sites';
+import { GITHUB_URL, MENUS, SITES, resolveHref, type NavLink, type SiteId } from '../core/sites';
 import { Lockup } from './Lockup';
-import { DiscordMark, GitHubMark } from './Marks';
+import { CommunityMark, GitHubMark, QQChannelMark } from './Marks';
 
 export interface SiteFooterProps {
   /** the site this footer is on */
@@ -18,15 +18,18 @@ export function SiteFooter({ current }: SiteFooterProps) {
     <footer className="wrapper rail-ticks border-t">
       <div className="pad-section grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))] lg:gap-x-10">
         <div className="col-span-2 flex flex-col items-start gap-6 md:col-span-4 lg:col-span-1">
-          <a href={resolveHref({ site: 'www', href: '/' }, current)} aria-label="Pterodactyl home" className="text-white">
+          <a href={resolveHref({ site: 'www', href: '/' }, current)} aria-label="Pterodactyl-China 首页" className="text-white">
             <Lockup className="h-6 w-auto" />
           </a>
           <div className="flex gap-2">
-            <a href={GITHUB_URL} aria-label="Pterodactyl on GitHub" className="btn btn-ghost w-11 px-0">
+            <a href={GITHUB_URL} aria-label="Pterodactyl-China 的 GitHub" className="btn btn-ghost w-11 px-0">
               <GitHubMark className="size-4" />
             </a>
-            <a href={DISCORD_URL} aria-label="Pterodactyl on Discord" className="btn btn-ghost w-11 px-0">
-              <DiscordMark className="size-4" />
+            <a href="https://bbs.pterodactyl.top/" aria-label="翼龙中国社区" className="btn btn-ghost w-11 px-0">
+              <CommunityMark className="size-4" />
+            </a>
+            <a href="https://pd.qq.com/s/6zt1zz145" aria-label="QQ 频道" className="btn btn-ghost w-11 px-0">
+              <QQChannelMark className="size-4" />
             </a>
           </div>
         </div>
@@ -57,7 +60,7 @@ export function SiteFooter({ current }: SiteFooterProps) {
       </div>
 
       <div className="pad-band flex flex-col items-center justify-between gap-3 border-t text-center text-ui-sm text-fg-faint sm:flex-row sm:text-left">
-        <p>MIT Licensed · Pterodactyl® © Infraly and contributors</p>
+        <p>Pterodactyl-China 非官方中文文档 · MIT 许可 · Pterodactyl® © Infraly 及贡献者</p>
         <p className="font-mono">{SITES[current].origin.replace('https://', '') + (current === 'marketplace' ? '/marketplace' : '')}</p>
       </div>
     </footer>

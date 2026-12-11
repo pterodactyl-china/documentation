@@ -1,55 +1,55 @@
 ---
-title: API Overview
-description: The Pterodactyl 2.0 APIs and how to authenticate with them.
+title: API 概览
+description: Pterodactyl 2.0 的 API 以及如何进行身份验证。
 ---
 
-## Introduction
+## 简介
 
-The Panel has three APIs. Choose the one that matches what you want to do:
+面板有三种 API。请选择与你想要执行的操作相匹配的那一种：
 
-| API | Path | Use it to |
+| API | 路径 | 用途 |
 | --- | --- | --- |
-| Client | `/api/client` | Manage your account and the servers you have access to. |
-| Application | `/api/application` | Manage users, nodes, and servers, for example from a billing system. |
-| Admin | `/api/admin` | Manage the whole Panel, including eggs, tags, settings, and extensions. |
+| Client | `/api/client` | 管理你的账户以及你有权访问的服务器。 |
+| Application | `/api/application` | 管理用户、节点和服务器，例如从计费系统中操作。 |
+| Admin | `/api/admin` | 管理整个面板，包括 egg、标签、设置和扩展。 |
 
-The Panel's own login pages use the browser authentication endpoints under `/auth`.
+面板自身的登录页面使用 `/auth` 下的浏览器身份验证端点。
 
-The paths above are the same in every version. The `v2` in this documentation's address is not part of the API path.
+上述路径在所有版本中都相同。本文档地址中的 `v2` 不属于 API 路径。
 
-In the examples, replace `https://panel.example.com` with the address of your Panel.
+在示例中，请把 `https://panel.example.com` 替换为你面板的地址。
 
-## Authentication
+## 身份验证
 
-Send your API key in the `Authorization` header of every request:
+在每个请求的 `Authorization` 头中发送你的 API 密钥：
 
 ```http
 Authorization: Bearer YOUR_API_KEY
 ```
 
-Each API accepts different keys:
+每种 API 接受不同的密钥：
 
-| API | Accepted keys |
+| API | 接受的密钥 |
 | --- | --- |
-| Client | A Client API key. It can only do what its user can do. |
-| Application | An Application API key, or a root administrator's Client API key. |
-| Admin | A root administrator's Client API key. |
+| Client | Client API 密钥。它只能执行其用户有权执行的操作。 |
+| Application | Application API 密钥，或根管理员的 Client API 密钥。 |
+| Admin | 根管理员的 Client API 密钥。 |
 
-Application API keys only work with the Application API, where each key is limited to the permissions it was created with. The Client API and the Admin API reject them.
+Application API 密钥只能用于 Application API，每个密钥都受限于创建时所授予的权限。Client API 和 Admin API 会拒绝它们。
 
-API keys created on 1.x keep working after you upgrade.
+在 1.x 上创建的 API 密钥在升级后仍然可用。
 
-### Browser Sessions
+### 浏览器会话
 
-The Panel's frontend signs in with a session cookie instead of an API key. First request `/sanctum/csrf-cookie`, then keep the cookies it returns, and send the CSRF token with every request that changes data.
+面板前端使用会话 Cookie 而不是 API 密钥进行登录。首先请求 `/sanctum/csrf-cookie`，然后保留它返回的 Cookie，并在每个会修改数据的请求中发送 CSRF 令牌。
 
-The examples use a session cookie named `pterodactyl_session`. Your Panel may use a different name if you have set `APP_NAME` or `SESSION_COOKIE`.
+示例中使用名为 `pterodactyl_session` 的会话 Cookie。如果你设置了 `APP_NAME` 或 `SESSION_COOKIE`，你的面板可能使用不同的名称。
 
-## Where to Start
+## 从何处开始
 
-- [List your servers](./client-api/clientListClientServers.mdx) with the Client API.
-- [List users](./application-api/applicationListUsers.mdx) with the Application API.
-- [List users](./admin-api/adminListUsers.mdx) with the Admin API.
-- [Sign in](./authentication/authLogin.mdx) with a browser session.
+- 使用 Client API [列出你的服务器](./client-api/clientListClientServers.mdx)。
+- 使用 Application API [列出用户](./application-api/applicationListUsers.mdx)。
+- 使用 Admin API [列出用户](./admin-api/adminListUsers.mdx)。
+- 使用浏览器会话[登录](./authentication/authLogin.mdx)。
 
-If you are moving an integration from 1.x, read [Changes From 1.x](../upgrading/changes-from-v1.mdx) first. The nest endpoints have been removed.
+如果你正在从 1.x 迁移集成，请先阅读 [1.x 以来的变化](../upgrading/changes-from-v1.mdx)。nest 相关端点已被移除。

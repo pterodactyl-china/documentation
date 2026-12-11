@@ -1,124 +1,124 @@
 ---
-title: Using AI With Pterodactyl
-description: AI assistants are tools you choose to use. What that means for you, what support to expect, and how to give an assistant the docs.
+title: 在 Pterodactyl 中使用 AI
+description: AI 助手是你选择使用的工具。这对你意味着什么、可以获得什么样的支持，以及如何把文档提供给助手。
 ---
 
-## Introduction
+## 简介
 
-An AI assistant is a tool, like a search engine or a forum post. Pterodactyl does not build, test, or support any assistant, and this documentation is written for people. If you use one, you run the commands, so the results are yours.
+AI 助手是一种工具，就像搜索引擎或论坛帖子一样。Pterodactyl 不开发、不测试也不支持任何助手，本文档是为人编写的。如果你使用助手，命令是由你执行的，因此结果也由你承担。
 
-## You Are Responsible
+## 你需要负责 [#you-are-responsible]
 
-<Callout type="error" title="Use AI at your own risk">
-Pterodactyl, its maintainers, and its community are not responsible for anything an assistant tells you, or for what happens when you follow it, including lost data, a broken Panel, or a compromised server.
+<Callout type="error" title="使用 AI 风险自负">
+Pterodactyl、其维护者和社区不对助手告诉你的任何内容负责，也不对你在照做后发生的事情负责，包括数据丢失、面板损坏或服务器被入侵。
 </Callout>
 
-Assistants make things up. They mix 1.x and 2.0, invent commands and settings, and sound just as confident when they are wrong. Before you use anything an assistant gives you:
+助手会编造内容。它们会把 1.x 和 2.0 混在一起，虚构命令和设置，并且在出错时听起来同样自信。在使用助手提供的任何内容之前：
 
-- **Understand it.** If you cannot explain what a command does, do not run it.
-- **Check it against the docs.** The documentation is the reference: when an assistant and a page disagree, the page wins.
-- **Try it on a copy first.** Back up your database and Panel directory before any upgrade or change.
-- **Keep your secrets out of it.** Never paste your `.env` file, `APP_KEY`, API keys, node tokens, or database passwords into a chat.
+- **先理解它。** 如果你无法解释某条命令的作用，就不要运行它。
+- **对照文档核实。** 文档是权威参考：当助手和文档页面不一致时，以文档为准。
+- **先在副本上试用。** 在进行任何升级或更改之前，备份你的数据库和面板目录。
+- **不要把机密信息交给它。** 绝不要把你的 `.env` 文件、`APP_KEY`、API 密钥、节点令牌或数据库密码粘贴到对话中。
 
-## Getting Help
+## 获取帮助
 
-The community helps people run Pterodactyl. It does not review, fix, or finish an assistant's work, and nobody owes you a walkthrough of its mistakes.
+社区帮助人们运行 Pterodactyl。社区不会审查、修复或完成助手的工作，也没有人有义务为你讲解它的错误。
 
-If you get stuck after using an assistant, go back to the documentation and follow it yourself. If you still need help:
+如果你在使用助手后遇到困难，请回到文档并自己照着操作。如果你仍然需要帮助：
 
-- Say that you used an assistant, and what it had you change.
-- Share the exact commands you ran, the full error, and the relevant logs, not the assistant's explanation of them.
-- Accept that helpers may decline. They volunteer their time and decide how to spend it.
+- 说明你使用了助手，以及它让你改动了什么。
+- 分享你实际运行的命令、完整的错误信息和相关日志，而不是助手的解释。
+- 接受帮助者可能会拒绝。他们自愿付出时间，并自行决定如何使用这些时间。
 
-Do not use an assistant to write bug reports, pull requests, or messages to the community. The [contributing guide](https://github.com/pterodactyl/panel/blob/2.0-develop/CONTRIBUTING.md) requires you to disclose any AI help in a pull request, and to write titles, descriptions, comments, and discussion posts yourself.
+不要使用助手来编写 Bug 报告、拉取请求或发给社区的消息。[贡献指南](https://github.com/pterodactyl/panel/blob/2.0-develop/CONTRIBUTING.md)要求你在拉取请求中披露任何 AI 帮助，并自己撰写标题、描述、评论和讨论帖。
 
-## Giving an Assistant the Docs
+## 向助手提供文档
 
-If you use an assistant, give it the documentation for the version you run. Otherwise it answers from memory: 2.0 replaces nests with tags, so an assistant that remembers 1.x will tell you to create a nest that no longer exists.
+如果你使用助手，请提供你所运行版本的文档。否则它只能凭记忆回答：2.0 用标签取代了 nest，因此记得 1.x 的助手会让你创建一个已不存在的 nest。
 
-### Copy a Page
+### 复制页面
 
-The **Copy Markdown** button under each page's title copies the whole page as Markdown, ready to paste into a chat.
+每个页面标题下方的 **复制 Markdown** 按钮会把整个页面复制为 Markdown，可直接粘贴到对话中。
 
-The **Open** menu next to it shows the page as Markdown, or opens a chat about the page in ChatGPT, Claude, or Cursor.
+旁边的 **打开** 菜单可以以 Markdown 形式查看页面，或在 ChatGPT、Claude 或 Cursor 中打开关于该页面的对话。
 
-### Markdown Addresses
+### Markdown 地址
 
-Add `.md` to the end of any page's address to get it as Markdown. For example, the upgrade guide is at:
+在任意页面地址末尾加上 `.md` 即可获取其 Markdown 版本。例如，升级指南的地址为：
 
 ```text
-https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1.md
+https://docs.pterodactyl.top/v2/upgrading/upgrading-from-v1.md
 ```
 
-Give these addresses to an assistant that can open web pages. Tools that send an `Accept: text/markdown` header also get Markdown from a page's normal address.
+把这些地址提供给能够打开网页的助手。发送 `Accept: text/markdown` 头的工具也能通过页面的普通地址获取 Markdown。
 
-### The Whole Site
+### 整个站点
 
-Two files describe the whole site:
+有两个文件描述了整个站点：
 
-- [`/llms.txt`](https://docs.pterodactyl.io/llms.txt) lists every page with a link and a one-line description.
-- [`/llms-full.txt`](https://docs.pterodactyl.io/llms-full.txt) contains every page, including the full API reference, in one file. At about 900 KB, it is more than many assistants can read at once.
+- [`/llms.txt`](https://docs.pterodactyl.top/llms.txt) 列出了每个页面及其链接和一行简介。
+- [`/llms-full.txt`](https://docs.pterodactyl.top/llms-full.txt) 在一个文件中包含所有页面，包括完整的 API 参考。它约有 900 KB，超出了许多助手一次能读取的量。
 
-Both files cover 1.x and 2.0, so tell the assistant which version you run. For most jobs, a few specific pages work better than the whole site.
+这两个文件都涵盖 1.x 和 2.0，因此请告诉助手你运行的版本。对于大多数任务，几个具体的页面比整个站点效果更好。
 
-## Prompts
+## 提示词
 
-These prompts point an assistant at the right pages and tell it to follow them. They do not make its answers correct, and everything in [You Are Responsible](#you-are-responsible) still applies.
+这些提示词会把助手引向正确的页面，并要求它遵循这些页面。它们并不能保证回答正确，[你需要负责](#you-are-responsible)中的一切仍然适用。
 
-Paste a prompt into an assistant that can open web pages. If yours cannot, open each `.md` address yourself and paste the pages after the prompt. Replace the parts in angle brackets before you send it.
+把提示词粘贴到能够打开网页的助手中。如果你的助手不能打开网页，请自行打开每个 `.md` 地址，并在提示词之后粘贴这些页面。发送前请替换尖括号中的内容。
 
-### Upgrading a 1.x Panel
+### 升级 1.x 面板
 
-This prompt fills in your install directory and PHP version from **Your setup**:
+这个提示词会从 **你的安装配置** 中填入你的安装目录和 PHP 版本：
 
 <SetupPanel fields={['path', 'php']} />
 
 ```text title="Upgrade prompt"
 I want to upgrade my Pterodactyl Panel from 1.x to 2.0. Read these pages first, and follow them instead of what you remember about Pterodactyl:
 
-- https://docs.pterodactyl.io/v2/upgrading/changes-from-v1.md
-- https://docs.pterodactyl.io/v2/upgrading/upgrading-from-v1.md
-- https://docs.pterodactyl.io/v2/upgrading/testing-the-upgrade.md
+- https://docs.pterodactyl.top/v2/upgrading/changes-from-v1.md
+- https://docs.pterodactyl.top/v2/upgrading/upgrading-from-v1.md
+- https://docs.pterodactyl.top/v2/upgrading/testing-the-upgrade.md
 
 My Panel is a native installation in /var/www/pterodactyl. PHP runs as the php8.3-fpm service.
 
 Work through the upgrade guide with me one step at a time. Before each step, tell me what it changes and how to undo it. Ask me for anything you need to know, such as my 1.x version, my web server, or whether I use a billing module. Do not suggest php artisan p:upgrade. Do not ask for my .env file or my API keys. If the guide does not cover something, say so instead of guessing.
 ```
 
-### Writing an Egg
+### 编写 Egg
 
-Before you write an egg, check whether the community catalog at [eggs.pterodactyl.io](https://eggs.pterodactyl.io) already has one. You can import it from **Admin → Eggs**.
+在编写 egg 之前，请检查 [eggs.pterodactyl.io](https://eggs.pterodactyl.io) 上的社区目录是否已有现成的。你可以在 **管理 → Egg** 中导入它。
 
 ```text title="Egg prompt"
 I want to write a Pterodactyl 2.0 egg for <game or app>. Read these pages first, and follow them instead of what you remember about Pterodactyl:
 
-- https://docs.pterodactyl.io/v2/guides/egg-creation/creating-custom-egg.md
-- https://docs.pterodactyl.io/v2/guides/egg-creation/egg-docker-images.md
-- https://docs.pterodactyl.io/v2/guides/egg-creation/egg-config-parser.md
-- https://docs.pterodactyl.io/v2/guides/egg-creation/egg-variables.md
-- https://docs.pterodactyl.io/v2/guides/egg-creation/egg-install-script.md
+- https://docs.pterodactyl.top/v2/guides/egg-creation/creating-custom-egg.md
+- https://docs.pterodactyl.top/v2/guides/egg-creation/egg-docker-images.md
+- https://docs.pterodactyl.top/v2/guides/egg-creation/egg-config-parser.md
+- https://docs.pterodactyl.top/v2/guides/egg-creation/egg-variables.md
+- https://docs.pterodactyl.top/v2/guides/egg-creation/egg-install-script.md
 
 In 2.0, eggs do not belong to a nest. Suggest tags instead.
 
 Give me each value I need to enter for the egg: the Docker images, the startup command, the stop command, the start configuration, and the configuration files. Then give me the variables with their input rules, and the install script. If you are not sure about a value, say so instead of guessing.
 ```
 
-If the game needs its own Docker image, add `https://docs.pterodactyl.io/v2/guides/egg-creation/creating-custom-image.md` to the list. Test the egg on a server you can delete before you share it.
+如果游戏需要自己的 Docker 镜像，请把 `https://docs.pterodactyl.top/v2/guides/egg-creation/creating-custom-image.md` 加入列表。在分享 egg 之前，请先在一个可以删除的服务器上测试它。
 
-### Building an Extension
+### 构建扩展
 
 ```text title="Extension prompt"
 I want to build a Pterodactyl 2.0 extension that <what the extension should do>. Read these pages first, and follow them instead of what you remember about Pterodactyl:
 
-- https://docs.pterodactyl.io/v2/extensions.md
-- https://docs.pterodactyl.io/v2/extensions/building.md
-- https://docs.pterodactyl.io/v2/extensions/backend.md
-- https://docs.pterodactyl.io/v2/extensions/frontend.md
-- https://docs.pterodactyl.io/v2/extensions/data-and-styling.md
-- https://docs.pterodactyl.io/v2/extensions/testing-and-packaging.md
-- https://docs.pterodactyl.io/v2/extensions/reference.md
+- https://docs.pterodactyl.top/v2/extensions.md
+- https://docs.pterodactyl.top/v2/extensions/building.md
+- https://docs.pterodactyl.top/v2/extensions/backend.md
+- https://docs.pterodactyl.top/v2/extensions/frontend.md
+- https://docs.pterodactyl.top/v2/extensions/data-and-styling.md
+- https://docs.pterodactyl.top/v2/extensions/testing-and-packaging.md
+- https://docs.pterodactyl.top/v2/extensions/reference.md
 
 Start from the php artisan p:extension:make command. Only use the manifest fields, backend helpers, SDK exports, and slots that the reference lists. If something I want is not possible with them, tell me instead of changing the Panel's own files.
 ```
 
-An extension runs with full access to your Panel. Read and understand an assistant's code before you install it, as you would an extension from a stranger.
+扩展会以对你面板的完全访问权限运行。就像对待陌生人提供的扩展一样，在安装前请阅读并理解助手的代码。

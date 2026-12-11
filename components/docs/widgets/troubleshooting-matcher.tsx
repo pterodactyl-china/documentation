@@ -37,14 +37,14 @@ function ProblemCard({ match, setup, top }: { match: Match; setup: Setup; top: b
   return (
     <article className={`rounded-lg border bg-surface p-4 sm:p-5 ${top ? 'border-hairline-strong' : 'border-hairline'}`}>
       <div className="flex flex-wrap items-center gap-2">
-        <Status tone={strong ? 'green' : 'yellow'}>{strong ? 'strong match' : 'possible match'}</Status>
+        <Status tone={strong ? 'green' : 'yellow'}>{strong ? '高度匹配' : '可能匹配'}</Status>
         <span className="eyebrow">{problem.where}</span>
       </div>
       <h3 className="mt-2 text-entry text-white">{problem.title}</h3>
 
       {hits.length > 0 && (
         <p className="mt-2 flex flex-wrap items-center gap-1.5 text-ui-sm text-fg-faint">
-          <span>Matched on</span>
+          <span>匹配到</span>
           {hits.map((hit) => (
             <span key={hit} className="inline-block max-w-full rounded bg-accent-soft px-1.5 py-0.5 font-mono text-mono-sm leading-snug break-all text-fg-strong">
               {hit}
@@ -53,10 +53,10 @@ function ProblemCard({ match, setup, top }: { match: Match; setup: Setup; top: b
         </p>
       )}
 
-      <p className="eyebrow mt-4 mb-1">Why it happens</p>
+      <p className="eyebrow mt-4 mb-1">原因</p>
       <p className="text-note text-fg-muted">{inline(fill(problem.why, setup))}</p>
 
-      <p className="eyebrow mt-4 mb-1">Fix</p>
+      <p className="eyebrow mt-4 mb-1">修复方法</p>
       <ol className="list-decimal space-y-1 pl-5 text-note text-fg-muted marker:text-fg-dim">
         {problem.fix.map((step) => (
           <li key={step}>{inline(fill(step, setup))}</li>
@@ -70,7 +70,7 @@ function ProblemCard({ match, setup, top }: { match: Match; setup: Setup; top: b
       )}
 
       <Link href={problem.link.href} className="mt-3 inline-flex text-ui-sm text-fg-muted underline decoration-fg-dim underline-offset-4 hover:text-white hover:decoration-accent">
-        Read more: {problem.link.label}
+        阅读更多：{problem.link.label}
       </Link>
     </article>
   );
@@ -80,22 +80,21 @@ function NoMatch({ setup }: { setup: Setup }) {
   return (
     <div className="rounded-lg border border-dashed border-hairline-strong p-4 sm:p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <Status tone="blue">no match</Status>
+        <Status tone="blue">无匹配</Status>
       </div>
       <p className="mt-2 text-note text-fg-muted">
-        Nothing in this list matches that text. Collect the lines below, remove any passwords or tokens, and include them when you ask for help on
-        Discord. The Panel log and the Wings log usually hold the real error, a few lines above the first stack trace.
+        此列表中没有任何内容与该文本匹配。请收集下面的日志行，删除所有密码或令牌，然后在翼龙中国社区或 QQ 频道求助时一并附上。Panel 日志和 Wings 日志通常会记录真正的错误，就在第一条堆栈信息的上方几行。
       </p>
       <div className="mt-3">
         <Output>
           {[
-            '# The Panel log for today',
+            '# 今天的 Panel 日志',
             `tail -n 100 ${setup.path}/storage/logs/laravel-$(date +%F).log`,
             '',
-            '# The Wings service log',
+            '# Wings 服务日志',
             'journalctl -u wings -n 100 --no-pager',
             '',
-            '# A Wings report. Choose to review it before it is uploaded.',
+            '# 一份 Wings 报告。选择在上传前先审阅。',
             'sudo wings diagnostics',
           ].join('\n')}
         </Output>
@@ -121,15 +120,15 @@ export function TroubleshootingMatcher() {
 
   return (
     <Widget
-      title="Match an error to its fix"
+      title="将错误匹配到对应的修复方法"
       actions={
         text ? (
-          <Button onClick={() => choose('')}>Clear</Button>
+          <Button onClick={() => choose('')}>清除</Button>
         ) : undefined
       }
     >
       <label htmlFor={id} className="eyebrow mb-2 block">
-        Error or log line
+        错误或日志行
       </label>
       <textarea
         id={id}
@@ -143,7 +142,7 @@ export function TroubleshootingMatcher() {
       />
 
       <div className="mt-4">
-        <Label>Common problems</Label>
+        <Label>常见问题</Label>
         <div className="flex flex-wrap gap-2">
           {EXAMPLES.map((example) => (
             <button
@@ -169,7 +168,7 @@ export function TroubleshootingMatcher() {
         ) : (
           <>
             <p className="mb-3 text-ui-sm text-fg-subtle">
-              {matches.length === 1 ? '1 known problem matches.' : `${matches.length} known problems match.`}
+              {matches.length} 个已知问题匹配。
             </p>
             <div className="space-y-4">
               {shown.map((match, i) => (
@@ -178,7 +177,7 @@ export function TroubleshootingMatcher() {
             </div>
             {matches.length > SHOWN && (
               <div className="mt-4">
-                <Button onClick={() => setShowAll(!showAll)}>{showAll ? 'Show fewer' : `Show ${matches.length - SHOWN} more`}</Button>
+                <Button onClick={() => setShowAll(!showAll)}>{showAll ? '显示更少' : `再显示 ${matches.length - SHOWN} 个`}</Button>
               </div>
             )}
           </>

@@ -1,82 +1,82 @@
 ---
-title: Installing Wings
-description: Install Wings, the service that runs your game servers, on a node.
+title: 安装 Wings
+description: 在节点上安装 Wings，即运行游戏服务器的服务。
 ---
 
-## Introduction
+## 简介
 
-Wings runs on each node, manages Docker, and runs your game servers for the Panel. For the connections and ports it uses, see [How Pterodactyl Works](../project/how-it-works.mdx).
+Wings 运行在每个节点上，管理 Docker，并为面板运行你的游戏服务器。有关它使用的连接和端口，请参见 [Pterodactyl 的工作原理](../project/how-it-works.mdx)。
 
-Pterodactyl 2.0 uses the same Wings as 1.x, and Wings 1.13.2 to 1.13.4 are tested with it.
+Pterodactyl 2.0 使用与 1.x 相同的 Wings，Wings 1.13.2 至 1.13.4 已针对它进行测试。
 
-## Supported Systems
+## 支持的系统
 
-Wings supports these operating systems:
+Wings 支持以下操作系统：
 
-| Operating System | Versions |
+| 操作系统 | 版本 |
 | --- | --- |
 | Ubuntu | 22.04, 24.04, 26.04 |
 | Debian | 12, 13 |
 
-Other Linux distributions may work but often need changes to these steps, and we cannot help with them. Wings does not run on Windows.
+其他 Linux 发行版可能也能使用，但通常需要修改这些步骤，我们无法为其提供帮助。Wings 无法在 Windows 上运行。
 
-## System Requirements
+## 系统要求
 
-Wings needs a Linux system that can run Docker containers. Most virtual private servers and nearly all dedicated servers can.
+Wings 需要能够运行 Docker 容器的 Linux 系统。大多数虚拟专用服务器和几乎所有独立服务器都可以满足。
 
-If your provider uses `Virtuozzo`, `OpenVZ`, or `LXC` virtualization, Wings probably will not run. Some providers support Docker anyway, so ask them. KVM always works.
+如果你的服务商使用 `Virtuozzo`、`OpenVZ` 或 `LXC` 虚拟化，Wings 很可能无法运行。有些服务商仍然支持 Docker，请向他们咨询。KVM 始终可用。
 
-To check your virtualization, run:
+要检查你的虚拟化类型，请运行：
 
 ```bash
 systemd-detect-virt
 ```
 
-If the result is not `openvz` or `lxc`, Wings should work. `none` means the server is not virtualized.
+如果结果不是 `openvz` 或 `lxc`，Wings 应该可以正常运行。`none` 表示服务器未启用虚拟化。
 
-## Dependencies
+## 依赖
 
-Wings needs `curl` and Docker.
+Wings 需要 `curl` 和 Docker。
 
-### Installing Docker
+### 安装 Docker
 
-Install Docker with Docker's install script:
+使用 Docker 的安装脚本安装 Docker：
 
 ```bash
 curl -sSL https://get.docker.com/ | CHANNEL=stable bash
 ```
 
-To install it by hand, follow the [official Docker documentation](https://docs.docker.com/engine/install/).
+要手动安装，请遵循 [Docker 官方文档](https://docs.docker.com/engine/install/)。在中国大陆，安装脚本和 Docker Hub 都可能较慢，可以按官方文档添加 Docker 的 apt 软件源，或使用云厂商提供的 Docker CE 镜像源。
 
-<Callout type="warn" title="Check your kernel">
-Some hosts use a modified kernel that lacks important Docker features. If `uname -r` ends in `-xxxx-grs-ipv6-64` or `-xxxx-mod-std-ipv6-64`, ask your host to switch to your distribution's standard kernel.
+<Callout type="warn" title="检查你的内核">
+某些主机使用修改过的内核，缺少 Docker 的重要功能。如果 `uname -r` 以 `-xxxx-grs-ipv6-64` 或 `-xxxx-mod-std-ipv6-64` 结尾，请让主机切换到发行版的标准内核。
 </Callout>
 
-#### Start Docker on Boot
+#### 开机启动 Docker
 
-On systemd systems, run this so Docker starts on boot:
+在 systemd 系统上，运行以下命令使 Docker 开机启动：
 
 ```bash
 sudo systemctl enable --now docker
 ```
 
-#### Enabling Swap
+#### 启用 Swap
 
-Linux kernel 6.1 and newer enable swap accounting by default, so you can skip this step. Check your version with `uname -r`.
+Linux 内核 6.1 及更高版本默认启用 swap 记账，因此可以跳过此步骤。使用 `uname -r` 检查你的版本。
 
-On older kernels, Docker usually cannot limit swap, and `docker info` prints `WARNING: No swap limit support` near the end. Enabling swap is optional, but we recommend it if you host servers for others, to help prevent out-of-memory errors.
+在较旧的内核上，Docker 通常无法限制 swap，`docker info` 会在末尾附近输出 `WARNING: No swap limit support`。启用 swap 是可选的，但如果你为他人托管服务器，我们建议启用它，以帮助防止内存不足错误。
 
-To enable it, open `/etc/default/grub` as root and add `swapaccount=1` inside the quotes of the `GRUB_CMDLINE_LINUX_DEFAULT` line, keeping anything already there:
+要启用它，请以 root 身份打开 `/etc/default/grub`，在 `GRUB_CMDLINE_LINUX_DEFAULT` 行的引号内添加 `swapaccount=1`，并保留其中已有的内容：
 
 ```text
 GRUB_CMDLINE_LINUX_DEFAULT="swapaccount=1"
 ```
 
-Then run `sudo update-grub` and `sudo reboot`. Some distributions ignore `GRUB_CMDLINE_LINUX_DEFAULT`. If the change has no effect, add the option to `GRUB_CMDLINE_LINUX` instead.
+然后运行 `sudo update-grub` 和 `sudo reboot`。某些发行版会忽略 `GRUB_CMDLINE_LINUX_DEFAULT`。如果更改没有生效，请改为把该选项添加到 `GRUB_CMDLINE_LINUX`。
 
-## Installing Wings
+## 安装 Wings
 
-Create the configuration directory, then download the Wings binary for your CPU:
+创建配置目录，然后下载适用于你的 CPU 的 Wings 二进制文件：
 
 ```bash
 sudo mkdir -p /etc/pterodactyl
@@ -84,47 +84,51 @@ curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/l
 sudo chmod u+x /usr/local/bin/wings
 ```
 
-## Configuring Wings
+<Callout title="在国内下载">
+中国大陆的服务器访问 GitHub 时，这条命令经常中断。可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。
+</Callout>
 
-Create a node in the Panel, then give its configuration to Wings.
+## 配置 Wings [#configuring-wings]
 
-1. In the Panel, open **Admin → Nodes** and click **New node**.
-2. Fill in the node's details, then save it.
-3. Open the node and select the **Configuration** tab.
+在面板中创建一个节点，然后将其配置提供给 Wings。
 
-The tab shows the node's configuration file. Configure Wings in one of two ways.
+1. 在面板中打开 **管理 → 节点** 并点击 **新建节点**。
+2. 填写节点的详细信息，然后保存。
+3. 打开该节点并选择 **配置** 选项卡。
 
-### Using the Auto-Deploy Command
+该选项卡显示节点的配置文件。可以通过以下两种方式之一配置 Wings。
 
-Click **Generate Token** under **Auto-Deploy**. The Panel shows a command like this:
+### 使用自动部署命令
+
+在 **自动部署** 下点击 **生成令牌**。面板会显示类似下面的命令：
 
 ```bash
 cd /etc/pterodactyl && sudo wings configure --panel-url https://panel.example.com --token ptla_... --node 1
 ```
 
-Run it on the node. It saves the configuration from the Panel to `/etc/pterodactyl/config.yml`. If the file exists, add `--override` to replace it.
+在节点上运行它。它会把面板中的配置保存到 `/etc/pterodactyl/config.yml`。如果该文件已存在，请加上 `--override` 以替换它。
 
-### Copying the Configuration File
+### 复制配置文件
 
-Or copy the file from the **Configuration** tab to `/etc/pterodactyl/config.yml` on the node. The tab fills in `remote` from the address you opened the Panel with, so check that it is your Panel's address.
+或者把 **配置** 选项卡中的文件复制到节点上的 `/etc/pterodactyl/config.yml`。该选项卡会根据你打开面板时使用的地址填入 `remote`，因此请确认它是你面板的地址。
 
 <Callout type="warn">
-If your Panel uses HTTPS, Wings also needs a certificate for its own domain name.
+如果你的面板使用 HTTPS，Wings 也需要为其自身域名准备证书。
 </Callout>
 
-## Starting Wings
+## 启动 Wings
 
-Start Wings in debug mode to check that it works:
+以调试模式启动 Wings，检查它是否正常工作：
 
 ```bash
 sudo wings --debug
 ```
 
-The first start may take a few minutes while Wings sets up Docker. Once it runs without errors, stop it with `CTRL+C` and run it as a service.
+首次启动可能需要几分钟，因为 Wings 需要配置 Docker。一旦它能无错误地运行，请用 `CTRL+C` 停止它，然后将其作为服务运行。
 
-### Running Wings as a Service
+### 将 Wings 作为服务运行
 
-To run Wings in the background, create `wings.service` in `/etc/systemd/system`:
+要在后台运行 Wings，请在 `/etc/systemd/system` 中创建 `wings.service`：
 
 ```text
 [Unit]
@@ -148,20 +152,20 @@ RestartSec=5s
 WantedBy=multi-user.target
 ```
 
-Then enable and start it:
+然后启用并启动它：
 
 ```bash
 sudo systemctl enable --now wings
 ```
 
-## Adding Allocations
+## 添加分配
 
-An allocation is an IP address and port you can assign to a server. Every server needs at least one. To add them, open the node in **Admin → Nodes** and select the **Allocation** tab.
+分配是一个你可以指派给服务器的 IP 地址和端口。每个服务器至少需要一个。要添加它们，请在 **管理 → 节点** 中打开该节点并选择 **分配** 选项卡。
 
-Use the IP address of the node's network interface, or the internal IP address behind NAT. To find it, run:
+请使用节点网络接口的 IP 地址，或 NAT 后面的内部 IP 地址。要查找它，请运行：
 
 ```bash
 hostname -I | awk '{print $1}'
 ```
 
-Do not use `127.0.0.1` for allocations players connect to. It is only for servers that other servers on the node connect to, such as the backend servers of a [Minecraft proxy network](../guides/games/minecraft.mdx).
+不要使用 `127.0.0.1` 作为玩家连接的分配。它只用于节点上其他服务器所连接的服务器，例如 [Minecraft 代理网络](../guides/games/minecraft.mdx)的后端服务器。

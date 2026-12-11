@@ -1,25 +1,25 @@
 ---
-title: Troubleshooting
-description: Common issues and solutions for Pterodactyl Panel
+title: 故障排除
+description: Pterodactyl Panel 的常见问题与解决方案
 ---
 
 
 
-## Reading Error Logs
+## 阅读错误日志
 
-If you ever encounter an unexpected error with the Panel the first thing you will likely be asked for is the logs.
-To retrieve these, simply execute the command below which will output the last 100 lines of the Panel's log file.
+如果你在使用面板时遇到意外错误，你很可能首先会被要求提供日志。
+要获取这些日志，只需执行下面的命令，它会输出面板日志文件的最后 100 行。
 
 ```bash
 tail -n 100 /var/www/pterodactyl/storage/logs/laravel-$(date +%F).log
 ```
 
-### Parsing the Error
+### 解析错误
 
-When you run the command above, you'll probably be hit with a huge wall of text that might scare you. Fear not,
-this is simply a stacktrace leading to the cause of the error, and you can actually ignore almost all of it when
-looking for the cause of the error. Lets take a look at some example output below, which has been truncated to
-make this easier to follow with.
+运行上面的命令时，你可能会被一大段文本淹没，这可能会吓到你。别担心，
+这只是一个指向错误原因的堆栈跟踪，在查找错误原因时，你实际上可以忽略其中几乎全部内容。
+让我们看看下面的一些示例输出，为了便于理解，
+它已被截断。
 
 ```
 #70 /srv/www/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(116): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
@@ -35,110 +35,110 @@ Stack trace:
 #5 /srv/www/vendor/laravel/framework/src/Illuminate/View/View.php(125): Illuminate\View\View->getContents()
 ```
 
-The first thing you'll want to do is follow the chain of numbers _up_ until you find `#0`, this will be the function that
-triggered the exception. Right above line 0 you will see a line that has the date and time in brackets, `[2018-07-19 00:50:24]`
-above for example. This line will be the human readable exception that you can use to understand what went wrong.
+你想做的第一件事是顺着数字链向上找到 `#0`，这将是触发异常的
+函数。就在第 0 行上方，你会看到一行在方括号中带有日期和时间的内容，例如上面的
+`[2018-07-19 00:50:24]`。这一行就是人类可读的异常信息，你可以用它来了解出了什么问题。
 
-### Understanding the Error
+### 理解错误
 
-In the example above we can see that the actual error was:
+在上面的示例中，我们可以看到实际错误是：
 
 ```
 local.ERROR: ErrorException: file_put_contents(...): failed to open stream: Permission denied in /srv/www/vendor/laravel/framework/src/Illuminate/Filesystem/Filesystem.php:122
 ```
 
-From this error we can determine that there was an error performing a [file_put_contents()](http://php.net/manual/en/function.file-put-contents.php) call, and the error was
-that we couldn't open the file because permissions were denied. Its okay if you don't understand the error at all, but
-it does help you get faster support if you're able to provide these logs, and at least find the source of the error.
-Sometimes the errors are pretty straightforward and will tell you exactly what went wrong, such as a `ConnectionException`
-being thrown when the Panel can't connect to the Daemon.
+从这个错误中我们可以确定，执行 [file_put_contents()](http://php.net/manual/en/function.file-put-contents.php) 调用时出错，错误是
+我们无法打开文件，因为权限被拒绝。如果你完全看不懂这个错误也没关系，但
+如果你能提供这些日志，并至少找到错误的来源，确实有助于让你更快获得支持。
+有时错误非常直截了当，会确切告诉你出了什么问题，例如当面板无法连接到 Daemon 时会抛出
+`ConnectionException`。
 
-### Utilizing GREP
+### 使用 GREP
 
-If you're trying to go through a bunch of errors quickly, you can use the command below which will limit the results returned to only
-be the actual error lines, without all of the stack traces.
+如果你想快速浏览大量错误，可以使用下面的命令，它会将返回结果限制为仅
+实际错误行，而不包含所有堆栈跟踪。
 
 ```bash
 tail -n 1000 /var/www/pterodactyl/storage/logs/laravel-$(date +%F).log | grep "\[$(date +%Y)"
 ```
 
-## Cannot Connect to Server Errors
+## 无法连接到服务器错误
 
-### Basic Debugging Steps
+### 基本调试步骤
 
-* Check that Wings is running, and not reporting errors. Use `systemctl status wings` to check the current status of
-  the process.
-* Check your browser's console by pressing `Ctrl + Shift + J` (in Chrome) or `Cmd + Alt + I` (in Safari). If there is
-a red error in it, chances are that it will narrow down the potential problem.
-* Make sure Wings is properly installed and the active configuration matches the configuration shown under
-`Admin -> Node -> Configuration` in the Panel.
-* Check that the Wings ports are open on your firewall. Wings uses ports `8080` or `8443` for HTTP(s) traffic,
-and `2022` for SFTP traffic.
-* Ensure you have AdBlock disabled or whitelisted for your Panel and Wings domains.
-* Check that the Panel can reach Wings using the domain that is configured on the Panel. Run `curl
-https://domain.com:8080` on the Panel server and ensure that it can successfully connect to Wings.
-* Ensure that you are using the correct HTTP scheme for your Panel and Wings. If the Panel is running over HTTPS
-  Wings will also need to be running on HTTPS.
-* If using HTTPS for Wings, make sure that the certificates have not expired.
+* 检查 Wings 是否正在运行且未报告错误。使用 `systemctl status wings` 检查该进程的当前
+  状态。
+* 按 `Ctrl + Shift + J`（在 Chrome 中）或 `Cmd + Alt + I`（在 Safari 中）检查浏览器的控制台。如果其中有
+红色错误，很可能它有助于缩小潜在问题的范围。
+* 确保 Wings 已正确安装，并且活动配置与面板中 `Admin -> Node -> Configuration` 下显示的配置
+相匹配。
+* 检查 Wings 端口是否在你的防火墙上开放。Wings 使用端口 `8080` 或 `8443` 处理 HTTP(s) 流量，
+使用 `2022` 处理 SFTP 流量。
+* 确保你已为面板和 Wings 域名禁用 AdBlock 或将其加入白名单。
+* 检查面板是否可以使用面板上配置的域名访问 Wings。在面板服务器上运行 `curl
+https://domain.com:8080`，并确保它能成功连接到 Wings。
+* 确保你为面板和 Wings 使用的是正确的 HTTP 方案。如果面板通过 HTTPS 运行，
+  Wings 也需要通过 HTTPS 运行。
+* 如果为 Wings 使用 HTTPS，请确保证书尚未过期。
 
-### More Advanced Debugging Steps
+### 更高级的调试步骤
 
-* Stop Wings and run `wings --debug` to see if there are any errors being output. If so, try resolving them manually,
-  or reach out on [Discord](https://discord.gg/pterodactyl) for more assistance.
-* Check your DNS and ensure that the response you receive is the one you expect using a tool such as `nslookup` or `dig`.
-* If you use CloudFlare make sure that the orange cloud is disabled for your Wings or Panel `A` records.
-* Make sure when using Wings behind a firewall — pfSense, OpenSwitch, etc. — that the correct NAT settings to access
-the Wing's ports from the outside network are setup.
-* If nothing is working so far, check your own DNS settings and consider switching DNS servers.
-* When running the Panel and Wings on one server it can sometimes help if to add an entry in `/etc/hosts` that directs
-the public IP back to the server. Sometimes the reverse path is also needed, so you may need to add an entry to your
-servers `/etc/hosts` file that points the Panel's domain to the correct IP.
-* When running Wings and the Panel on separate VM's using the same adapter make sure the VM's can connect to each
-other. Promiscuous mode might be needed.
+* 停止 Wings 并运行 `wings --debug`，查看是否有任何错误输出。如果有，尝试手动解决它们，
+  或在 [Discord](https://discord.gg/pterodactyl) 上寻求更多帮助（中国大陆通常无法直接访问 Discord，也可以到[翼龙中国社区](https://bbs.pterodactyl.top/)或 [QQ 频道](https://pd.qq.com/s/6zt1zz145)求助）。
+* 检查你的 DNS，并使用 `nslookup` 或 `dig` 等工具确保收到的响应是你所期望的。
+* 如果你使用 CloudFlare，请确保为你的 Wings 或面板 `A` 记录禁用了橙色云朵。
+* 在使用防火墙后面的 Wings 时（pfSense、OpenSwitch 等），确保已设置正确的 NAT 设置，以便从外部网络
+访问 Wings 端口。
+* 如果到目前为止都不起作用，请检查你自己的 DNS 设置并考虑切换 DNS 服务器。
+* 在同一台服务器上运行面板和 Wings 时，有时在 `/etc/hosts` 中添加一条将公网 IP 指回服务器的记录
+会有帮助。有时还需要反向路径，因此你可能需要在服务器的 `/etc/hosts` 文件中添加一条将面板域名指向
+正确 IP 的记录。
+* 在使用同一适配器在不同 VM 上运行 Wings 和面板时，请确保这些 VM 可以相互连接。可能需要启用
+混杂模式。
 
-## Invalid MAC Exception
+## 无效 MAC 异常
 
 <Callout type="warn">
-This error should never happen if you correctly follow our installation and upgrade guides. The only time we have
-ever seen this error occur is when you blindly restore the Panel database from a backup and try to use a fresh
-installation of the Panel.
+如果你正确遵循我们的安装和升级指南，此错误绝不应发生。我们唯一见过
+此错误发生的情况是，你盲目地从备份恢复面板数据库，并尝试使用全新
+安装的面板。
 
-When restoring backups you should _always_ restore the `.env` file!
+恢复备份时，你应该_始终_恢复 `.env` 文件！
 </Callout>
 
-Sometimes when using the Panel you'll unexpectedly encounter a broken page, and upon checking the logs you'll see
-an exception mentioning an invalid MAC when decrypting. This error is caused by mismatched `APP_KEY`s in your `.env` file
-when the data was encrypted versus decrypted.
+有时在使用面板时，你会意外遇到一个损坏的页面，检查日志时你会看到
+一个提到解密时无效 MAC 的异常。此错误是由数据加密时与解密时 `.env` 文件中的 `APP_KEY` 不匹配
+所致。
 
-If you are seeing this error the only solution is to restore the `APP_KEY` from your `.env` file. If you have lost that
-original key there is no way to recover the lost data.
+如果你看到此错误，唯一的解决方案是从你的 `.env` 文件中恢复 `APP_KEY`。如果你丢失了
+原始密钥，则无法恢复丢失的数据。
 
-## SELinux Issues
+## SELinux 问题
 
-On systems with SELinux installed you might encounter unexpected errors when running redis or attempting to connect
-to the daemon to perform actions. These issues can generally be resolved by executing the commands below to allow
-these programs to work with SELinux.
+在安装了 SELinux 的系统上，运行 redis 或尝试连接 daemon 执行操作时，你可能会遇到意外错误。
+这些问题通常可以通过执行下面的命令来解决，以允许这些程序
+与 SELinux 协同工作。
 
-### Redis Permissions Errors
+### Redis 权限错误
 
 ```bash
 audit2allow -a -M redis_t
 semodule -i redis_t.pp
 ```
 
-### Wings Connection Errors
+### Wings 连接错误
 
 ```bash
 audit2allow -a -M http_port_t
 semodule -i http_port_t.pp
 ```
 
-## Containers don't have internet? Probably a DNS issue!
+## 容器没有互联网？可能是 DNS 问题！
 
-Now that Wings has run successfully and you have gotten the green heart on your Nodes page, the wings config at '/etc/pterodactyl/config.yml' will have new values.
-One of those values is DNS, which by default will be 1.1.1.1 and 1.0.0.1
-If you are using a host that blocks Cloudflare DNS, you will have to use different DNS Servers; typically the same ones your host system is using.
-You can view what DNS Servers your host uses through a number of ways depending on how your operating system handles networking. If one of these doesn't work, try another one.
+现在 Wings 已成功运行，并且你在 Nodes 页面上看到了绿色心形，位于 '/etc/pterodactyl/config.yml' 的 wings 配置将具有新的值。
+其中一个值是 DNS，默认情况下为 1.1.1.1 和 1.0.0.1。
+如果你使用的托管商阻止 Cloudflare DNS，你将不得不使用不同的 DNS 服务器；通常是你主机系统正在使用的那些。
+你可以通过多种方式查看主机使用的 DNS 服务器，具体取决于你的操作系统如何处理网络。如果其中一种不起作用，请尝试另一种。
 
 ```bash
 # Network Manager (This will show both your IPV4 DNS and IPV6 DNS Servers in case you want to add the IPV6 DNS Server(s) from your host to your Wings Config as well.
@@ -150,33 +150,33 @@ resolvectl status
 /etc/network/interfaces
 ```
 
-If this returns different DNS Servers than 1.1.1.1 and 1.0.0.1 you'll need to edit the wings 'config.yml' file to use the DNS servers that were returned from the command. If you see output that looks like an IPV6 address in addition to your IPV4 DNS Servers, make sure you put that in the IPV6 section and not the IPV4 section. To be clear, if you have to use different DNS Servers than the default, make sure to REMOVE 1.1.1.1 and 1.0.0.1 from the wings config; don't just add the new servers, replace the old servers.
+如果这返回的 DNS 服务器与 1.1.1.1 和 1.0.0.1 不同，你需要编辑 wings 的 'config.yml' 文件，以使用命令返回的 DNS 服务器。如果你看到除 IPV4 DNS 服务器之外还有看起来像 IPV6 地址的输出，请确保将其放在 IPV6 部分而不是 IPV4 部分。明确地说，如果你必须使用与默认不同的 DNS 服务器，请确保从 wings 配置中 REMOVE 1.1.1.1 和 1.0.0.1；不要只是添加新服务器，而是替换旧服务器。
 
-## Schedule Troubleshooting
+## 计划任务故障排除
 
-- Check logs from your queue manager `journalctl -xeu pteroq`
-- Restart pteroq `systemctl restart pteroq`
-- Clear schedule cache `php /var/www/pterodactyl/artisan schedule:clear-cache`
-- Check your php version `php -v` - [this page](/v1/panel/updating#panel-version-requirements) will tell you what versions of php are supported by what versions of the panel
-- Check your crontab syntax using https://crontab.guru - make sure it's what you intended
-- Verify the problem is with the schedule and not with the tasks you have set up (Set the first task in your schedule to something you know prints a message in the console, ie. run `say test` in the console for a Minecraft server, if the text "test" shows up in the console successfully, set the first task to `say test` so you know if it runs
-- Are your tasks off by a bit? Make sure you on the latest version of the panel? In version 1.11.5 there was a fix for schedules running at the wrong time. Alternatively, you may have the wrong timezone set. Make sure your timezones all match.
-  - System Timezone `timedatectl`
-  - Panel Timezone `nano /var/www/pterodactyl/.env`
-  - Wings Timezone (Passed to containers as the TZ environmental variable, unrelated to schedules but while you're checking timezones you may as well set this too) `nano /etc/pterodactyl/config.yml`
-- Check your database where schedules are stored - MariaDB by default
-  - `systemctl status mariadb` - if it's not active, `journalctl -xeu mariadb`
-- Check queue handler - Redis by default
-  - `systemctl status redis` - if it's not active, `journalctl -xeu redis` (On some distributions the service will be named `redis-server` instead)
-- Check for panel errors `tail -n 150 /var/www/pterodactyl/storage/logs/laravel-$(date +%F).log | nc pteropaste.com 99`
+- 检查你的队列管理器日志 `journalctl -xeu pteroq`
+- 重启 pteroq `systemctl restart pteroq`
+- 清除计划任务缓存 `php /var/www/pterodactyl/artisan schedule:clear-cache`
+- 检查你的 php 版本 `php -v` - [此页面](/v1/panel/updating#panel-version-requirements)会告诉你哪些面板版本支持哪些 php 版本
+- 使用 https://crontab.guru 检查你的 crontab 语法 - 确保它符合你的意图
+- 确认问题出在计划任务上，而不是你设置的任务上（将计划任务中的第一个任务设置为你知道会在控制台打印消息的内容，例如，在 Minecraft 服务器的控制台中运行 `say test`，如果文本 "test" 成功出现在控制台中，则将第一个任务设置为 `say test`，这样你就能知道它是否运行
+- 你的任务是否稍有偏差？确保你使用的是最新版本的面板？在 1.11.5 版本中修复了计划任务在错误时间运行的问题。或者，你可能设置了错误的时区。确保你的所有时区都一致。
+  - 系统时区 `timedatectl`
+  - 面板时区 `nano /var/www/pterodactyl/.env`
+  - Wings 时区（作为 TZ 环境变量传递给容器，与计划任务无关，但既然你在检查时区，也不妨一并设置）`nano /etc/pterodactyl/config.yml`
+- 检查存储计划任务的数据库 - 默认是 MariaDB
+  - `systemctl status mariadb` - 如果未处于活动状态，`journalctl -xeu mariadb`
+- 检查队列处理器 - 默认是 Redis
+  - `systemctl status redis` - 如果未处于活动状态，`journalctl -xeu redis`（在某些发行版上，服务将命名为 `redis-server`）
+- 检查面板错误 `tail -n 150 /var/www/pterodactyl/storage/logs/laravel-$(date +%F).log | nc pteropaste.com 99`
 
-## FirewallD issues
+## FirewallD 问题
 
-If you are on a RHEL/CentOS server with `firewalld` installed you may have broken DNS.
+如果你在安装了 `firewalld` 的 RHEL/CentOS 服务器上，你的 DNS 可能已损坏。
 
 ```bash
 firewall-cmd --permanent --zone=trusted --change-interface=pterodactyl0
 firewall-cmd --reload
 ```
 
-Restart `docker` and `wings` after running these to be sure the rules are applied.
+运行这些命令后重启 `docker` 和 `wings`，以确保规则已应用。

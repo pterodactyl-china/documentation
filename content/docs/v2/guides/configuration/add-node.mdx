@@ -1,59 +1,59 @@
 ---
-title: Creating a Node
-description: Add a node to the Panel, give it allocations, and connect Wings to it.
+title: 创建节点
+description: 在面板中添加节点，为其分配分配项，并将 Wings 连接到它。
 ---
 
-## Introduction
+## 简介
 
-A node is a machine that runs Wings and your game servers. This guide covers each setting on the **Create Node** page. To install Wings, see [Installing Wings](../../wings/installing.mdx).
+节点是运行 Wings 和你的游戏服务器的机器。本指南介绍 **创建节点** 页面上的每一项设置。要安装 Wings，请参见[安装 Wings](../../wings/installing.mdx)。
 
-Every node belongs to a location, which groups nodes, for example by region or data center. To create one, open **Admin → Locations**, click **New Location**, and enter a **Short Code**, such as `us1`, and a **Description**.
+每个节点都属于一个位置，位置用于对节点进行分组，例如按区域或数据中心。要创建位置，请打开 **管理 → 位置**，点击 **新建位置**，并输入 **短代码**（例如 `us1`）和 **描述**。
 
-## Creating the Node
+## 创建节点
 
-Open **Admin → Nodes** and click **New node**. The page has four sections.
+打开 **管理 → 节点** 并点击 **新建节点**。该页面包含四个部分。
 
-### Identity
+### 基本信息
 
-- **Name:** A short name. It may contain letters, numbers, spaces, periods, underscores, and dashes.
-- **Description:** Optional notes.
-- **Location:** The location the node belongs to.
+- **名称：** 简短名称。可以包含字母、数字、空格、英文句点、下划线和连字符。
+- **描述：** 可选的备注。
+- **位置：** 节点所属的位置。
 
-### Network
+### 网络
 
-- **FQDN:** The domain name that points to the node, such as `node1.example.com`. Without SSL, you may use an IP address instead. With SSL, use a domain name, because certificates are issued for domain names.
-- **Communicate Over SSL:** Whether the Panel talks to Wings over HTTPS. If your Panel uses HTTPS, the node must too, because browsers block insecure connections from a secure page.
-- **Node Visibility:** Public nodes can receive servers the Panel places automatically. Private nodes only get servers you place on them.
-- **Behind Proxy:** Turn on if a proxy, such as Cloudflare, handles SSL for Wings. Wings then does not look for its own certificate.
-- **Maintenance Mode:** Stops users from managing servers on this node, for example while you work on it.
+- **FQDN：** 指向该节点的域名，例如 `node1.example.com`。未使用 SSL 时，也可以改用 IP 地址。使用 SSL 时请使用域名，因为证书是针对域名签发的。
+- **通过 SSL 通信：** 面板是否通过 HTTPS 与 Wings 通信。如果你的面板使用 HTTPS，节点也必须如此，因为浏览器会阻止从安全页面发起的不安全连接。
+- **节点可见性：** 公开节点可以接收面板自动放置的服务器。私有节点只会接收你手动放置在其上的服务器。
+- **位于代理之后：** 如果由代理（例如 Cloudflare）为 Wings 处理 SSL，请开启此项。此时 Wings 不会查找自己的证书。
+- **维护模式：** 阻止用户管理该节点上的服务器，例如在你对其进行维护时。
 
-### Resource Limits
+### 资源限制
 
-- **Memory (MiB)** and **Disk Space (MiB):** How much memory and disk space the Panel may give to servers on this node. Leave enough for the operating system and other software.
-- **Memory Overallocate (%)** and **Disk Overallocate (%):** How far the Panel may exceed those totals. For example, with 10240 MiB of memory and 20% overallocation, the Panel may assign up to 12288 MiB. Use `0` to stay within the totals.
+- **内存（MiB）** 和 **磁盘空间（MiB）：** 面板可以分配给该节点上服务器的内存和磁盘空间。请为操作系统和其他软件留出足够空间。
+- **内存超额分配（%）** 和 **磁盘超额分配（%）：** 面板可以超出这些总量的程度。例如，内存为 10240 MiB 且超额分配为 20% 时，面板最多可以分配 12288 MiB。使用 `0` 可保持在总量之内。
 
-The Panel checks these limits when it places a server automatically or transfers one to this node. It does not stop you from creating a server on the node yourself.
+面板在自动放置服务器或将服务器迁移到该节点时会检查这些限制。它不会阻止你自己在该节点上创建服务器。
 
-### Daemon
+### 守护进程
 
-- **Daemon Port:** The port Wings' API listens on. The default is `8080`.
-- **Daemon SFTP Port:** The port Wings' SFTP server listens on. The default is `2022`.
-- **Upload Size Limit (MiB):** The largest file users may upload through the file manager.
+- **守护进程端口：** Wings API 监听的端口。默认为 `8080`。
+- **守护进程 SFTP 端口：** Wings SFTP 服务器监听的端口。默认为 `2022`。
+- **上传大小限制（MiB）：** 用户通过文件管理器上传文件的最大大小。
 
-Click **Create Node**. The Panel opens the node's **Allocation** tab.
+点击 **创建节点**。面板会打开该节点的 **分配** 选项卡。
 
-## Adding Allocations
+## 添加分配
 
-An allocation is an IP address and port that a server can use. Every server needs at least one. On the **Allocation** tab, fill in **Assign New Allocations**:
+分配是服务器可以使用的 IP 地址和端口。每个服务器至少需要一个。在 **分配** 选项卡中，填写 **新增分配**：
 
-- **IP Address:** The IP address of the node's network interface. Behind NAT, use the internal address.
-- **IP Alias:** Optional. A name or address, such as a domain name, shown to users instead of the IP address.
-- **Ports:** One or more ports or port ranges, separated by commas or spaces, such as `25565, 25570-25580`.
+- **IP 地址：** 节点网络接口的 IP 地址。在 NAT 之后时，请使用内部地址。
+- **IP 别名：** 可选。向用户显示的名称或地址（例如域名），用来代替 IP 地址。
+- **端口：** 一个或多个端口或端口范围，用逗号或空格分隔，例如 `25565, 25570-25580`。
 
-Ports must be between 1025 and 65535, and a single range may contain at most 1000 ports. Click **Submit** to add them.
+端口必须介于 1025 和 65535 之间，单个范围最多可包含 1000 个端口。点击 **提交** 以添加它们。
 
-## Connecting Wings
+## 连接 Wings
 
-The node's **Configuration** tab shows its configuration file and an **Auto-Deploy** section, where **Generate Token** gives you a command that configures Wings. See [Configuring Wings](../../wings/installing.mdx#configuring-wings) for both methods.
+节点的 **配置** 选项卡显示其配置文件以及 **自动部署** 部分，其中的 **生成令牌** 会给你一条用于配置 Wings 的命令。两种方法请参见[配置 Wings](../../wings/installing.mdx#configuring-wings)。
 
-Once Wings is running, the node's **About** tab shows its Wings version and system details.
+Wings 运行后，节点的 **关于** 选项卡会显示其 Wings 版本和系统信息。

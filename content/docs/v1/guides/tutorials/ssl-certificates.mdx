@@ -1,16 +1,16 @@
 ---
-title: Creating SSL Certificates
-description: Create and manage SSL certificates for Pterodactyl Panel and Wings
+title: 创建 SSL 证书
+description: 为 Pterodactyl Panel 和 Wings 创建并管理 SSL 证书
 ---
 
 
 
-This tutorial briefly covers creating new SSL certificates for your panel and wings.
+本教程简要介绍为你的面板和 wings 创建新的 SSL 证书。
 
-<Tabs items={['Method 1: Certbot', 'Method 2: acme.sh (using Cloudflare API)', 'Method 3: Caddy (using Cloudflare API)']}>
-<Tab value="Method 1: Certbot">
+<Tabs items={['方法 1：Certbot', '方法 2：acme.sh（使用 Cloudflare API）', '方法 3：Caddy（使用 Cloudflare API）']}>
+<Tab value="方法 1：Certbot">
 
-To begin, we will install certbot, a simple script that automatically renews our certificates and allows much easier creation of them. The command below is for Ubuntu distributions, but you can always check [Certbot's official site](https://certbot.eff.org/) for installation instructions. We have also included a command below to install certbot's Nginx/Apache plugin so you won't have to stop your webserver.
+首先，我们将安装 certbot，这是一个简单的脚本，可自动续期我们的证书，并使证书的创建更加容易。下面的命令适用于 Ubuntu 发行版，但你始终可以查看 [Certbot 官方网站](https://certbot.eff.org/) 获取安装说明。我们还提供了下面一条命令来安装 certbot 的 Nginx/Apache 插件，这样你就不必停止 Web 服务器。
 
 ```bash
 sudo apt update
@@ -21,17 +21,17 @@ sudo apt install -y python3-certbot-nginx
 sudo apt install -y python3-certbot-apache
 ```
 
-## Creating a Certificate
+## 创建证书
 
-After installing the certbot, we need to generate a certificate. There are a couple of ways to do that, but the easiest is to use the web server-specific certbot plugin you just installed. For Wings-only machines that don't need a web server, use the standalone or DNS method of the certbot as you don't need a web server for it.
+安装 certbot 后，我们需要生成证书。有几种方法可以做到这一点，但最简单的是使用你刚安装的特定于 Web 服务器的 certbot 插件。对于不需要 Web 服务器的纯 Wings 机器，请使用 certbot 的 standalone 或 DNS 方式，因为不需要为其提供 Web 服务器。
 
-Then, in the command below, you should replace `example.com` with the domain you would like to generate a certificate for. When you have multiple domains you would like certificates for, simply add more `-d anotherdomain.com` flags to the command. You can also look into generating a wildcard certificate but that is not covered in this tutorial.
+然后，在下面的命令中，你应该将 `example.com` 替换为你希望为其生成证书的域名。当你有多个需要证书的域名时，只需向命令中添加更多 `-d anotherdomain.com` 标志即可。你也可以研究生成通配符证书，但这不在本教程的涵盖范围内。
 
-When you are using certbot's Nginx/Apache plugin, you won't need to restart your webserver to have the certificate applied assuming that you've already configured the webservers to use SSL as instructed in the [web server configuration step](/v1/panel/webserver-configuration).
+当你使用 certbot 的 Nginx/Apache 插件时，假设你已按照[Web 服务器配置步骤](/v1/panel/webserver-configuration)将 Web 服务器配置为使用 SSL，则无需重启 Web 服务器即可应用证书。
 
-### HTTP challenge
+### HTTP 验证
 
-HTTP challenge requires you to expose port 80 for the challenge verification.
+HTTP 验证要求你开放 80 端口用于验证。
 
 ```bash
 # Nginx
@@ -42,78 +42,78 @@ certbot certonly --apache -d example.com
 certbot certonly --standalone -d example.com
 ```
 
-### DNS challenge
+### DNS 验证
 
-DNS challenge requires you to create a new TXT DNS record to verify domain ownership, instead of having to expose port 80. The instructions are displayed when you run the certbot command below.
+DNS 验证要求你创建一条新的 TXT DNS 记录来验证域名所有权，而无需开放 80 端口。运行下面的 certbot 命令时会显示说明。
 
 ```bash
 certbot -d example.com --manual --preferred-challenges dns certonly
 ```
 
-### Auto Renewal
+### 自动续期
 
-You'll also probably want to configure the automatic renewal of certificates to prevent unexpected certificate expirations. You can open crontab with `sudo crontab -e` and add the line from below to the bottom of it for attempting renewal every day at 23 (11 PM).
+你可能还想配置证书的自动续期，以防止证书意外过期。你可以使用 `sudo crontab -e` 打开 crontab，并将下面这行添加到其底部，以便每天 23 点（晚上 11 点）尝试续期。
 
-Deploy hook would restart the Nginx service to apply a new certificate when it's renewed successfully. Change `nginx` in the restart command to suit your own needs, such as to `apache` or `wings`.
+部署钩子会在证书成功续期后重启 Nginx 服务以应用新证书。将 restart 命令中的 `nginx` 更改为适合你自己的需求，例如 `apache` 或 `wings`。
 
-For advanced users, we suggest installing and using [acme.sh](https://acme.sh) which provides more options, and is much more powerful than certbot.
+对于高级用户，我们建议安装并使用 [acme.sh](https://acme.sh)，它提供更多选项，并且比 certbot 强大得多。
 
 ```text
 0 23 * * * certbot renew --quiet --deploy-hook "systemctl reload nginx"
 ```
 
-### Troubleshooting
+### 故障排除
 
-If you get an `Insecure Connection` or SSL/TLS related error when trying to access your panel or wings, the certificate has likely expired. This can be easily fixed by renewing the SSL certificate, although using the command `certbot renew` might not do the job if port 80 is in use, as it'll return errors like: `Error: Attempting to renew cert (domain) from /etc/letsencrypt/renew/domain.conf produced an unexpected error`.
+如果你在尝试访问面板或 wings 时遇到 `Insecure Connection` 或与 SSL/TLS 相关的错误，证书很可能已过期。这通常可以通过续期 SSL 证书轻松修复，不过如果 80 端口被占用，使用 `certbot renew` 命令可能无法完成，因为它会返回类似这样的错误：`Error: Attempting to renew cert (domain) from /etc/letsencrypt/renew/domain.conf produced an unexpected error`。
 
-This will happen especially if you're running Nginx instead of Apache. The solution for this is to use Nginx or Apache plugins with `--nginx` and `--apache`. Alternatively, you can stop Nginx, then renew the certificate, and finally restart Nginx. Replace `nginx` with your own web server or with `wings` should you be renewing the certificate for Wings.
+这尤其会在你运行 Nginx 而非 Apache 时发生。解决方案是使用 Nginx 或 Apache 插件，配合 `--nginx` 和 `--apache`。或者，你可以停止 Nginx，然后续期证书，最后重启 Nginx。如果你正在为 Wings 续期证书，请将 `nginx` 替换为你自己的 Web 服务器或 `wings`。
 
-Stop Nginx:
+停止 Nginx：
 
 ```bash
 systemctl stop nginx
 ```
 
-Renew the certificate:
+续期证书：
 
 ```bash
 certbot renew
 ```
 
-Once the process has completed, you can restart the Nginx service:
+进程完成后，你可以重启 Nginx 服务：
 
 ```bash
 systemctl start nginx
 ```
 
-You may also need to restart Wings as not every service is able to automatically apply an updated certificate:
+你可能还需要重启 Wings，因为并非每个服务都能自动应用更新后的证书：
 
 ```bash
 systemctl restart wings
 ```
 
 </Tab>
-<Tab value="Method 2: acme.sh (using Cloudflare API)">
+<Tab value="方法 2：acme.sh（使用 Cloudflare API）">
 
-This is for advanced users, whose server systems do not have access to port 80. The command below is for Ubuntu distributions and CloudFlare API (you may google for other APIs for other DNS providers), but you can always check [acme.sh's official site](https://github.com/acmesh-official/acme.sh) for installation instructions. Make sure you read both instructions, as some people may have moved to CloudFlare's [new authorization system](https://blog.cloudflare.com/permissions-best-practices) (Modern), but others [have not](https://cloudflare.tv/event/ea8JJLgR) (Legacy).
+这适用于服务器系统无法访问 80 端口的高级用户。下面的命令适用于 Ubuntu 发行版和 CloudFlare API（其他 DNS 提供商的其他 API 你可以自行搜索），但你始终可以查看 [acme.sh 官方网站](https://github.com/acmesh-official/acme.sh) 获取安装说明。请确保阅读两份说明，因为有些人可能已迁移到 CloudFlare 的[新授权系统](https://blog.cloudflare.com/permissions-best-practices)（Modern），而其他人[尚未迁移](https://cloudflare.tv/event/ea8JJLgR)（Legacy）。
 
 ```bash
 curl https://get.acme.sh | sh
 ```
 
-### Obtaining CloudFlare API Key (Legacy)
+### 获取 CloudFlare API 密钥（Legacy）
 
-After installing acme.sh, we need to fetch a CloudFlare API key. On Cloudfare's website, select your domain, then on the right side, copy your "Zone ID" and "Account ID" then click on "Get your API token", click on "Create Token" > select the template "Edit zone DNS" > select the scope of "Zone Resources" and then click on "Continue to summary", copy your token.
+安装 acme.sh 后，我们需要获取 CloudFlare API 密钥。在 Cloudfare 网站上，选择你的域名，然后在右侧复制你的 "Zone ID" 和 "Account ID"，然后点击 "Get your API token"，点击 "Create Token" > 选择模板 "Edit zone DNS" > 选择 "Zone Resources" 的范围，然后点击 "Continue to summary"，复制你的令牌。
 
-### Creating a Certificate
+### 创建证书
 
-Since the configuration file is based on Certbot, we need to create the folder manually.
+由于配置文件基于 Certbot，我们需要手动创建文件夹。
 
 ```bash
 sudo mkdir -p /etc/letsencrypt/live/example.com
 ```
 
-After installing acme.sh and obtaining CloudFlare API key, we need to then generate a certificate. First, input the CloudFlare API credentials.
+安装 acme.sh 并获取 CloudFlare API 密钥后，我们需要生成证书。首先，输入 CloudFlare API 凭据。
 
 ```bash
 export CF_Token="Your_CloudFlare_API_Key"
@@ -121,26 +121,26 @@ export CF_Account_ID="Your_CloudFlare_Account_ID"
 export CF_Zone_ID="Your_CloudFlare_Zone_ID"
 ```
 
-### Obtaining CloudFlare API Key (Modern)
+### 获取 CloudFlare API 密钥（Modern）
 
-After installing acme.sh, we need to fetch a CloudFlare API key. On Cloudfare's website, click on your profile on the top right. Then go to "My Profile", on the left you will find "API Tokens". Click it and it'll bring you to [the API tokens page](https://dash.cloudflare.com/profile/api-tokens). Select "Create Token" and use the "Edit zone DNS" template. Then once on the next page, go to "Zone Resources" and "Include" - "Specific Zone" - (Select the domain you want to use). Then continue to the summary. Confirm you'd like to create the token.
+安装 acme.sh 后，我们需要获取 CloudFlare API 密钥。在 Cloudfare 网站上，点击右上角的个人资料。然后前往 "My Profile"，在左侧你会找到 "API Tokens"。点击它，它会将你带到 [API tokens 页面](https://dash.cloudflare.com/profile/api-tokens)。选择 "Create Token" 并使用 "Edit zone DNS" 模板。然后在下一页中，前往 "Zone Resources" 和 "Include" - "Specific Zone" -（选择你想使用的域名）。然后继续到摘要。确认你要创建令牌。
 
-### Creating a Certificate
+### 创建证书
 
-Since the configuration file is based on Certbot, we need to create the folder manually.
+由于配置文件基于 Certbot，我们需要手动创建文件夹。
 
 ```bash
 sudo mkdir -p /etc/letsencrypt/live/example.com
 ```
 
-After installing acme.sh and obtaining the CloudFlare API key, we need to then generate a certificate. First, input the CloudFlare API credentials.
+安装 acme.sh 并获取 CloudFlare API 密钥后，我们需要生成证书。首先，输入 CloudFlare API 凭据。
 
 ```bash
 export CF_Key="Your_CloudFlare_API_Key"
 export CF_Email="Your_CloudFlare_Email"
 ```
 
-Then create the certificate. Since the API key is bound to the domain, Cloudflare should allow you to generate one.
+然后创建证书。由于 API 密钥绑定到域名，Cloudflare 应允许你生成一个。
 
 ```bash
 acme.sh --issue --dns dns_cf -d "example.com" --server letsencrypt \
@@ -148,50 +148,50 @@ acme.sh --issue --dns dns_cf -d "example.com" --server letsencrypt \
 --fullchain-file /etc/letsencrypt/live/example.com/fullchain.pem
 ```
 
-### Auto Renewal
+### 自动续期
 
-After running the script for the first time, it will be added to the crontab automatically. You may edit the auto-renewal interval by editing the crontab.
+首次运行脚本后，它将被自动添加到 crontab 中。你可以通过编辑 crontab 来修改自动续期间隔。
 
 ```bash
 sudo crontab -e
 ```
 
 </Tab>
-<Tab value="Method 3: Caddy (using Cloudflare API)">
+<Tab value="方法 3：Caddy（使用 Cloudflare API）">
 
-This is for advanced users, who are running Cloudflare in proxy mode or do not have access to port `80`.
+这适用于在代理模式下运行 Cloudflare 或无法访问 `80` 端口的高级用户。
 
-### Installing Caddy with Cloudflare DNS plugin
+### 安装带 Cloudflare DNS 插件的 Caddy [#method-3-caddy-using-cloudflare-api]
 
-Caddy does not come by default with Cloudflare DNS plugin, you need to install it yourself.
+Caddy 默认不自带 Cloudflare DNS 插件，你需要自行安装。
 
-There are two main methods:
+主要有两种方法：
 
-1. Using `xcaddy` - CLI tool to build your own Caddy build
-2. Downloading prebuilt binary from [Caddy's download page](https://caddyserver.com/download).
-3. Using Ansible to download and install Caddy with plugins. See [caddy-ansible](https://github.com/caddy-ansible/caddy-ansible)
+1. 使用 `xcaddy` —— 用于构建你自己的 Caddy 构建版本的 CLI 工具
+2. 从 [Caddy 下载页面](https://caddyserver.com/download)下载预构建的二进制文件。
+3. 使用 Ansible 下载并安装带插件的 Caddy。参见 [caddy-ansible](https://github.com/caddy-ansible/caddy-ansible)
 
-#### Build Caddy using `xcaddy` on your server
+#### 在你的服务器上使用 `xcaddy` 构建 Caddy
 
-Please refer to [Caddy docs on building Caddy](https://caddyserver.com/docs/build#xcaddy).
+请参阅 [Caddy 关于构建 Caddy 的文档](https://caddyserver.com/docs/build#xcaddy)。
 
-### Obtaining CloudFlare API Token
+### 获取 CloudFlare API 令牌
 
-After installing acme.sh, we need to fetch a CloudFlare API key. Please make sure that a DNS record (A or CNAME record) is pointing to your target node, and set the cloud to grey (bypassing CloudFlare proxy). Then go to My Profile > API keys and on Global API Key subtab, click on "view", enter your CloudFlare password, and copy the API key to clipboard.
+安装 acme.sh 后，我们需要获取 CloudFlare API 密钥。请确保有一条 DNS 记录（A 或 CNAME 记录）指向你的目标节点，并将云朵设置为灰色（绕过 CloudFlare 代理）。然后前往 My Profile > API keys，在 Global API Key 子标签上，点击 "view"，输入你的 CloudFlare 密码，并将 API 密钥复制到剪贴板。
 
-After install Caddy with Cloudflare DNS plugin, we need to fetch a Cloudflare API token. Please make sure that a DNS record (A or CNAME record) is pointing at your target node. Then go to My Profile > API Tokens and on API Tokens click "Create Token". Create API Token > API token templates, at the end of line with "Edit zone DNS", click "Use template". Under **Zone Resources**, select your DNS zone for which you wish to create the API token, click "Continue to summary". Review the API token summary and click "Create Token". And finally copy the API token to clipboard.
+安装带 Cloudflare DNS 插件的 Caddy 后，我们需要获取 Cloudflare API 令牌。请确保有一条 DNS 记录（A 或 CNAME 记录）指向你的目标节点。然后前往 My Profile > API Tokens，在 API Tokens 上点击 "Create Token"。Create API Token > API token templates，在 "Edit zone DNS" 那一行的末尾，点击 "Use template"。在 **区域资源** 下，选择你希望为其创建 API 令牌的 DNS 区域，点击 "Continue to summary"。检查 API 令牌摘要并点击 "Create Token"。最后将 API 令牌复制到剪贴板。
 
-### Reconfiguring Caddy to use Cloudflare DNS for obtaining certificates
+### 重新配置 Caddy 以使用 Cloudflare DNS 获取证书
 
-Create an environment variable file (like `.env`), keep in mind that this file contains secrets and should not be accessed by public.
+创建一个环境变量文件（如 `.env`），请记住此文件包含机密信息，不应被公开访问。
 
-We recommend that you create the secret file in the following location: `/etc/caddy/.secrets.env`.
+我们建议你在以下位置创建机密文件：`/etc/caddy/.secrets.env`。
 
 ```bash
 CLOUDFLARE_API_TOKEN=<your cloudflare api token>
 ```
 
-For security reasons, we recommend setting permissions to `0600` (only owner can read or write to the file).
+出于安全原因，我们建议将权限设置为 `0600`（只有所有者可以读写该文件）。
 
 ```bash
 # Set ownership of the `.secrets.env` file to `caddy` system user
@@ -201,7 +201,7 @@ chown caddy:caddy /etc/caddy/.secrets.env
 chmod 0600 /etc/caddy/.secrets.env
 ```
 
-Modify the systemd unit file, to load environment variables from file (add `--envfile /etc/caddy/.secrets.env` flag to `ExecStart`), the default systemd unit file location is `/etc/systemd/system/caddy.service`:
+修改 systemd unit 文件，以从文件加载环境变量（向 `ExecStart` 添加 `--envfile /etc/caddy/.secrets.env` 标志），默认 systemd unit 文件位置为 `/etc/systemd/system/caddy.service`：
 
 ```shell {12}
 [Unit]
@@ -227,7 +227,7 @@ AmbientCapabilities=CAP_NET_BIND_SERVICE
 WantedBy=multi-user.target
 ```
 
-You can add a `tls` block to your `Caddyfile`, under the `<domain>` block of your panel configuration, the Caddy config file location is `/etc/caddy/Caddyfile`:
+你可以在 `Caddyfile` 中面板配置的 `<domain>` 块下添加 `tls` 块，Caddy 配置文件位置为 `/etc/caddy/Caddyfile`：
 
 ```shell {5-7}
 <domain> {

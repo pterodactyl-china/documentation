@@ -5,10 +5,9 @@ import {
   DocsPage,
   DocsTitle,
   EditOnGitHub,
-  MarkdownCopyButton,
   PageLastUpdate,
-  ViewOptionsPopover,
 } from 'fumadocs-ui/layouts/docs/page';
+import { MarkdownCopyButton, ViewOptionsPopover } from '@/components/page-actions';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/mdx-components';
 import type { Metadata } from 'next';

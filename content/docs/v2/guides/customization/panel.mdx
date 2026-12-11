@@ -1,30 +1,30 @@
 ---
-title: Building Panel Assets
-description: Rebuild the Panel's frontend after you change its source code.
+title: 构建面板前端资源
+description: 修改面板源代码后重新构建其前端。
 ---
 
-## Introduction
+## 简介
 
-The Panel's frontend is written in React and TypeScript. The release archive ships it prebuilt, with its source in `resources/scripts`; if you change the source, rebuild the frontend to see the change.
+面板的前端使用 React 和 TypeScript 编写。发行压缩包中已包含构建好的前端，其源代码位于 `resources/scripts`；如果你修改了源代码，需要重新构建前端才能看到改动。
 
 <Callout type="warn">
-Updating the Panel replaces its source files, so your changes are lost. First check whether an [extension](../../extensions/index.mdx) or a [theme](./themes.mdx) can do what you need. Both keep working across updates.
+更新面板会替换其源文件，因此你的修改会丢失。请先确认能否用[扩展](../../extensions/index.mdx)或[主题](./themes.mdx)实现你需要的功能。两者在更新后都能继续正常工作。
 </Callout>
 
-Build on a development or staging machine if you can. Building uses a lot of memory and CPU for a few minutes.
+如果条件允许，请在开发或测试机器上构建。构建过程会占用大量内存和 CPU，持续几分钟。
 
-## Installing Node.js
+## 安装 Node.js
 
-Building needs Node.js 22.12 or newer. Ubuntu's package is too old, so install it from NodeSource:
+构建需要 Node.js 22.12 或更高版本。Ubuntu 软件源中的版本太旧，请从 NodeSource 安装：
 
 ```bash
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 apt -y install nodejs
 ```
 
-## Building the Frontend
+## 构建前端
 
-Install the build tools, then build the frontend:
+安装构建工具，然后构建前端：
 
 ```bash
 cd /var/www/pterodactyl
@@ -32,18 +32,18 @@ npm ci
 npm run build:production
 ```
 
-The build writes to `public/assets`. Give the web server user ownership of the files again, then reload the Panel in your browser:
+构建产物会写入 `public/assets`。重新把文件的所有权交给 Web 服务器用户，然后在浏览器中刷新面板：
 
 ```bash
 chown -R www-data:www-data /var/www/pterodactyl/*
 ```
 
-## Working on the Frontend
+## 开发前端
 
-While working on a change, run this to rebuild the frontend every time you save a file:
+在修改过程中，运行下面的命令可在每次保存文件时重新构建前端：
 
 ```bash
 npm run watch
 ```
 
-Stop it with `CTRL+C`, then run `npm run build:production` when you are done.
+用 `CTRL+C` 停止它，完成后运行 `npm run build:production`。

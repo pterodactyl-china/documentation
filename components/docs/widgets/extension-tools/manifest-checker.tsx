@@ -47,25 +47,25 @@ const ACCOUNT_SCREEN = `,
         ]`;
 
 const PRESETS: ReadonlyArray<{ key: string; label: string; apply: (source: string) => string }> = [
-  { key: 'id', label: 'Bad id', apply: (source) => source.replace('"id": "server-notes"', '"id": "Server Notes"') },
-  { key: 'prefix', label: 'No Tailwind prefix', apply: (source) => source.replace('        "prefix": "sn",\n', '') },
-  { key: 'screen', label: 'Bad screen', apply: (source) => source.replace(/\n {12}\}\n {8}\]/, `\n            }${ACCOUNT_SCREEN}`) },
-  { key: 'core', label: 'Core path', apply: (source) => source.replace('"path": "notes"', '"path": "files"') },
-  { key: 'constraint', label: 'Ruby-style constraint', apply: (source) => source.replace('"panel": "^2.0.0-dev"', '"panel": "~>2.0"') },
+  { key: 'id', label: '错误的 id', apply: (source) => source.replace('"id": "server-notes"', '"id": "Server Notes"') },
+  { key: 'prefix', label: '缺少 Tailwind 前缀', apply: (source) => source.replace('        "prefix": "sn",\n', '') },
+  { key: 'screen', label: '错误的页面', apply: (source) => source.replace(/\n {12}\}\n {8}\]/, `\n            }${ACCOUNT_SCREEN}`) },
+  { key: 'core', label: '核心路径', apply: (source) => source.replace('"path": "notes"', '"path": "files"') },
+  { key: 'constraint', label: 'Ruby 风格约束', apply: (source) => source.replace('"panel": "^2.0.0-dev"', '"panel": "~>2.0"') },
 ];
 
-const GROUPS = ['File', 'Structure', 'Versions', 'Screens', 'Routes', 'Identity', 'Autoload', 'Frontend', 'Backend', 'Compatibility'];
+const GROUPS = ['文件', '结构', '版本', '页面', '路由', '标识', '自动加载', '前端', '后端', '兼容性'];
 
 const STAGE_TAG: Record<Stage, string | null> = {
   read: null,
-  discover: 'discovery',
-  enable: 'on enable',
-  build: 'build check',
-  browser: 'in the browser',
+  discover: '发现阶段',
+  enable: '启用时',
+  build: '构建检查',
+  browser: '在浏览器中',
 };
 
 const TONE = { pass: 'green', fail: 'red', warn: 'yellow', skip: 'blue' } as const;
-const WORD = { pass: 'pass', fail: 'fail', warn: 'warn', skip: 'n/a' } as const;
+const WORD = { pass: '通过', fail: '失败', warn: '警告', skip: '不适用' } as const;
 
 function VersionInput({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
   return (
@@ -97,7 +97,7 @@ function Row({ result, reported }: { result: CheckResult; reported: boolean }) {
         <code className="mr-2 break-all font-mono text-mono-md text-fg-strong">{result.path}</code>
         <span className="text-note text-fg-subtle">{result.label}</span>
         {stage && <span className="ml-2 whitespace-nowrap rounded border border-hairline px-1 font-mono text-mono-xs text-fg-faint">{stage}</span>}
-        {reported && <span className="ml-2 whitespace-nowrap rounded bg-red/10 px-1 font-mono text-mono-xs text-red">reported</span>}
+        {reported && <span className="ml-2 whitespace-nowrap rounded bg-red/10 px-1 font-mono text-mono-xs text-red">已报告</span>}
         {result.message && (
           <p className={`mt-1 break-words font-mono text-mono-sm ${result.status === 'warn' ? 'text-yellow' : 'text-red'}`}>{result.message}</p>
         )}
@@ -118,10 +118,10 @@ function Group({ name, rows, open, onToggle, reportedKey }: { name: string; rows
       <button type="button" aria-expanded={open} onClick={onToggle} className="flex w-full flex-wrap items-center gap-2 px-3 py-2 text-left hover:bg-surface-raised">
         <span className="eyebrow">{name}</span>
         <span className="ml-auto flex flex-wrap items-center gap-1">
-          {fail > 0 && <Status tone="red">{fail} fail</Status>}
-          {warn > 0 && <Status tone="yellow">{warn} warn</Status>}
-          {pass > 0 && <Status tone="green">{pass} pass</Status>}
-          {skip > 0 && <span className="font-mono text-mono-sm text-fg-faint">{skip} n/a</span>}
+          {fail > 0 && <Status tone="red">{fail} 个失败</Status>}
+          {warn > 0 && <Status tone="yellow">{warn} 个警告</Status>}
+          {pass > 0 && <Status tone="green">{pass} 个通过</Status>}
+          {skip > 0 && <span className="font-mono text-mono-sm text-fg-faint">{skip} 个不适用</span>}
           <span aria-hidden className="w-3 text-center font-mono text-mono-md text-fg-subtle">
             {open ? '−' : '+'}
           </span>
@@ -142,7 +142,7 @@ function Group({ name, rows, open, onToggle, reportedKey }: { name: string; rows
               onClick={() => setShowSkipped(!showSkipped)}
               className="w-full border-t border-hairline px-3 py-1.5 text-left font-mono text-mono-sm text-fg-faint first:border-t-0 hover:text-fg-strong"
             >
-              {showSkipped ? 'Hide' : 'Show'} {skip} {skip === 1 ? 'check that does' : 'checks that do'} not apply here
+              {showSkipped ? '隐藏' : '显示'} {skip} 个此处不适用的检查
             </button>
           )}
         </div>
@@ -155,7 +155,7 @@ function Verdict({ children, tone, title }: { children?: ReactNode; tone: 'green
   return (
     <div className={`rounded-lg border p-3 ${tone === 'red' ? 'border-red/30 bg-red/5' : 'border-green/30 bg-green/5'}`}>
       <div className="flex flex-wrap items-center gap-2">
-        <Status tone={tone}>{tone === 'red' ? 'rejected' : 'accepted'}</Status>
+        <Status tone={tone}>{tone === 'red' ? '已拒绝' : '已接受'}</Status>
         <span className="text-note text-fg-strong">{title}</span>
       </div>
       {children}
@@ -205,16 +205,16 @@ export function ManifestChecker() {
   };
 
   return (
-    <Widget title="Check a manifest">
+    <Widget title="检查 manifest">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="eyebrow mr-1">Break it</span>
+        <span className="eyebrow mr-1">制造问题</span>
         {PRESETS.map((item) => (
           <Button key={item.key} primary={preset === item.key} onClick={() => applyPreset(item.key)}>
             {item.label}
           </Button>
         ))}
         <Button onClick={() => applyPreset(null)} disabled={source === EXAMPLE && directory === 'server-notes'}>
-          Reset
+          重置
         </Button>
       </div>
 
@@ -228,7 +228,7 @@ export function ManifestChecker() {
                 onChange={(event) => setDirectory(event.target.value)}
                 spellCheck={false}
                 autoComplete="off"
-                aria-label="Directory name"
+                aria-label="目录名"
                 className="w-full min-w-0 rounded-md border border-hairline bg-surface px-2 py-1 font-mono text-mono-md text-fg-strong focus:border-accent focus:outline-none"
               />
               <span className="shrink-0 font-mono text-mono-md">/extension.json</span>
@@ -251,7 +251,7 @@ export function ManifestChecker() {
 
           <div className="min-w-0 space-y-3">
             {report.rejection ? (
-              <Verdict tone="red" title="The Panel stops at the first failure and reports:">
+              <Verdict tone="red" title="Panel 在第一个失败处停止并报告：">
                 <div className="mt-2">
                   <Output>{report.rejection.message}</Output>
                 </div>
@@ -260,7 +260,7 @@ export function ManifestChecker() {
                 </p>
               </Verdict>
             ) : (
-              <Verdict tone="green" title="The Panel reads this manifest without complaint.">
+              <Verdict tone="green" title="Panel 顺利读取此 manifest，没有报错。">
                 {later.length > 0 && (
                   <ul className="mt-2 space-y-1.5">
                     {later.map((result) => (
@@ -275,28 +275,28 @@ export function ManifestChecker() {
             )}
 
             <div className="rounded-lg border border-hairline p-3">
-              <Label>Installed versions</Label>
+              <Label>已安装版本</Label>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <VersionInput label="Panel" value={panel} onChange={setPanel} />
                 <VersionInput label="SDK" value={sdk} onChange={setSdk} />
                 <VersionInput label="PHP" value={php} onChange={setPhp} />
               </div>
               <p className="mt-1.5 text-mono-sm text-fg-faint">
-                Enabling checks requires.panel, requires.sdk and requires.php against these. Canary builds report Panel 2.0.0-dev; this
-                Panel&apos;s SDK is 2.0.0.
+                启用时会根据这些版本检查 requires.panel、requires.sdk 和 requires.php。Canary 构建会报告 Panel 2.0.0-dev；此
+                Panel 的 SDK 为 2.0.0。
               </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-note text-fg-subtle">
-                {passing} of {applicable.length} checks pass. Groups with a problem open on their own.
+                {passing} / {applicable.length} 项检查通过。有问题的分组会自动展开。
               </p>
               <button
                 type="button"
                 onClick={() => setAll(!allOpen)}
                 className="text-ui-sm text-fg-muted underline decoration-fg-dim underline-offset-2 hover:text-white hover:decoration-accent"
               >
-                {allOpen ? 'Collapse all' : 'Expand all'}
+                {allOpen ? '全部折叠' : '全部展开'}
               </button>
             </div>
 

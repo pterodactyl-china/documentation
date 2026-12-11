@@ -1,64 +1,64 @@
 ---
-title: Extension Reference
-description: The manifest, commands, backend helpers, SDK, and slots available to extensions.
+title: 扩展参考
+description: 扩展可用的清单、命令、后端辅助方法、SDK 和插槽。
 ---
 
-## Introduction
+## 简介
 
-This page lists everything available to extensions. For a guided introduction, see [Building Extensions](./building.mdx).
+本页列出了扩展可用的全部内容。如需循序渐进的介绍，请参见[构建扩展](./building.mdx)。
 
-## Manifest
+## 清单 [#manifest]
 
-`extension.json` supports these keys:
+`extension.json` 支持以下键：
 
-| Key | Required | Description |
+| 键 | 必需 | 描述 |
 | --- | --- | --- |
-| `id` | Yes | The extension's ID. Lowercase letters, numbers, and hyphens, starting with a letter, up to 48 characters. Must match the directory name. `pterodactyl`, `panel`, and `core` are reserved. |
-| `name` | Yes | The display name. |
-| `version` | Yes | The version, up to 64 characters. |
-| `$schema` | No | Editor schema, usually `./node_modules/@pterodactyl/sdk/manifest.schema.json` in a frontend package. |
-| `requires.panel` | No | Supported Panel versions, using Composer constraints. |
-| `requires.sdk` | With component replacements | Supported SDK versions, using Composer constraints. |
-| `requires.php` | No | Supported PHP versions, using Composer constraints. |
-| `requires.extensions` | No | Required extension IDs mapped to version constraints. Each dependency must be enabled. |
-| `description` | No | Short description shown in the admin area. |
-| `author` | No | Author shown in the admin area. |
-| `icon` | No | Icon shown for the extension on the admin **Extensions** page, up to 255 characters. Either a [Lucide](https://lucide.dev/icons) icon name in kebab-case, such as `life-buoy`, or the relative path of a PNG, JPEG, or WebP image inside the extension, such as `icon.png`. See [Extension Icons](#extension-icons). Without an icon, the page shows the extension's initials. |
-| `provider` | No | Fully qualified class name of the service provider. Must extend `Pterodactyl\Extensions\ExtensionProvider`. |
-| `autoload` | No | PSR-4 map of namespace prefixes to directories inside the extension, such as `{"ServerNotes\\": "src"}`. |
-| `routes.root` | No | Top-level URL prefixes for `registerRootRoutes`, up to 8, such as `["go"]`. Each is a lowercase slug of up to 48 characters. Prefixes the Panel uses or another enabled extension claims are rejected. |
-| `ui.entry` | With `ui` | The frontend bundle. Must be `dist/client.js`. |
-| `ui.mode` | No | Must be `native` (the default). |
-| `ui.prefix` | With Tailwind utilities | The Tailwind prefix for the extension's classes, 2 to 12 lowercase letters, such as `sn`. Tailwind variants, theme namespaces, and Panel names are reserved. Two enabled extensions cannot share a prefix. Builds whose Tailwind utilities or theme variables lack the prefix are rejected. |
-| `ui.screens` | No | Pages the extension adds, up to 64. |
-| `ui.components` | No | Supported component names this extension replaces. Names must be unique. |
+| `id` | 是 | 扩展的 ID。小写字母、数字和连字符，以字母开头，最多 48 个字符。必须与目录名称一致。`pterodactyl`、`panel` 和 `core` 为保留名称。 |
+| `name` | 是 | 显示名称。 |
+| `version` | 是 | 版本，最多 64 个字符。 |
+| `$schema` | 否 | 编辑器架构，在前端软件包中通常为 `./node_modules/@pterodactyl/sdk/manifest.schema.json`。 |
+| `requires.panel` | 否 | 支持的面板版本，使用 Composer 约束。 |
+| `requires.sdk` | 使用组件替换时必需 | 支持的 SDK 版本，使用 Composer 约束。 |
+| `requires.php` | 否 | 支持的 PHP 版本，使用 Composer 约束。 |
+| `requires.extensions` | 否 | 必需的扩展 ID 及其版本约束。每个依赖都必须已启用。 |
+| `description` | 否 | 在管理区域显示的简短描述。 |
+| `author` | 否 | 在管理区域显示的作者。 |
+| `icon` | 否 | 在管理 **扩展** 页面上为该扩展显示的图标，最多 255 个字符。可以是 kebab-case 形式的 [Lucide](https://lucide.dev/icons) 图标名称（例如 `life-buoy`），也可以是扩展内 PNG、JPEG 或 WebP 图片的相对路径（例如 `icon.png`）。参见[扩展图标](#extension-icons)。没有图标时，页面会显示扩展名称的首字母。 |
+| `provider` | 否 | 服务提供者的完全限定类名。必须继承 `Pterodactyl\Extensions\ExtensionProvider`。 |
+| `autoload` | 否 | 命名空间前缀到扩展内目录的 PSR-4 映射，例如 `{"ServerNotes\\": "src"}`。 |
+| `routes.root` | 否 | 用于 `registerRootRoutes` 的顶层 URL 前缀，最多 8 个，例如 `["go"]`。每个前缀是最多 48 个字符的小写 slug。面板正在使用或已被其他已启用扩展占用的前缀会被拒绝。 |
+| `ui.entry` | 使用 `ui` 时必需 | 前端打包文件。必须为 `dist/client.js`。 |
+| `ui.mode` | 否 | 必须为 `native`（默认值）。 |
+| `ui.prefix` | 使用 Tailwind 工具类时必需 | 扩展类名的 Tailwind 前缀，2 到 12 个小写字母，例如 `sn`。Tailwind 变体、主题命名空间和面板名称都是保留的。两个已启用的扩展不能共享同一前缀。Tailwind 工具类或主题变量缺少该前缀的构建会被拒绝。 |
+| `ui.screens` | 否 | 扩展添加的页面，最多 64 个。 |
+| `ui.components` | 否 | 该扩展替换的受支持组件名称。名称必须唯一。 |
 
-Each entry in `ui.screens` supports these keys:
+`ui.screens` 中的每一项支持以下键：
 
-| Key | Required | Description |
+| 键 | 必需 | 描述 |
 | --- | --- | --- |
-| `id` | Yes | The screen's ID, used with `screens.register`. Lowercase letters, numbers, and hyphens, starting with a letter. |
-| `area` | Yes | `server`, `account`, or `admin`. |
-| `parent` | No | An admin detail page: `admin.node`, `admin.server`, `admin.user`, or `admin.egg`. Only accepted with `area: "admin"`. |
-| `path` | Yes | A static first segment, followed by static or named parameter segments, such as `notes/$tab`. `$id` is reserved. Paths must not collide with core or extension routes. |
-| `nav.label` | No | Navigation tab label, up to 100 characters. Without `nav`, the page has no tab. |
-| `nav.exact` | No | Highlight the navigation item only on an exact path match. |
-| `nav.params` | For parameterized navigation | Values for every named parameter in the screen path. |
-| `nav.order` | No | Sort order among extension navigation items. Defaults to `0`. |
-| `nav.group` | No | Group metadata shown as a tooltip, up to 100 characters. |
-| `nav.badge` | No | Short label beside the navigation item, up to 32 characters. |
-| `nav.icon` | No | Any [Lucide](https://lucide.dev/icons) icon name in kebab-case, up to 64 characters, such as `puzzle`, `life-buoy`, or `terminal`. A name this Panel does not ship renders the default icon, and `p:extension:doctor` warns about it. |
-| `permission` | No | Only accepted on `server` screens. The page and navigation item require at least one of the listed subuser permissions. Backend routes must still authorize the request. |
-| `when.eggTags` | No | Only accepted on `server` screens. `{ "any": [...], "all": [...] }`, matched without regard to case against the server's egg tags. `all` requires every value and `any` at least one. Each list holds 1 to 32 values. |
-| `when.eggFeatures` | No | Like `when.eggTags`, matched against the server's egg features. |
-| `when.match` | No | `all` (the default) or `any`. Combines `eggTags` and `eggFeatures`, and requires both. |
-| `when.runtime` | No | `true` hides the screen until the `visible` predicate passed to `screens.register` returns `true`. Accepted in any area. |
+| `id` | 是 | 页面的 ID，与 `screens.register` 一起使用。小写字母、数字和连字符，以字母开头。 |
+| `area` | 是 | `server`、`account` 或 `admin`。 |
+| `parent` | 否 | 某个管理详情页面：`admin.node`、`admin.server`、`admin.user` 或 `admin.egg`。仅在 `area: "admin"` 时可接受。 |
+| `path` | 是 | 一个静态首段，后接静态或命名参数段，例如 `notes/$tab`。`$id` 为保留。路径不得与核心或扩展路由冲突。 |
+| `nav.label` | 否 | 导航选项卡标签，最多 100 个字符。没有 `nav` 时，页面没有选项卡。 |
+| `nav.exact` | 否 | 仅在路径完全匹配时高亮导航项。 |
+| `nav.params` | 参数化导航时必需 | 页面路径中每个命名参数的值。 |
+| `nav.order` | 否 | 扩展导航项之间的排序顺序。默认为 `0`。 |
+| `nav.group` | 否 | 作为工具提示显示的分组元数据，最多 100 个字符。 |
+| `nav.badge` | 否 | 导航项旁的短标签，最多 32 个字符。 |
+| `nav.icon` | 否 | 任意 kebab-case 形式的 [Lucide](https://lucide.dev/icons) 图标名称，最多 64 个字符，例如 `puzzle`、`life-buoy` 或 `terminal`。此面板未附带的名称会渲染默认图标，且 `p:extension:doctor` 会给出警告。 |
+| `permission` | 否 | 仅在 `server` 页面上可接受。页面和导航项要求至少拥有列出的子用户权限之一。后端路由仍必须对该请求进行授权。 |
+| `when.eggTags` | 否 | 仅在 `server` 页面上可接受。`{ "any": [...], "all": [...] }`，与服务器的 egg 标签进行不区分大小写的匹配。`all` 要求每个值都匹配，`any` 要求至少匹配一个。每个列表包含 1 到 32 个值。 |
+| `when.eggFeatures` | 否 | 与 `when.eggTags` 类似，但与服务器的 egg 功能匹配。 |
+| `when.match` | 否 | `all`（默认）或 `any`。组合 `eggTags` 和 `eggFeatures`，并要求两者都存在。 |
+| `when.runtime` | 否 | `true` 会在传给 `screens.register` 的 `visible` 判定函数返回 `true` 之前隐藏该页面。可在任何区域使用。 |
 
-A screen whose `when` conditions fail has no navigation item, and its URL shows the not-found page. `when` must declare an egg rule or `"runtime": true`.
+`when` 条件不满足的页面没有导航项，其 URL 会显示未找到页面。`when` 必须声明 egg 规则或 `"runtime": true`。
 
-Screen URLs use these roots, followed by the screen's `path`:
+页面 URL 使用以下根路径，后接页面的 `path`：
 
-| Area or parent | URL root |
+| 区域或父级 | URL 根路径 |
 | --- | --- |
 | `account` | `/account` |
 | `server` | `/server/{id}` |
@@ -68,9 +68,9 @@ Screen URLs use these roots, followed by the screen's `path`:
 | `admin.user` | `/panel/users/{id}` |
 | `admin.egg` | `/panel/eggs/{eggId}` |
 
-### Extension Icons
+### 扩展图标 [#extension-icons]
 
-The `icon` key accepts two forms:
+`icon` 键接受两种形式：
 
 ```json
 "icon": "life-buoy"
@@ -80,421 +80,421 @@ The `icon` key accepts two forms:
 "icon": "resources/icon.png"
 ```
 
-A value made of lowercase letters, numbers, and single hyphens is a Lucide icon name. A name this Panel does not ship renders the default icon, and `p:extension:doctor` warns about it.
+由小写字母、数字和单个连字符组成的值是 Lucide 图标名称。此面板未附带的名称会渲染默认图标，且 `p:extension:doctor` 会给出警告。
 
-A value ending in `.png`, `.jpg`, `.jpeg`, or `.webp` is an image path, relative to the extension's root and using `/` between directories. No directory or file name may start with a dot, so the path cannot leave the extension. The Panel accepts the image when:
+以 `.png`、`.jpg`、`.jpeg` 或 `.webp` 结尾的值是图片路径，相对于扩展根目录，目录间使用 `/`。任何目录或文件名都不能以点开头，因此该路径无法离开扩展。面板在以下条件下接受该图片：
 
-- It is a PNG, JPEG, or WebP image, judged from the file's contents rather than its name. SVG is not supported.
-- It is at most 512 KB and at most 2048 pixels on each side.
-- It resolves to a file inside the extension. A symlink that points outside the extension is refused.
+- 它是 PNG、JPEG 或 WebP 图片，依据文件内容而不是名称判断。不支持 SVG。
+- 大小不超过 512 KB，且每边不超过 2048 像素。
+- 它解析为扩展内的文件。指向扩展外部的符号链接会被拒绝。
 
-Use a square image of at least 128 pixels. The Panel shows it at 40 pixels, scaled to fit, on the extension's own background.
+请使用至少 128 像素的正方形图片。面板会以 40 像素显示它（缩放以适应），并置于扩展自身的背景上。
 
-The Panel serves the image from the installed extension to administrators who can view extensions, at `/api/admin/extensions/{id}/icon`, so it shows while the extension is disabled. It does not need to be in `dist`. The `icon_url` field of the [Admin API](../api/index.mdx)'s extension list holds the image's URL, including a version that changes with the file's contents. An image that is missing or fails these checks leaves `icon_url` empty, and the page shows the extension's initials. The manifest stays valid, and `p:extension:doctor` warns about the image.
+面板会从已安装的扩展向可查看扩展的管理员提供该图片，地址为 `/api/admin/extensions/{id}/icon`，因此即使扩展被禁用也能显示。它不需要位于 `dist` 中。[Admin API](../api/index.mdx)扩展列表的 `icon_url` 字段保存该图片的 URL，其中包含随文件内容变化的版本。图片缺失或未通过这些检查时，`icon_url` 为空，页面会显示扩展名称的首字母。清单仍然有效，且 `p:extension:doctor` 会就该图片给出警告。
 
-Compatibility is checked before activation. Dependencies load first; incompatible packages and dependency cycles are skipped. Disable dependents before disabling or removing a required extension.
+兼容性会在激活之前检查。依赖项先加载；不兼容的软件包和依赖循环会被跳过。在禁用或移除必需扩展之前，请先禁用依赖它的扩展。
 
 <ManifestChecker />
 
-## Artisan Commands
+## Artisan 命令
 
-| Command | Description |
+| 命令 | 描述 |
 | --- | --- |
-| `p:extension:make {id}` | Create a new extension. Options: `--name`, `--description`, `--author`, `--prefix`, `--no-ui`, `--out`, `--force`. |
-| `p:extension:install {path}` | Install a `.pteroext` file, `.zip` file, or directory. Add `--enable` to enable it afterwards. |
-| `p:extension:enable {id}` | Enable an extension, publish its frontend files, and run its migrations. |
-| `p:extension:disable {id}` | Disable an extension, keeping its files and data. |
-| `p:extension:remove {id}` | Delete an extension's files and published assets, keeping its tables and settings. |
-| `p:extension:list` | List installed extensions and their state. |
-| `p:extension:doctor {path}` | Check an unpacked package's manifest, compatibility, autoload directories, and built files without installing it. Warns about icon names this Panel does not ship and icon images it cannot serve. |
-| `p:extension:dev {path}` | Build and publish once. Add `--enable` to enable the package and `--watch` to publish each successful rebuild. Browser reload requires `APP_DEBUG=true`. |
-| `p:extension:types {path}` | Generate literal extension, screen, permission, and public configuration types. Defaults to `src/client/extension-types.ts`; change it with `--output`. Settings and permission definitions load only when the extension is enabled. |
-| `p:extension:pack {path}` | Create a runtime `.pteroext` archive, including the image named by `icon`. Defaults to `{id}-{version}.pteroext` in the working directory. Options: `--output`, `--force`. |
+| `p:extension:make {id}` | 创建新扩展。选项：`--name`、`--description`、`--author`、`--prefix`、`--no-ui`、`--out`、`--force`。 |
+| `p:extension:install {path}` | 安装 `.pteroext` 文件、`.zip` 文件或目录。加上 `--enable` 可在之后启用它。 |
+| `p:extension:enable {id}` | 启用扩展、发布其前端文件并运行其迁移。 |
+| `p:extension:disable {id}` | 禁用扩展，保留其文件和数据。 |
+| `p:extension:remove {id}` | 删除扩展的文件和已发布资源，保留其表和设置。 |
+| `p:extension:list` | 列出已安装的扩展及其状态。 |
+| `p:extension:doctor {path}` | 在不安装的情况下检查已解压软件包的清单、兼容性、自动加载目录和已构建文件。对与此面板不匹配的图标名称和无法提供的图标图片给出警告。 |
+| `p:extension:dev {path}` | 构建并发布一次。加上 `--enable` 以启用该软件包，加上 `--watch` 以在每次成功重建后发布。浏览器重新加载需要 `APP_DEBUG=true`。 |
+| `p:extension:types {path}` | 生成字面量扩展、页面、权限和公开配置类型。默认生成到 `src/client/extension-types.ts`；可通过 `--output` 更改。设置和权限定义仅在扩展启用时加载。 |
+| `p:extension:pack {path}` | 创建运行时 `.pteroext` 归档文件，包含由 `icon` 指定的图片。默认在工作目录中生成 `{id}-{version}.pteroext`。选项：`--output`、`--force`。 |
 
-## Backend
+## 后端
 
-### Provider Methods
+### 提供者方法
 
-`Pterodactyl\Extensions\ExtensionProvider` has these protected methods:
+`Pterodactyl\Extensions\ExtensionProvider` 提供以下受保护方法：
 
-| Method | Description |
+| 方法 | 描述 |
 | --- | --- |
-| `registerApiRoutes()` | Load `routes/client.php`, `routes/server.php`, `routes/admin.php`, and `routes/application.php`, if they exist. |
-| `loadExtensionMigrations()` | Register `database/migrations`. |
-| `registerSettings($definition)` | Register the extension's settings. |
-| `settings()` | Return the extension's key-value settings store. |
-| `registerPermissions($description, $keys)` | Register permission keys and their descriptions under `ext.{id}.{key}`. |
-| `registerFields($model, $fields)` | Add the fields a `Fields` class declares to the admin forms of a model. See [Form Fields](#form-fields). |
-| `listenToServerOperations($listener)` | Listen for an immutable `OperationCompleted` result; errors are recorded against the extension. |
-| `loadExtensionViews()` | Load Blade views from `resources/views`, as `ext-{id}::view`. |
-| `loadExtensionTranslations()` | Load translations from `resources/lang`, as `ext-{id}::key`. |
-| `id()` | Return the extension's ID. |
-| `extensionPath(...$parts)` | Return an absolute path inside the extension's directory. |
+| `registerApiRoutes()` | 加载 `routes/client.php`、`routes/server.php`、`routes/admin.php` 和 `routes/application.php`（如果存在）。 |
+| `loadExtensionMigrations()` | 注册 `database/migrations`。 |
+| `registerSettings($definition)` | 注册扩展的设置。 |
+| `settings()` | 返回扩展的键值设置存储。 |
+| `registerPermissions($description, $keys)` | 在 `ext.{id}.{key}` 下注册权限键及其描述。 |
+| `registerFields($model, $fields)` | 把 `Fields` 类声明的字段添加到某个模型的管理表单中。参见[表单字段](#form-fields)。 |
+| `listenToServerOperations($listener)` | 监听不可变的 `OperationCompleted` 结果；错误会记录在扩展名下。 |
+| `loadExtensionViews()` | 从 `resources/views` 加载 Blade 视图，命名为 `ext-{id}::view`。 |
+| `loadExtensionTranslations()` | 从 `resources/lang` 加载翻译，命名为 `ext-{id}::key`。 |
+| `id()` | 返回扩展的 ID。 |
+| `extensionPath(...$parts)` | 返回扩展目录内的绝对路径。 |
 
-### Route Helpers
+### 路由辅助方法 [#route-helpers]
 
-Each helper loads a route file under a prefix, with the Panel's middleware. `registerApiRoutes` calls the first four.
+每个辅助方法都会在前缀下加载路由文件，并使用面板的中间件。`registerApiRoutes` 会调用前四个方法。
 
-| Method | URL prefix | Access |
+| 方法 | URL 前缀 | 访问权限 |
 | --- | --- | --- |
-| `registerClientApiRoutes($path)` | `/api/client/extensions/{id}` | Signed-in users and Client API keys. |
-| `registerServerApiRoutes($path)` | `/api/client/servers/{server}/extensions/{id}` | Users with access to the server. |
-| `registerAdminApiRoutes($path)` | `/api/admin/extensions/{id}` | Root administrators. |
-| `registerApplicationApiRoutes($path)` | `/api/application/extensions/{id}` | Root administrators, including Application API keys. |
-| `registerAuthenticatedWebRoutes($path)` | `/extensions/{id}` | Signed-in users. |
-| `registerWebRoutes($path)` | `/extensions/{id}` | Anyone. Add your own middleware to protect these routes. |
-| `registerRootRoutes($path, $prefix = null)` | `/{prefix}`, for each prefix in `routes.root` or only `$prefix` | Anyone, rate limited per client by `extensions.root_routes_per_minute` (default 120). Undeclared prefixes are refused. |
+| `registerClientApiRoutes($path)` | `/api/client/extensions/{id}` | 已登录用户和 Client API 密钥。 |
+| `registerServerApiRoutes($path)` | `/api/client/servers/{server}/extensions/{id}` | 有权访问该服务器的用户。 |
+| `registerAdminApiRoutes($path)` | `/api/admin/extensions/{id}` | 根管理员。 |
+| `registerApplicationApiRoutes($path)` | `/api/application/extensions/{id}` | 根管理员，包括 Application API 密钥。 |
+| `registerAuthenticatedWebRoutes($path)` | `/extensions/{id}` | 已登录用户。 |
+| `registerWebRoutes($path)` | `/extensions/{id}` | 任何人。请添加你自己的中间件来保护这些路由。 |
+| `registerRootRoutes($path, $prefix = null)` | `/{prefix}`，对应 `routes.root` 中的每个前缀，或仅 `$prefix` | 任何人，按客户端受 `extensions.root_routes_per_minute`（默认 120）限制速率。未声明的前缀会被拒绝。 |
 
-Route names are prefixed with `extensions.{id}.`, followed by `client.`, `server.`, `admin.`, `application.`, `web.`, or `root.{prefix}.`. The path `/api/admin/extensions/{id}/settings` is reserved for the Panel.
+路由名称以 `extensions.{id}.` 为前缀，后接 `client.`、`server.`、`admin.`、`application.`、`web.` 或 `root.{prefix}.`。路径 `/api/admin/extensions/{id}/settings` 为面板保留。
 
-### Settings
+### 设置
 
-`ExtensionSettingDefinition::make($key, $input, $default, $rules)` defines one setting, with these methods:
+`ExtensionSettingDefinition::make($key, $input, $default, $rules)` 定义一个设置，并提供以下方法：
 
-| Method | Description |
+| 方法 | 描述 |
 | --- | --- |
-| `label($label)` | The form label. Defaults to the input name in title case. |
-| `help($text)` | Help text shown below the field. |
-| `field($type, $options = [])` | The form control: `text`, `password`, `number`, `toggle`, or `select`. For `select`, pass a list of `['value' => ..., 'label' => ...]` options. |
-| `frontend()` | Send the value to the frontend bundle as `config`, readable by every signed-in user. `config` is empty before sign-in. |
-| `frontendType($type)` | Declare and check a public value's type: `string`, `number`, `boolean`, `array`, `object`, `null`, or `json`. Defaults to `json`. |
-| `secret()` | Encrypt the stored value, use a password control, and return it blank to the admin form. Cannot be combined with `frontend()`. Empty updates keep the saved value. |
-| `normalizeUsing($callback)` | Transform the value when it is read and saved. |
-| `publicUsing($callback)` | Transform the value before it is shown, for example to mask it. |
+| `label($label)` | 表单标签。默认为标题大小写形式的输入名称。 |
+| `help($text)` | 显示在字段下方的帮助文本。 |
+| `field($type, $options = [])` | 表单控件：`text`、`password`、`number`、`toggle` 或 `select`。对于 `select`，请传入 `['value' => ..., 'label' => ...]` 选项列表。 |
+| `frontend()` | 把值作为 `config` 发送给前端打包文件，每个已登录用户均可读取。登录前 `config` 为空。 |
+| `frontendType($type)` | 声明并检查公开值的类型：`string`、`number`、`boolean`、`array`、`object`、`null` 或 `json`。默认为 `json`。 |
+| `secret()` | 加密存储的值，使用密码控件，并向管理表单返回空白。不能与 `frontend()` 组合使用。空更新会保留已保存的值。 |
+| `normalizeUsing($callback)` | 在读取和保存时转换该值。 |
+| `publicUsing($callback)` | 在显示该值之前对其进行转换，例如用于遮蔽它。 |
 
-The admin form validates submitted values against their definitions. Updates can be partial. Values must be JSON scalars or arrays, nested at most ten levels deep. A password control alone does not enable encryption.
+管理表单会根据定义验证提交的值。更新可以是部分的。值必须是 JSON 标量或数组，嵌套最多十层。仅使用密码控件不会启用加密。
 
-The store returned by `settings()` supports:
+`settings()` 返回的存储支持：
 
-| Method | Description |
+| 方法 | 描述 |
 | --- | --- |
-| `get($key, $default = null)` | Read a value, decrypting it when stored as a secret. |
-| `set($key, $value)` | Store an ordinary JSON value. |
-| `setSecret($key, $value)` | Store an encrypted value. Use it for every write to a managed secret. |
-| `setMany($values)` | Store a map of ordinary values in one write. |
-| `setManySecrets($values, $secretKeys)` | Store a map of values, encrypting the keys in `$secretKeys`. |
-| `forget($key)` | Delete a value. |
-| `all()` | Read all values in this scope. |
-| `getByPrefix($prefix)` | Read matching keys, removing the prefix from the returned keys. |
-| `forgetByPrefix($prefix)` | Delete matching keys. |
-| `forUser($user)` | Return a store scoped to a persisted user. |
-| `forServer($server)` | Return a store scoped to a persisted server. |
-| `for($model)` | Return a store scoped to a persisted user, server, node, egg, location, mount, or database host. |
-| `fields($model)` | Return the store of the form field values the Panel keeps for a model, when your `Fields` class has no `values` and `save`. |
+| `get($key, $default = null)` | 读取一个值，若以机密形式存储则会解密。 |
+| `set($key, $value)` | 存储一个普通的 JSON 值。 |
+| `setSecret($key, $value)` | 存储一个加密值。对于向受管理机密的每次写入都应使用它。 |
+| `setMany($values)` | 在一次写入中存储一组普通值。 |
+| `setManySecrets($values, $secretKeys)` | 存储一组值，并对 `$secretKeys` 中的键加密。 |
+| `forget($key)` | 删除一个值。 |
+| `all()` | 读取此作用域中的所有值。 |
+| `getByPrefix($prefix)` | 读取匹配的键，并从返回的键中移除前缀。 |
+| `forgetByPrefix($prefix)` | 删除匹配的键。 |
+| `forUser($user)` | 返回作用于某个已持久化用户的存储。 |
+| `forServer($server)` | 返回作用于某个已持久化服务器的存储。 |
+| `for($model)` | 返回作用于某个已持久化用户、服务器、节点、egg、位置、挂载或数据库主机的存储。 |
+| `fields($model)` | 当你的 `Fields` 类没有 `values` 和 `save` 时，返回面板为某个模型保存的表单字段值存储。 |
 
-The global scope, each model's scope, and each model's form field values are separate. Deleting a model deletes its scoped settings and field values. `ExtensionSettings::preload($stores)` loads several stores together. An `ExtensionSettingsDefinition` also supports `forUser` and `forServer`.
+全局作用域、每个模型的作用域以及每个模型的表单字段值都是独立的。删除模型会删除其作用域设置和字段值。`ExtensionSettings::preload($stores)` 会一起加载多个存储。`ExtensionSettingsDefinition` 也支持 `forUser` 和 `forServer`。
 
-### Permissions
+### 权限 [#permissions]
 
-Register permissions with `registerPermissions($description, ['read' => 'Read notes.'])`. The key becomes `ext.{id}.read` and appears in the server subuser editor. Use it with `$user->can(...)`, the SDK permission hooks, and a server screen's `permission` list. A wildcard such as `ext.server-notes.*` covers only that extension. Server owners and root administrators pass every permission check.
+使用 `registerPermissions($description, ['read' => 'Read notes.'])` 注册权限。该键会变成 `ext.{id}.read` 并出现在服务器子用户编辑器中。请把它与 `$user->can(...)`、SDK 权限钩子以及服务器页面的 `permission` 列表一起使用。诸如 `ext.server-notes.*` 的通配符只涵盖该扩展。服务器所有者和管理员会通过所有权限检查。
 
-You can also use these core permissions:
+你也可以使用以下核心权限：
 
-| Group | Permissions |
+| 分组 | 权限 |
 | --- | --- |
-| Console | `websocket.connect`, `control.console`, `control.start`, `control.stop`, `control.restart` |
-| Subusers | `user.create`, `user.read`, `user.update`, `user.delete` |
-| Files | `file.create`, `file.read`, `file.read-content`, `file.update`, `file.delete`, `file.archive`, `file.sftp` |
-| Backups | `backup.create`, `backup.read`, `backup.delete`, `backup.download`, `backup.restore` |
-| Network | `allocation.read`, `allocation.create`, `allocation.update`, `allocation.delete` |
-| Startup | `startup.read`, `startup.update`, `startup.docker-image` |
-| Databases | `database.create`, `database.read`, `database.update`, `database.delete`, `database.view_password` |
-| Schedules | `schedule.create`, `schedule.read`, `schedule.update`, `schedule.delete` |
-| Settings | `settings.rename`, `settings.reinstall` |
-| Activity | `activity.read` |
+| 控制台 | `websocket.connect`、`control.console`、`control.start`、`control.stop`、`control.restart` |
+| 子用户 | `user.create`、`user.read`、`user.update`、`user.delete` |
+| 文件 | `file.create`、`file.read`、`file.read-content`、`file.update`、`file.delete`、`file.archive`、`file.sftp` |
+| 备份 | `backup.create`、`backup.read`、`backup.delete`、`backup.download`、`backup.restore` |
+| 网络 | `allocation.read`、`allocation.create`、`allocation.update`、`allocation.delete` |
+| 启动 | `startup.read`、`startup.update`、`startup.docker-image` |
+| 数据库 | `database.create`、`database.read`、`database.update`、`database.delete`、`database.view_password` |
+| 计划任务 | `schedule.create`、`schedule.read`、`schedule.update`、`schedule.delete` |
+| 设置 | `settings.rename`、`settings.reinstall` |
+| 活动 | `activity.read` |
 
-### Form Fields
+### 表单字段 [#form-fields]
 
-`registerFields($model, $fields)` adds the fields declared by a class extending `Pterodactyl\Extensions\Fields` to the admin create and edit forms of a model. Register one class for each model. Every method of the class is optional, and each is called through the service container, so it may type-hint the model and any other dependency.
+`registerFields($model, $fields)` 把继承 `Pterodactyl\Extensions\Fields` 的类所声明的字段添加到某个模型的管理创建和编辑表单中。请为每个模型注册一个类。该类的每个方法都是可选的，并且都通过服务容器调用，因此可以类型提示模型和任何其他依赖。
 
-| Method | Called | Returns |
+| 方法 | 调用时机 | 返回 |
 | --- | --- | --- |
-| `rules()` | On every save that validates the extension, including creation. | Validation rules keyed by field. They apply to the extension's values alone. |
-| `values($model)` | When a resource is returned. | The current values, keyed by field. |
-| `save($model, $values)` | Inside the transaction that writes the model, after its row is written. The parameter must be named `$values`. | Nothing. |
-| `authorize()` | Before values are accepted or returned. | Whether the signed-in administrator may see and change the values. |
-| `secrets()` | When values are stored and returned. | The fields that hold credentials. They are encrypted and returned as `********`. |
-| `attributes()`, `messages()` | During validation. | Field names and messages for validation errors. |
+| `rules()` | 在每次验证该扩展的保存时，包括创建时。 | 以字段为键的验证规则。它们仅应用于该扩展的值。 |
+| `values($model)` | 在返回资源时。 | 当前值，以字段为键。 |
+| `save($model, $values)` | 在写入模型的事务内、其行写入之后。参数必须命名为 `$values`。 | 无。 |
+| `authorize()` | 在接受或返回值之前。 | 已登录的管理员是否可以查看和更改这些值。 |
+| `secrets()` | 在存储和返回值时。 | 保存凭据的字段。它们会被加密并返回为 `********`。 |
+| `attributes()`、`messages()` | 在验证期间。 | 用于验证错误的字段名称和消息。 |
 
-Methods other than `values` and `save` also run while a model is created, so their model parameter must be nullable. Implement both `values` and `save`, or neither: without them, the Panel stores the values, readable with `settings()->fields($model)`. Registering an unsupported model, a class that does not extend `Fields`, only one of `values` and `save`, or the same model twice stops the extension from loading.
+除 `values` 和 `save` 之外的方法也会在创建模型时运行，因此它们的模型参数必须可为空。请同时实现 `values` 和 `save`，或两者都不实现：如果不实现它们，面板会存储这些值，并可通过 `settings()->fields($model)` 读取。注册不受支持的模型、未继承 `Fields` 的类、仅实现 `values` 和 `save` 之一，或重复注册同一模型，都会导致扩展无法加载。
 
-| Model | Admin form | Pages |
+| 模型 | 管理表单 | 页面 |
 | --- | --- | --- |
-| `Pterodactyl\Models\User` | `admin.user` | Create user, user details |
-| `Pterodactyl\Models\Server` | `admin.server` | Create server, server Details tab |
-| `Pterodactyl\Models\Node` | `admin.node` | Create node, node Settings tab |
-| `Pterodactyl\Models\Egg` | `admin.egg` | Create egg, egg Configuration tab |
-| `Pterodactyl\Models\Location` | `admin.location` | New location dialog, location details |
-| `Pterodactyl\Models\Mount` | `admin.mount` | Create mount, mount details |
-| `Pterodactyl\Models\DatabaseHost` | `admin.database_host` | Create database host, database host details |
+| `Pterodactyl\Models\User` | `admin.user` | 创建用户、用户详情 |
+| `Pterodactyl\Models\Server` | `admin.server` | 创建服务器、服务器 Details 选项卡 |
+| `Pterodactyl\Models\Node` | `admin.node` | 创建节点、节点 Settings 选项卡 |
+| `Pterodactyl\Models\Egg` | `admin.egg` | 创建 egg、egg 的配置选项卡 |
+| `Pterodactyl\Models\Location` | `admin.location` | 新建位置对话框、位置详情 |
+| `Pterodactyl\Models\Mount` | `admin.mount` | 创建挂载、挂载详情 |
+| `Pterodactyl\Models\DatabaseHost` | `admin.database_host` | 创建数据库主机、数据库主机详情 |
 
-| Behaviour | Detail |
+| 行为 | 详情 |
 | --- | --- |
-| Request shape | The create and update endpoints of each resource accept `extensions: { [extensionId]: { [field]: value } }`. |
-| Values | A string, number, boolean, `null`, or a list of those. |
-| Validation on create | The rules of every extension the administrator may change run, whether or not the request includes its values. |
-| Validation on update | The rules of each extension the request includes run, even with no values. An extension left out keeps its stored values. |
-| Errors | Reported as `extensions.{id}.{field}`. An extension whose methods throw during validation is recorded as failing, and the request gets a `422` under `extensions.{id}`. |
-| Saving | A `save` that throws rolls back the whole change. |
-| Responses | Responses about one resource include `attributes.extensions`. Lists leave it out. An extension whose `values` throws is recorded as failing and left out. |
-| Authorization | A request that sends values `authorize` refuses gets a `403`. Refused values are left out of responses. |
-| Application API | Classes marked `#[ApplicationApi]` are also accepted and returned by the Application API's user, node, location, and server endpoints. |
-| Availability | Values sent for a disabled or failed extension are ignored, and its stored values are kept. |
+| 请求结构 | 每种资源的创建和更新端点都接受 `extensions: { [extensionId]: { [field]: value } }`。 |
+| 值 | 字符串、数字、布尔值、`null`，或这些类型的列表。 |
+| 创建时的验证 | 管理员有权更改的每个扩展的规则都会运行，无论请求是否包含其值。 |
+| 更新时的验证 | 请求包含的每个扩展的规则都会运行，即使没有值。未包含的扩展会保留其已存储的值。 |
+| 错误 | 报告为 `extensions.{id}.{field}`。在验证期间方法抛出异常的扩展会被记录为失败，请求会收到 `422` 并归在 `extensions.{id}` 下。 |
+| 保存 | 抛出异常的 `save` 会回滚整个更改。 |
+| 响应 | 关于单个资源的响应包含 `attributes.extensions`。列表则不包含。`values` 抛出异常的扩展会被记录为失败并被排除。 |
+| 授权 | 发送了 `authorize` 拒绝的值的请求会收到 `403`。被拒绝的值会从响应中排除。 |
+| Application API | 标记为 `#[ApplicationApi]` 的类也会被 Application API 的用户、节点、位置和服务器端点接受并返回。 |
+| 可用性 | 为已禁用或加载失败的扩展发送的值会被忽略，其已存储的值会被保留。 |
 
-`GET /api/admin/extensions/forms` lists, for each admin form, the enabled extensions that add fields to it and that the signed-in administrator may change.
+`GET /api/admin/extensions/forms` 会为每个管理表单列出为其添加字段、且已登录管理员有权更改的已启用扩展。
 
-### Events
+### 事件
 
-The Panel dispatches these events from the `Pterodactyl\Events\Extensions` namespace. Each has a public `$manifest` property unless noted.
+面板从 `Pterodactyl\Events\Extensions` 命名空间派发以下事件。除非另有说明，每个事件都有一个公共 `$manifest` 属性。
 
-| Event | Dispatched |
+| 事件 | 派发时机 |
 | --- | --- |
-| `ExtensionInstalling` | Before an extension is installed. Also has `$source`. |
-| `ExtensionInstalled` | After an extension is installed. |
-| `ExtensionEnabling` | Before an extension is enabled. |
-| `ExtensionEnabled` | After an extension is enabled and its migrations have run. |
-| `ExtensionDisabling` | Before an extension is disabled. |
-| `ExtensionDisabled` | After an extension is disabled. |
-| `ExtensionRemoving` | Before an extension is removed. |
-| `ExtensionRemoved` | After an extension is removed. Has only `$identifier`. |
-| `ExtensionLoadFailed` | When an extension's provider throws while loading. Has `$identifier`, `$phase`, `$reason`, and `$exception`. |
+| `ExtensionInstalling` | 在安装扩展之前。还有 `$source`。 |
+| `ExtensionInstalled` | 在安装扩展之后。 |
+| `ExtensionEnabling` | 在启用扩展之前。 |
+| `ExtensionEnabled` | 在扩展启用且其迁移运行之后。 |
+| `ExtensionDisabling` | 在禁用扩展之前。 |
+| `ExtensionDisabled` | 在禁用扩展之后。 |
+| `ExtensionRemoving` | 在移除扩展之前。 |
+| `ExtensionRemoved` | 在移除扩展之后。仅有 `$identifier`。 |
+| `ExtensionLoadFailed` | 当扩展的提供者在加载时抛出异常。有 `$identifier`、`$phase`、`$reason` 和 `$exception`。 |
 
-### Server Operation Events
+### 服务器操作事件 [#server-operation-events]
 
-`listenToServerOperations` receives `Pterodactyl\Events\Server\OperationCompleted`:
+`listenToServerOperations` 接收 `Pterodactyl\Events\Server\OperationCompleted`：
 
-| Property | Value |
+| 属性 | 值 |
 | --- | --- |
-| `serverUuid` | The server's UUID. |
-| `operation` | `provision`, `install`, `reinstall`, or `backup`. |
-| `successful` | Whether the operation succeeded. |
-| `resourceUuid` | The backup UUID for backups; the server UUID for other operations. |
+| `serverUuid` | 服务器的 UUID。 |
+| `operation` | `provision`、`install`、`reinstall` 或 `backup`。 |
+| `successful` | 操作是否成功。 |
+| `resourceUuid` | 备份的备份 UUID；其他操作的服务器 UUID。 |
 
-These properties are read-only. Events dispatch after the database transaction commits. Provisioning is reported only after Wings accepts creation. Listener failures are recorded against the extension.
+这些属性是只读的。事件在数据库事务提交后派发。资源调配仅在 Wings 接受创建后才会报告。监听器失败会记录在扩展名下。
 
-### Job Progress
+### 任务进度
 
-`Pterodactyl\Services\Extensions\ExtensionJobProgress` supports:
+`Pterodactyl\Services\Extensions\ExtensionJobProgress` 支持：
 
-| Method | Description |
+| 方法 | 描述 |
 | --- | --- |
-| `begin($extension, $user, $server = null, $permission = null)` | Create an `ExtensionJobSnapshot` with a UUID, `running` status, and zero percent. |
-| `update($extension, $id, $percent, $message = '', $status = 'running')` | Update a snapshot. Percent must be 0–100 and cannot decrease; messages may be up to 1,000 characters. Completing sets percent to 100. |
-| `find($extension, $id)` | Read a snapshot, or `null` if absent or expired. Performs no authorization. |
-| `visible($extension, $id, $user, $server = null)` | Read a snapshot after checking its subject and the user's current access. Unavailable snapshots return 404. |
+| `begin($extension, $user, $server = null, $permission = null)` | 创建一个带有 UUID、`running` 状态和零百分比的 `ExtensionJobSnapshot`。 |
+| `update($extension, $id, $percent, $message = '', $status = 'running')` | 更新快照。百分比必须为 0–100 且不能减少；消息最多 1,000 个字符。完成时会把百分比设为 100。 |
+| `find($extension, $id)` | 读取快照，若不存在或已过期则返回 `null`。不执行授权。 |
+| `visible($extension, $id, $user, $server = null)` | 在检查其主体和用户当前访问权限后读取快照。不可用的快照返回 404。 |
 
-Status is `running`, `completed`, or `failed`. Finished snapshots cannot be updated. Each update increases `sequence`. The frontend payload contains `id`, `extension`, `status`, `percent`, `message`, `sequence`, and `updated_at`.
+状态为 `running`、`completed` 或 `failed`。已完成的快照无法更新。每次更新都会增加 `sequence`。前端负载包含 `id`、`extension`、`status`、`percent`、`message`、`sequence` 和 `updated_at`。
 
-| GET endpoint | Subject |
+| GET 端点 | 主体 |
 | --- | --- |
-| `/api/client/extension-progress/{extension}/{job}` | A user-only job. |
-| `/api/client/servers/{server}/extension-progress/{extension}/{job}` | A job for that server. |
+| `/api/client/extension-progress/{extension}/{job}` | 仅针对用户的任务。 |
+| `/api/client/servers/{server}/extension-progress/{extension}/{job}` | 针对该服务器的任务。 |
 
-Both endpoints require authentication. User-only jobs and server jobs without a permission are private to their creator and root administrators. Server jobs with a permission require current server access and that permission, which must belong to the same extension. Disabled extensions and missing, expired, or inaccessible jobs return 404. Browsers do not cache responses.
+两个端点都需要身份验证。仅针对用户的任务和没有权限的服务器任务对其创建者和根管理员私有。带权限的服务器任务需要当前的服务器访问权限和该权限，且该权限必须属于同一扩展。已禁用的扩展以及缺失、已过期或不可访问的任务会返回 404。浏览器不会缓存响应。
 
-Workers and web requests must share a cache store. `extensions.progress_retention_seconds` sets retention, defaulting to 3,600 seconds after the last update. Store durable results or audit records elsewhere.
+工作进程和 Web 请求必须共享缓存存储。`extensions.progress_retention_seconds` 设置保留时间，默认为最后一次更新后 3,600 秒。请在其他位置存储持久结果或审计记录。
 
-## Frontend SDK
+## 前端 SDK
 
-Import runtime components and hooks from `@pterodactyl/sdk`. The Panel provides them through its import map, so they are not bundled into your extension. Build, testing, and generated-client helpers use the subpaths below.
+请从 `@pterodactyl/sdk` 导入运行时组件和钩子。面板通过其导入映射提供它们，因此它们不会打包到你的扩展中。构建、测试和生成的客户端辅助方法使用以下子路径。
 
-Use `definePterodactylExtension({ setup })` for an entry definition, or `defineConfiguredExtension(parseConfig, { setup })` with generated configuration and screen types. `setup` is synchronous; its registrations take effect together once it succeeds.
+入口定义请使用 `definePterodactylExtension({ setup })`，或在使用生成的配置和页面类型时使用 `defineConfiguredExtension(parseConfig, { setup })`。`setup` 是同步的；它成功后会一次性使所有注册生效。
 
-### Setup Context
+### Setup 上下文
 
-`setup` receives an object with these properties:
+`setup` 会收到一个具有以下属性的对象：
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
-| `meta` | `{ id, version }` of your extension. |
-| `config` | Your frontend setting values. |
-| `slots.register(name, component)` | Render a component in a slot. |
-| `screens.register(id, importer, options?)` | Attach a component to a screen declared in `extension.json`. The importer must return a module with a default export, such as `() => import('./Screen')`. `options.visible` is the predicate a `when.runtime` screen requires, and `options.badge` returns a live navigation badge. Both receive a `ScreenContext` with `user`, `config`, and the current `server` or `resource`. |
-| `columns.register(name, column)` | Add a typed column to a supported admin table. |
-| `components.replace(name, replacement)` | Register a presentation for a name declared in `ui.components`. Accepts a component or `{ load: () => import('./View') }`. |
-| `forms.extend(form, component)` | Draw the extension's fields inside an admin form. See [Form Fields](#form-fields) for the form names. |
+| `meta` | 你的扩展的 `{ id, version }`。 |
+| `config` | 你的前端设置值。 |
+| `slots.register(name, component)` | 在插槽中渲染组件。 |
+| `screens.register(id, importer, options?)` | 将组件附加到 `extension.json` 中声明的页面。导入器必须返回带默认导出的模块，例如 `() => import('./Screen')`。`options.visible` 是 `when.runtime` 页面所需的判定函数，`options.badge` 返回实时导航徽标。两者都会收到包含 `user`、`config` 以及当前 `server` 或 `resource` 的 `ScreenContext`。 |
+| `columns.register(name, column)` | 向受支持的管理表格添加带类型的列。 |
+| `components.replace(name, replacement)` | 为 `ui.components` 中声明的名称注册展示实现。接受组件或 `{ load: () => import('./View') }`。 |
+| `forms.extend(form, component)` | 在管理表单内绘制扩展的字段。表单名称请参见[表单字段](#form-fields)。 |
 
-### Component Replacements
+### 组件替换 [#component-replacements]
 
-The component catalog is exported as `COMPONENT_NAMES`. `ReplacementProps<Name>` contains a read-only `model`, the native `Default` component, and `parts`. `Default` accepts `className` and a partial `parts` map. Each part receives `{ model }`, typed by `ComponentPartProps<Name>`.
+组件目录以 `COMPONENT_NAMES` 导出。`ReplacementProps<Name>` 包含只读 `model`、原生 `Default` 组件和 `parts`。`Default` 接受 `className` 和部分 `parts` 映射。每个部件会收到 `{ model }`，其类型由 `ComponentPartProps<Name>` 指定。
 
-| Name | Model | Native parts |
+| 名称 | 模型 | 原生部件 |
 | --- | --- | --- |
-| `dashboard.serverCard` | `ServerCardModel` | `identity`, `address`, `metrics` |
-| `server.files.details` | `FileDetailsModel` | `icon`, `name`, `size`, `modified` |
-| `server.files.editor` | `FileEditorModel` | `notice`, `editor`, `language`, `actions` |
-| `server.files.manager` | `FileManagerModel` | `toolbar`, `list`, `selection` |
+| `dashboard.serverCard` | `ServerCardModel` | `identity`、`address`、`metrics` |
+| `server.files.details` | `FileDetailsModel` | `icon`、`name`、`size`、`modified` |
+| `server.files.editor` | `FileEditorModel` | `notice`、`editor`、`language`、`actions` |
+| `server.files.manager` | `FileManagerModel` | `toolbar`、`list`、`selection` |
 
-`ServerCardModel` has `identifier`, `uuid`, `name`, nullable `description`, nullable `address`, and `state`. Its state is one of:
+`ServerCardModel` 有 `identifier`、`uuid`、`name`、可为空的 `description`、可为空的 `address` 和 `state`。其状态为以下之一：
 
-- `{ kind: 'loading' }`.
-- `{ kind: 'unavailable', reason }`, where `reason` is `suspended`, `connection-error`, `maintenance`, `transferring`, `installing`, `restoring-backup`, or `unavailable`.
-- `{ kind: 'ready', power, cpu, memory, disk }`. `power` is `offline`, `stopped`, `starting`, `running`, or `stopping`. Each metric has numeric `value`, numeric `limit`, and boolean `alarm`. CPU values are percentages; memory and disk values are bytes. A zero limit means unlimited.
+- `{ kind: 'loading' }`。
+- `{ kind: 'unavailable', reason }`，其中 `reason` 为 `suspended`、`connection-error`、`maintenance`、`transferring`、`installing`、`restoring-backup` 或 `unavailable`。
+- `{ kind: 'ready', power, cpu, memory, disk }`。`power` 为 `offline`、`stopped`、`starting`、`running` 或 `stopping`。每个指标都有数字 `value`、数字 `limit` 和布尔 `alarm`。CPU 值以百分比表示；内存和磁盘值以字节表示。限制为零表示不限制。
 
-`FileDetailsModel` has `name`, `kind`, `size`, and `modifiedAt`. `kind` is `file`, `directory`, `archive`, or `symlink`. Size is in bytes; `modifiedAt` is the API timestamp string.
+`FileDetailsModel` 有 `name`、`kind`、`size` 和 `modifiedAt`。`kind` 为 `file`、`directory`、`archive` 或 `symlink`。大小以字节为单位；`modifiedAt` 是 API 的时间戳字符串。
 
-`server.files.editor` replaces the editing surface of the file editor. `FileEditorModel` has `path`, `name`, `isNew`, `content`, `language`, `readOnly`, `dirty`, and `saving`, plus `change(content)`, `save()`, and `saveAs(name)`. For a new file, `path` is its directory and `name` is empty. `language` is a MIME type such as `text/x-yaml`. Call `change` after every edit; the Panel saves that text. `save` and `saveAs` resolve whether the file was saved.
+`server.files.editor` 替换文件编辑器的编辑界面。`FileEditorModel` 有 `path`、`name`、`isNew`、`content`、`language`、`readOnly`、`dirty` 和 `saving`，以及 `change(content)`、`save()` 和 `saveAs(name)`。对于新文件，`path` 是其目录，`name` 为空。`language` 是 MIME 类型，例如 `text/x-yaml`。每次编辑后都要调用 `change`；面板会保存该文本。`save` 和 `saveAs` 会解析文件是否已保存。
 
-`server.files.manager` replaces the file browser's toolbar, listing, and selection bar. `FileManagerModel` has `directory`, `entries`, `truncated`, `loading`, `refreshing`, `selection`, `permissions`, and `actions`. Each `FileManagerEntry` has `name`, `path`, `kind`, `size`, `mimetype`, `mode`, `modeBits`, `modifiedAt`, and `openable`, with at most 250 entries per directory. `permissions` has boolean `create`, `update`, `delete`, and `archive`. `actions` has `open`, `navigate`, `newFile`, `select`, `refresh`, `createDirectory`, `rename`, `remove`, `copy`, `archive`, `extract`, `chmod`, `download`, and `upload`, which run the Panel's own mutations. `remove` does not ask for confirmation. The file manager slots and the `server.files.details` replacement render only inside the native parts you keep.
+`server.files.manager` 替换文件浏览器的工具栏、列表和选择栏。`FileManagerModel` 有 `directory`、`entries`、`truncated`、`loading`、`refreshing`、`selection`、`permissions` 和 `actions`。每个 `FileManagerEntry` 有 `name`、`path`、`kind`、`size`、`mimetype`、`mode`、`modeBits`、`modifiedAt` 和 `openable`，每个目录最多 250 个条目。`permissions` 有布尔值 `create`、`update`、`delete` 和 `archive`。`actions` 有 `open`、`navigate`、`newFile`、`select`、`refresh`、`createDirectory`、`rename`、`remove`、`copy`、`archive`、`extract`、`chmod`、`download` 和 `upload`，它们会执行面板自身的变更操作。`remove` 不会请求确认。文件管理器插槽和 `server.files.details` 替换只会渲染在你保留的原生部件内部。
 
-The server card and file details are non-interactive content inside core links. The Panel keeps polling, permission-aware navigation, accessible link names, selection, menus, and modals. The native server-card `identity` part renders `dashboard.serverRow.name.after`; other server-row slots remain in the core frame.
+服务器卡片和文件详情是核心链接内的非交互内容。面板会继续处理轮询、权限感知导航、可访问链接名称、选择、菜单和模态框。原生服务器卡片的 `identity` 部件会渲染 `dashboard.serverRow.name.after`；其他服务器行插槽仍保留在核心框架中。
 
-Each declared name must have exactly one implementation in synchronous `setup`. Unknown names, undeclared registrations, duplicate registrations, or missing implementations fail the extension's atomic setup. Lazy importers return a module with a default React component. Use the importer form for lazy views instead of registering `React.lazy`.
+每个声明的名称在同步 `setup` 中必须恰好有一个实现。未知名称、未声明的注册、重复注册或缺少实现都会导致扩展的原子 setup 失败。惰性导入器返回带默认 React 组件的模块。对于惰性视图请使用导入器形式，而不要注册 `React.lazy`。
 
-A component has one enabled owner. Conflicting enable and update requests fail before activation. Enabling or disabling the extension toggles its replacements; reload open browser sessions to apply the change. Conflicting packages found at startup are skipped, with errors naming their claims.
+一个组件只能有一个已启用的所有者。冲突的启用和更新请求会在激活前失败。启用或禁用扩展会切换其替换；请重新加载已打开的浏览器会话以应用更改。启动时发现的冲突软件包会被跳过，错误会指出它们的主张。
 
-Rows share one loading decision per page and component name. Loading has a five-second deadline; a timed-out implementation cannot replace the native view later on that page. Import and render failures restore the native view. Core state stays above the presentation boundary; extension-local state can be lost on failure. An uncontained suspension commits that mount to its native view; use local `Suspense` for extension-owned asynchronous content. Event and asynchronous callback failures need `useExtensionAction`, separate from render boundaries.
+行在每个页面和组件名称上共用一次加载决策。加载有五秒的期限；超时的实现无法在该页面上稍后替换原生视图。导入和渲染失败会恢复原生视图。核心状态保持在展示边界之上；扩展本地状态可能在失败时丢失。未受控的挂起会把该挂载锁定到原生视图；对于扩展拥有的异步内容请使用本地 `Suspense`。事件和异步回调失败需要使用 `useExtensionAction`，它与渲染边界分开。
 
-See [Component Replacements](./frontend.mdx#component-replacements) for registration and testing examples.
+注册和测试示例请参见[组件替换](./frontend.mdx#component-replacements)。
 
-### Hooks
+### 钩子 [#hooks]
 
-| Hook | Returns |
+| 钩子 | 返回 |
 | --- | --- |
-| `useCurrentUser()` | The signed-in user. |
-| `useSiteSettings()` | The Panel's name, locale, and reCAPTCHA settings. |
-| `useCurrentServer(select?)` | The current server on server pages, or `undefined` elsewhere. |
-| `useCurrentServerRequired(message?)` | The current server. Throws on pages without a server. |
-| `useCurrentServerUuid()` | The current server's UUID, or `undefined`. |
-| `useCurrentServerPermissions()` | The current user's permissions on the current server. `['*']` for the owner. |
-| `useServerPermission(permission, matchAny?)` | Whether the current user has the permission, or every permission in a list. Set `matchAny` to `true` to require any one. |
-| `usePermissions(permissions)` | One boolean per permission. |
-| `useServerWebsocketEvent(event, callback)` | Calls `callback` for typed live server events, such as `SocketEvent.STATUS`, `SocketEvent.CONSOLE_OUTPUT`, or `backup completed:{uuid}`. Server pages only; callback failures are attributed to the extension. |
-| `useCurrentResource()` | `{ kind, resource }` on an admin resource detail page, or `null` elsewhere. Check `kind` before reading resource-specific fields. |
-| `useExtensionAction(name, callback)` | A wrapped handler whose failures are reported against the extension. Use it for asynchronous actions in screens and slots. |
-| `useExtensionTranslation(group = 'messages')` | `{ locale, ready, t }` for a registered `resources/lang/{locale}/{group}.php` group. Call inside an extension screen or slot. |
-| `useExtensionJobProgress(job, { serverUuid }?)` | A query result for the extension's job. Pass a server UUID for server jobs. Polls running work every 1.5 seconds, refetches after reconnecting, and stops on completion, failure, or an access error. |
+| `useCurrentUser()` | 已登录用户。 |
+| `useSiteSettings()` | 面板的名称、语言区域和 reCAPTCHA 设置。 |
+| `useCurrentServer(select?)` | 服务器页面上的当前服务器，在其他位置为 `undefined`。 |
+| `useCurrentServerRequired(message?)` | 当前服务器。在没有服务器的页面上抛出异常。 |
+| `useCurrentServerUuid()` | 当前服务器的 UUID，或 `undefined`。 |
+| `useCurrentServerPermissions()` | 当前用户在当前服务器上的权限。所有者为 `['*']`。 |
+| `useServerPermission(permission, matchAny?)` | 当前用户是否拥有该权限，或列表中的每个权限。把 `matchAny` 设为 `true` 以要求任意一项。 |
+| `usePermissions(permissions)` | 每个权限对应一个布尔值。 |
+| `useServerWebsocketEvent(event, callback)` | 为带类型的实时服务器事件调用 `callback`，例如 `SocketEvent.STATUS`、`SocketEvent.CONSOLE_OUTPUT` 或 `backup completed:{uuid}`。仅限服务器页面；回调失败会归因于该扩展。 |
+| `useCurrentResource()` | 在管理资源详情页面上为 `{ kind, resource }`，在其他位置为 `null`。读取资源特定字段之前请先检查 `kind`。 |
+| `useExtensionAction(name, callback)` | 一个包装后的处理程序，其失败会针对该扩展报告。请用于页面和插槽中的异步操作。 |
+| `useExtensionTranslation(group = 'messages')` | 为已注册的 `resources/lang/{locale}/{group}.php` 组返回 `{ locale, ready, t }`。请在扩展页面或插槽内调用。 |
+| `useExtensionJobProgress(job, { serverUuid }?)` | 该扩展任务的查询结果。对于服务器任务请传入服务器 UUID。每 1.5 秒轮询运行中的工作，重新连接后重新获取，并在完成、失败或访问出错时停止。 |
 
-### Server Data
+### 服务器数据 [#server-data]
 
-These factories return query options that use the Panel's transport and cache. Pass the server UUID for files, startup, and backups to share the native page's cache entries.
+这些工厂返回使用面板传输层和缓存的查询选项。对于文件、启动和备份，请传入服务器 UUID 以共享原生页面的缓存条目。
 
-| Factory | Data |
+| 工厂 | 数据 |
 | --- | --- |
-| `serverQueryOptions(id)` | A server lookup. |
-| `serverFilesQueryOptions(uuid, directory)` | The file listing for a directory. |
-| `serverFileContentQueryOptions(uuid, file)` | A file's contents as a string. |
-| `serverStartupQueryOptions(uuid)` | Startup variables and image configuration. |
-| `serverBackupsQueryOptions(uuid, page = 1)` | A page of backups. |
+| `serverQueryOptions(id)` | 服务器查询。 |
+| `serverFilesQueryOptions(uuid, directory)` | 某个目录的文件列表。 |
+| `serverFileContentQueryOptions(uuid, file)` | 文件内容（字符串）。 |
+| `serverStartupQueryOptions(uuid)` | 启动变量和镜像配置。 |
+| `serverBackupsQueryOptions(uuid, page = 1)` | 一页备份。 |
 
-| Hook | Data |
+| 钩子 | 数据 |
 | --- | --- |
-| `useServerFiles(uuid, directory, select?)` | File listing query result; optional typed selector. |
-| `useServerFileContent(uuid, file)` | File content query result. |
-| `useServerStartup(uuid, select?)` | Startup query result; optional typed selector. |
-| `useServerBackups(uuid, page = 1, select?)` | Backup query result; optional typed selector. |
+| `useServerFiles(uuid, directory, select?)` | 文件列表查询结果；可选带类型的选择器。 |
+| `useServerFileContent(uuid, file)` | 文件内容查询结果。 |
+| `useServerStartup(uuid, select?)` | 启动查询结果；可选带类型的选择器。 |
+| `useServerBackups(uuid, page = 1, select?)` | 备份查询结果；可选带类型的选择器。 |
 
-`invalidateServerData(uuid, domains)` invalidates the native cache and returns a promise. Domains are `server`, `files`, `fileContent`, `startup`, and `backups`. File and backup invalidation covers all cached directories or pages for that server. Await it when your own mutation changes native data.
+`invalidateServerData(uuid, domains)` 会使原生缓存失效并返回一个 Promise。域为 `server`、`files`、`fileContent`、`startup` 和 `backups`。文件和备份的失效涵盖该服务器所有已缓存的目录或页面。当你自己的变更操作更改了原生数据时，请等待它。
 
-### Mutations
+### 变更操作 [#mutations]
 
-Each hook returns `isPending`, `error`, `data`, `mutateAsync(input)`, and `reset()`. Await `mutateAsync` from a guarded action handler. The hooks apply native cache updates and invalidation; startup writes are serialized per server.
+每个钩子返回 `isPending`、`error`、`data`、`mutateAsync(input)` 和 `reset()`。请从受保护的操作处理程序中等待 `mutateAsync`。这些钩子会应用原生缓存更新和失效；启动写入按服务器串行执行。
 
-| Hook | Input |
+| 钩子 | 输入 |
 | --- | --- |
 | `useCreateServerDirectory(uuid)` | `{ directory, name }` |
 | `useRenameServerFiles(uuid)` | `{ directory, files: [{ from, to }] }` |
 | `useDeleteServerFiles(uuid)` | `{ directory, files: string[] }` |
 | `useWriteServerFile(uuid)` | `{ file, content }` |
-| `useUpdateServerStartupVariable(uuid)` | `{ key, value }`; returns the updated variable. |
+| `useUpdateServerStartupVariable(uuid)` | `{ key, value }`；返回更新后的变量。 |
 | `useSetServerDockerImage(uuid)` | `{ image }` |
-| `useCreateServerBackup(uuid)` | `{ name?, ignored?, isLocked }`; returns the created backup. |
+| `useCreateServerBackup(uuid)` | `{ name?, ignored?, isLocked }`；返回创建的备份。 |
 
-The hooks do not replace backend authorization. Check the user's permission before showing a write control.
+这些钩子不会取代后端授权。在显示写入控件之前请检查用户权限。
 
-### Navigation
+### 导航
 
-| Export | Description |
+| 导出 | 描述 |
 | --- | --- |
-| `PanelLink` | A link with a `destination` and optional `exact`. Uses the Panel router. |
-| `usePanelNavigate()` | A function taking a destination and returning a navigation promise. |
-| `usePanelLocation()` | The current `RouteSlotData`. |
-| `resolvePanelDestination(destination)` | Resolve a destination to its `pathname`, search, hash, and replace option. |
+| `PanelLink` | 带有 `destination` 和可选 `exact` 的链接。使用面板路由器。 |
+| `usePanelNavigate()` | 一个接受目标并返回导航 Promise 的函数。 |
+| `usePanelLocation()` | 当前的 `RouteSlotData`。 |
+| `resolvePanelDestination(destination)` | 把目标解析为其 `pathname`、搜索内容、哈希和替换选项。 |
 
-A core destination is `{ to, params?, search?, hash?, replace? }`. `to` must be a supported core route; TypeScript checks required route parameters. An extension destination is `{ extension, screen, params?, search?, hash?, replace? }`; pass the declared screen ID and the parameters needed for its screen and resource parent.
+核心目标为 `{ to, params?, search?, hash?, replace? }`。`to` 必须是受支持的核心路由；TypeScript 会检查必需的路由参数。扩展目标为 `{ extension, screen, params?, search?, hash?, replace? }`；请传入声明的页面 ID 以及其页面和资源父级所需的参数。
 
-### Table Columns
+### 表格列 [#table-columns]
 
-`columns.register(name, { id, label, component })` supports these tables:
+`columns.register(name, { id, label, component })` 支持以下表格：
 
-| Name | Component data |
+| 名称 | 组件数据 |
 | --- | --- |
-| `admin.nodes` | The native node resource. |
-| `admin.servers` | The native server resource. |
-| `admin.eggs` | The native egg resource. |
+| `admin.nodes` | 原生节点资源。 |
+| `admin.servers` | 原生服务器资源。 |
+| `admin.eggs` | 原生 egg 资源。 |
 
-The component receives `{ data }`, typed as `ExtensionTableRows[Name]`. Column IDs use lowercase letters, numbers, and hyphens, starting with a letter, up to 48 characters. Columns follow extension order and render after core columns. Each cell has an error boundary.
+组件会收到 `{ data }`，其类型为 `ExtensionTableRows[Name]`。列 ID 使用小写字母、数字和连字符，以字母开头，最多 48 个字符。列会按扩展顺序跟在核心列之后渲染。每个单元格都有错误边界。
 
-### Components
+### 组件 [#components]
 
-| Component | Description |
+| 组件 | 描述 |
 | --- | --- |
-| `Button` | A button. Also `Button.Text` and `Button.Danger`. Supports `isLoading`, `size`, `color`, and `isSecondary`. |
-| `Input`, `TextArea` | Text fields. |
-| `Select` | A select menu, with single or multiple values. |
-| `Checkbox`, `Switch` | Checkboxes and switches. |
-| `Label` | A form label. |
-| `Form`, `useAppForm` | Forms built on TanStack Form, with ready-made field components. |
-| `Dialog` | Dialogs, including `Dialog.Confirm`. |
-| `Alert` | A notice, with type `success`, `info`, `warning`, or `danger`. |
-| `ContentBox`, `TitledGreyBox` | Content boxes. |
-| `PageContentBlock`, `ServerContentBlock` | Page wrappers that set the page title. Use `ServerContentBlock` on server screens. |
-| `Spinner` | A loading indicator. |
-| `Icon` | A [Lucide](https://lucide.dev) icon. |
-| `Can` | Renders its children only if the user has a permission. |
-| `CopyOnClick` | Copies text when clicked. |
-| `ScreenBlock`, `ServerError`, `NotFound` | Full-page messages. |
-| `Table` | A native table with `rows`, `columns`, `keyOf`, and `emptyState`. Each column has `id`, `label`, and a `cell(row)` function. |
-| `Tooltip` | A themed tooltip with `content`, an element child, and optional `placement`. |
-| `DropdownMenu`, `DropdownMenuItem`, `ContextDropdownMenu` | Dropdown and context menus. |
-| `Pagination` | A native page selector. |
-| `PanelLink` | A link using a typed core or extension destination. |
+| `Button` | 按钮。还有 `Button.Text` 和 `Button.Danger`。支持 `isLoading`、`size`、`color` 和 `isSecondary`。 |
+| `Input`、`TextArea` | 文本字段。 |
+| `Select` | 选择菜单，支持单值或多值。 |
+| `Checkbox`、`Switch` | 复选框和开关。 |
+| `Label` | 表单标签。 |
+| `Form`、`useAppForm` | 基于 TanStack Form 构建的表单，带有现成的字段组件。 |
+| `Dialog` | 对话框，包括 `Dialog.Confirm`。 |
+| `Alert` | 提示，类型为 `success`、`info`、`warning` 或 `danger`。 |
+| `ContentBox`、`TitledGreyBox` | 内容框。 |
+| `PageContentBlock`、`ServerContentBlock` | 设置页面标题的页面包装器。请在服务器页面上使用 `ServerContentBlock`。 |
+| `Spinner` | 加载指示器。 |
+| `Icon` | 一个 [Lucide](https://lucide.dev) 图标。 |
+| `Can` | 仅在用户拥有某项权限时渲染其子项。 |
+| `CopyOnClick` | 点击时复制文本。 |
+| `ScreenBlock`、`ServerError`、`NotFound` | 整页消息。 |
+| `Table` | 原生表格，带有 `rows`、`columns`、`keyOf` 和 `emptyState`。每列有 `id`、`label` 和一个 `cell(row)` 函数。 |
+| `Tooltip` | 主题化工具提示，带有 `content`、一个元素子项和可选的 `placement`。 |
+| `DropdownMenu`、`DropdownMenuItem`、`ContextDropdownMenu` | 下拉菜单和上下文菜单。 |
+| `Pagination` | 原生页面选择器。 |
+| `PanelLink` | 使用带类型的核心或扩展目标的链接。 |
 
-The SDK also exports `toast` for notifications.
+SDK 还导出用于通知的 `toast`。
 
 ### HTTP
 
-| Export | Description |
+| 导出 | 描述 |
 | --- | --- |
-| `http` | The Panel's Axios instance, already signed in. |
-| `httpErrorToHuman(error)` | Turns an API error into a readable message. |
-| `queryClient` | The Panel's TanStack Query client. |
-| `client` from `@pterodactyl/sdk/api` | The shared transport used by generated extension clients. |
-| `extensionProgressQueryOptions(extension, job, serverUuid?)` | Query options keyed by extension, job, and subject. The progress endpoint enforces authorization. |
+| `http` | 面板的 Axios 实例，已处于登录状态。 |
+| `httpErrorToHuman(error)` | 把 API 错误转换为可读消息。 |
+| `queryClient` | 面板的 TanStack Query 客户端。 |
+| `@pterodactyl/sdk/api` 中的 `client` | 生成的扩展客户端所使用的共享传输层。 |
+| `extensionProgressQueryOptions(extension, job, serverUuid?)` | 以扩展、任务和主体为键的查询选项。进度端点会强制执行授权。 |
 
-### Types
+### 类型
 
-| Type | Description |
+| 类型 | 描述 |
 | --- | --- |
-| `SdkServer` | A server from the Client API, with fields under `attributes`. |
-| `SdkUser` | The signed-in user. |
-| `RouteSlotData` | `{ pathname, search, params }` for the current page. |
-| `SubuserPermissionsSlotData` | The data passed to the subuser permission editor slot. |
-| `ExtensionConfig` | The type of `config`. |
-| `ExtensionConfigValue` | A JSON value in frontend configuration. |
-| `ScreenComponentProps` | Route data including named parameters, with an optional typed `resource` for detail screens. |
-| `ExtensionResourceContext` | The typed admin resource union with `kind` and `resource`. |
-| `FileManagerSlotData`, `FileRowSlotData` | Native file context, selection, and callbacks; the row contract also has `file`. |
-| `StartupFormSlotData` | Startup configuration and native callbacks. |
-| `AdminUserFormSlotData`, `AdminUserFormValues` | The native user resource, bound form, and its existing field names. |
-| `FormExtension`, `FormExtensionProps` | A component registered with `forms.extend`, typed by its values and form, and its props: `form`, `mode`, `resource`, `values`, and `field`. |
-| `ExtensionField` | One field bound by `field(name)`: `id`, `name`, `value`, `setValue`, and `error`. |
-| `ExtensionFormName`, `ExtensionFormResources` | The admin form names, and the resource type each one edits. |
-| `ExtensionFieldValues`, `ExtensionFieldValue` | One extension's values, keyed by field, and the type of one value. |
-| `ExtensionTableRows`, `ExtensionTableName`, `ExtensionTableColumn` | Native table row and column contracts. |
-| `ComponentName`, `ComponentModels`, `ReplacementProps`, `ComponentPartProps`, `ComponentParts`, `DefaultComponentProps` | Component replacement names, models, props, native parts, and default-view props. |
-| `ServerCardModel`, `ServerCardState`, `ServerCardMetric`, `FileDetailsModel`, `FileEditorModel`, `FileManagerModel`, `FileManagerEntry`, `FileManagerPermissions`, `FileManagerActions` | Read-only presentation models. |
-| `ScreenCondition`, `ScreenMatcher`, `ScreenOptions`, `ScreenContext`, `ScreenBadgeValue` | Screen `when` conditions and the `visible` and `badge` options. |
-| `ReplacementImporter`, `ComponentReplacement` | Direct component and lazy importer registration types. |
-| `SdkFile`, `SdkBackup`, `SdkServerFiles`, `SdkServerStartup`, `SdkServerBackups` | The native server resource response types. |
-| `SdkMutation`, `SdkFileSelection` | Mutation state and file selection input. |
-| `PanelDestination`, `PanelLinkProps` | Core and extension navigation contracts. |
-| `ServerWebsocketEvent` | Known server events and backup-specific completion event names. |
-| `ExtensionJobProgress` | The public job snapshot payload. |
+| `SdkServer` | 来自 Client API 的服务器，字段位于 `attributes` 下。 |
+| `SdkUser` | 已登录用户。 |
+| `RouteSlotData` | 当前页面的 `{ pathname, search, params }`。 |
+| `SubuserPermissionsSlotData` | 传给子用户权限编辑器插槽的数据。 |
+| `ExtensionConfig` | `config` 的类型。 |
+| `ExtensionConfigValue` | 前端配置中的 JSON 值。 |
+| `ScreenComponentProps` | 包含命名参数的路由数据，对于详情页面还有可选的带类型 `resource`。 |
+| `ExtensionResourceContext` | 带类型的管理资源联合，包含 `kind` 和 `resource`。 |
+| `FileManagerSlotData`、`FileRowSlotData` | 原生文件上下文、选择和回调；行契约还有 `file`。 |
+| `StartupFormSlotData` | 启动配置和原生回调。 |
+| `AdminUserFormSlotData`、`AdminUserFormValues` | 原生用户资源、绑定表单及其现有字段名。 |
+| `FormExtension`、`FormExtensionProps` | 用 `forms.extend` 注册的组件，按其值和表单指定类型，以及其属性：`form`、`mode`、`resource`、`values` 和 `field`。 |
+| `ExtensionField` | 由 `field(name)` 绑定的一个字段：`id`、`name`、`value`、`setValue` 和 `error`。 |
+| `ExtensionFormName`、`ExtensionFormResources` | 管理表单名称，以及每个表单所编辑的资源类型。 |
+| `ExtensionFieldValues`、`ExtensionFieldValue` | 某个扩展的值（以字段为键），以及单个值的类型。 |
+| `ExtensionTableRows`、`ExtensionTableName`、`ExtensionTableColumn` | 原生表格行和列的契约。 |
+| `ComponentName`、`ComponentModels`、`ReplacementProps`、`ComponentPartProps`、`ComponentParts`、`DefaultComponentProps` | 组件替换名称、模型、属性、原生部件和默认视图属性。 |
+| `ServerCardModel`、`ServerCardState`、`ServerCardMetric`、`FileDetailsModel`、`FileEditorModel`、`FileManagerModel`、`FileManagerEntry`、`FileManagerPermissions`、`FileManagerActions` | 只读的展示模型。 |
+| `ScreenCondition`、`ScreenMatcher`、`ScreenOptions`、`ScreenContext`、`ScreenBadgeValue` | 页面的 `when` 条件以及 `visible` 和 `badge` 选项。 |
+| `ReplacementImporter`、`ComponentReplacement` | 直接组件和惰性导入器的注册类型。 |
+| `SdkFile`、`SdkBackup`、`SdkServerFiles`、`SdkServerStartup`、`SdkServerBackups` | 原生服务器资源响应类型。 |
+| `SdkMutation`、`SdkFileSelection` | 变更状态和文件选择输入。 |
+| `PanelDestination`、`PanelLinkProps` | 核心和扩展导航契约。 |
+| `ServerWebsocketEvent` | 已知的服务器事件和备份专用的完成事件名称。 |
+| `ExtensionJobProgress` | 公开的任务快照负载。 |
 
-### Build Configuration
+### 构建配置
 
-Build your extension with `defineExtensionConfig` from `@pterodactyl/sdk/vite`:
+请使用 `@pterodactyl/sdk/vite` 中的 `defineExtensionConfig` 构建你的扩展：
 
 ```js
 import { defineExtensionConfig } from '@pterodactyl/sdk/vite';
@@ -502,228 +502,228 @@ import { defineExtensionConfig } from '@pterodactyl/sdk/vite';
 export default defineExtensionConfig({ entry: 'src/client/index.tsx' });
 ```
 
-Options: `entry` (required), `outDir` (default `dist`), and `plugins`.
+选项：`entry`（必需）、`outDir`（默认 `dist`）和 `plugins`。
 
-### Testing and Styling
+### 测试与样式
 
-| Package entry | Exports or use |
+| 软件包入口 | 导出或用途 |
 | --- | --- |
-| `@pterodactyl/sdk/testing` | `createExtensionTestHost(options?)`, `createTestServer(options?)`, `createComponentTestHost(name, options)`, `createTestServerCard(options?)`, `createTestFileDetails(options?)`, `createTestFileEditor(options?)`, `createTestFileManager(options?)`, and `createTestFileManagerEntry(options?)`. |
-| `@pterodactyl/sdk/vitest` | `pterodactylTestAliases`, `pterodactylTestSetup`, and `pterodactylTestDirectory` for Vitest configuration. |
-| `@pterodactyl/sdk/openapi` | `externalizeExtensionApi(directory)` connects generated code to the shared transport. The scaffold calls it after API generation. |
-| `@pterodactyl/sdk/theme.css` | Tailwind theme mappings to the Panel's design tokens. Import with theme and utilities; omit preflight. |
-| `@pterodactyl/sdk/manifest.schema.json` | Editor completion for `extension.json`. |
+| `@pterodactyl/sdk/testing` | `createExtensionTestHost(options?)`、`createTestServer(options?)`、`createComponentTestHost(name, options)`、`createTestServerCard(options?)`、`createTestFileDetails(options?)`、`createTestFileEditor(options?)`、`createTestFileManager(options?)` 和 `createTestFileManagerEntry(options?)`。 |
+| `@pterodactyl/sdk/vitest` | 用于 Vitest 配置的 `pterodactylTestAliases`、`pterodactylTestSetup` 和 `pterodactylTestDirectory`。 |
+| `@pterodactyl/sdk/openapi` | `externalizeExtensionApi(directory)` 把生成的代码连接到共享传输层。脚手架会在生成 API 后调用它。 |
+| `@pterodactyl/sdk/theme.css` | Tailwind 主题到面板设计 token 的映射。请与 theme 和 utilities 一起导入；省略 preflight。 |
+| `@pterodactyl/sdk/manifest.schema.json` | `extension.json` 的编辑器补全。 |
 
-Test host options are `extensionId`, `prefix` (your `ui.prefix`), `path`, `user`, `siteSettings`, `server`, and a typed admin `resource`. The returned host has `Wrapper`, `queryClient`, `navigate(destination)`, `emitWebsocket(event, data)`, `setConnected(connected)`, and `dispose()`. Use one host per test environment at a time; unmount its wrapper before disposing it.
+测试宿主选项有 `extensionId`、`prefix`（你的 `ui.prefix`）、`path`、`user`、`siteSettings`、`server` 以及带类型的管理 `resource`。返回的宿主有 `Wrapper`、`queryClient`、`navigate(destination)`、`emitWebsocket(event, data)`、`setConnected(connected)` 和 `dispose()`。同一时间每个测试环境只使用一个宿主；在释放它之前请先卸载其包装组件。
 
-`createTestServer` accepts `identifier`, `uuid`, `name`, `owner`, `permissions`, and `status`. In a source checkout, build the test runtime with `npm run sdk:testing` from the Panel root.
+`createTestServer` 接受 `identifier`、`uuid`、`name`、`owner`、`permissions` 和 `status`。在源代码检出中，请从面板根目录运行 `npm run sdk:testing` 来构建测试运行时。
 
-`createComponentTestHost` accepts a supported component name and `{ model, extensionId?, prefix? }`, and returns `Wrapper`, typed replacement `props`, and `dispose()`. Call `dispose()` after unmounting the wrapper. Its defaults and parts are the Panel's native implementations. The model fixture helpers accept partial model overrides.
+`createComponentTestHost` 接受受支持的组件名称和 `{ model, extensionId?, prefix? }`，并返回 `Wrapper`、带类型的替换 `props` 和 `dispose()`。在卸载包装组件后调用 `dispose()`。其默认值和部件是面板的原生实现。模型夹具辅助方法接受部分模型覆盖。
 
-Frontend scaffolds include tests, CI, PostCSS, a stylesheet, and OpenAPI generation. Their `npm run api:generate` expects an extension `openapi.yaml`. To generate it, load the extension's routes, then run `composer docs:openapi` and `npm run extension:api:generate -- {id}` from the Panel root.
+前端脚手架包含测试、CI、PostCSS、样式表和 OpenAPI 生成。其 `npm run api:generate` 需要扩展的 `openapi.yaml`。要生成它，请加载扩展的路由，然后从面板根目录运行 `composer docs:openapi` 和 `npm run extension:api:generate -- {id}`。
 
-Entry CSS loads before `setup`; imported screen styles load with their screen chunk. Scope custom selectors to the extension. See [Components and Styling](./data-and-styling.mdx#components-and-styling).
+入口 CSS 在 `setup` 之前加载；导入的页面样式会随其页面分块一起加载。请把自定义选择器限定在扩展内。参见[组件与样式](./data-and-styling.mdx#components-and-styling)。
 
-## Slots
+## 插槽 [#slots]
 
-Slots are named places on Panel pages where extensions render components. Register a component with `slots.register(name, component)`. The `data` column shows the component's `data` prop.
+插槽是面板页面上为扩展提供渲染组件的具名位置。请用 `slots.register(name, component)` 注册组件。`data` 列显示组件的 `data` 属性。
 
-### Slot Data
+### 插槽数据 [#slot-data]
 
-| Contract | Fields and use |
+| 契约 | 字段和用途 |
 | --- | --- |
-| `RouteSlotData` | `pathname`, `search`, and `params`. |
-| `SdkServer` | The current server, with resource fields under `attributes`. |
-| `SubuserPermissionsSlotData` | `mode`, `selectedPermissions`, `editablePermissions`, `disabled`, and `setPermissions`. |
-| `FileManagerSlotData` | `server`, `directory`, `files`, `selectedFiles`, `isFetching`, `setSelectedFiles(names)`, and `refresh()`. |
-| `FileRowSlotData` | The file manager fields, plus the current `file`. |
-| `StartupFormSlotData` | `server`, `configuration`, `isPending`, `canChangeDockerImage`, `setDockerImage(image)`, and `refresh()`. |
-| `ExtensionResourceContext` | `kind` and the matching native `resource`. Detail action slots narrow this to their own resource kind. |
-| `AdminUserFormSlotData` | `kind: 'admin.user'`, `resource`, and the native `form`. Use `form.AppField` for existing user fields. |
+| `RouteSlotData` | `pathname`、`search` 和 `params`。 |
+| `SdkServer` | 当前服务器，资源字段位于 `attributes` 下。 |
+| `SubuserPermissionsSlotData` | `mode`、`selectedPermissions`、`editablePermissions`、`disabled` 和 `setPermissions`。 |
+| `FileManagerSlotData` | `server`、`directory`、`files`、`selectedFiles`、`isFetching`、`setSelectedFiles(names)` 和 `refresh()`。 |
+| `FileRowSlotData` | 文件管理器字段，加上当前的 `file`。 |
+| `StartupFormSlotData` | `server`、`configuration`、`isPending`、`canChangeDockerImage`、`setDockerImage(image)` 和 `refresh()`。 |
+| `ExtensionResourceContext` | `kind` 以及匹配的原生 `resource`。详情操作插槽会把其窄化为自身的资源类型。 |
+| `AdminUserFormSlotData` | `kind: 'admin.user'`、`resource` 和原生 `form`。请使用 `form.AppField` 处理现有用户字段。 |
 
-The native user form fields are `email`, `username`, `nameFirst`, `nameLast`, `password`, `rootAdmin`, and `language`. Contributed controls share validation, pending state, submission, and persistence with the Panel's form. To add fields of your own, use [Form Fields](#form-fields) and `forms.extend` instead.
+原生用户表单字段为 `email`、`username`、`nameFirst`、`nameLast`、`password`、`rootAdmin` 和 `language`。贡献的控件会与面板的表单共享验证、待处理状态、提交和持久化。要添加你自己的字段，请改用[表单字段](#form-fields)和 `forms.extend`。
 
-### Navigation Slots
+### 导航插槽
 
-| Slot | Location | Position | `data` |
+| 插槽 | 位置 | 方位 | `data` |
 | --- | --- | --- | --- |
-| `nav.items.before` | Top navigation bar | Before | None |
-| `nav.items.after` | Top navigation bar | After | None |
+| `nav.items.before` | 顶部导航栏 | 之前 | 无 |
+| `nav.items.after` | 顶部导航栏 | 之后 | 无 |
 
-### Authentication Slots
+### 身份验证插槽
 
-| Slot | Location | Position | `data` |
+| 插槽 | 位置 | 方位 | `data` |
 | --- | --- | --- | --- |
-| `auth.login.before` | Login page | Before | `RouteSlotData` |
-| `auth.login.after` | Login page | After | `RouteSlotData` |
-| `auth.login.form.after` | Login form, below the Login button | After | `RouteSlotData` |
-| `auth.checkpoint.before` | Two-factor checkpoint page | Before | `RouteSlotData` |
-| `auth.checkpoint.after` | Two-factor checkpoint page | After | `RouteSlotData` |
-| `auth.password.before` | Forgot password page | Before | `RouteSlotData` |
-| `auth.password.after` | Forgot password page | After | `RouteSlotData` |
-| `auth.passwordReset.before` | Password reset page | Before | `RouteSlotData` |
-| `auth.passwordReset.after` | Password reset page | After | `RouteSlotData` |
+| `auth.login.before` | 登录页面 | 之前 | `RouteSlotData` |
+| `auth.login.after` | 登录页面 | 之后 | `RouteSlotData` |
+| `auth.login.form.after` | 登录表单，位于 Login 按钮下方 | 之后 | `RouteSlotData` |
+| `auth.checkpoint.before` | 两步验证检查点页面 | 之前 | `RouteSlotData` |
+| `auth.checkpoint.after` | 两步验证检查点页面 | 之后 | `RouteSlotData` |
+| `auth.password.before` | 忘记密码页面 | 之前 | `RouteSlotData` |
+| `auth.password.after` | 忘记密码页面 | 之后 | `RouteSlotData` |
+| `auth.passwordReset.before` | 密码重置页面 | 之前 | `RouteSlotData` |
+| `auth.passwordReset.after` | 密码重置页面 | 之后 | `RouteSlotData` |
 
-### Dashboard Slots
+### 仪表盘插槽
 
-| Slot | Location | Position | `data` |
+| 插槽 | 位置 | 方位 | `data` |
 | --- | --- | --- | --- |
-| `dashboard.before` | Dashboard | Before | None |
-| `dashboard.after` | Dashboard | After | None |
-| `dashboard.serverRow.before` | Each server on the dashboard | Before | `SdkServer` |
-| `dashboard.serverRow.after` | Each server on the dashboard | After | `SdkServer` |
-| `dashboard.serverRow.name.after` | Each server's name on the dashboard | After | `SdkServer` |
-| `dashboard.serverRow.metrics.after` | Each server's resource usage on the dashboard | After | `SdkServer` |
+| `dashboard.before` | 仪表盘 | 之前 | 无 |
+| `dashboard.after` | 仪表盘 | 之后 | 无 |
+| `dashboard.serverRow.before` | 仪表盘中的每个服务器 | 之前 | `SdkServer` |
+| `dashboard.serverRow.after` | 仪表盘中的每个服务器 | 之后 | `SdkServer` |
+| `dashboard.serverRow.name.after` | 仪表盘中每个服务器的名称 | 之后 | `SdkServer` |
+| `dashboard.serverRow.metrics.after` | 仪表盘中每个服务器的资源用量 | 之后 | `SdkServer` |
 
-### Account Slots
+### 账户插槽
 
-| Slot | Location | Position | `data` |
+| 插槽 | 位置 | 方位 | `data` |
 | --- | --- | --- | --- |
-| `account.navigation.before` | Account navigation | Before | None |
-| `account.navigation.after` | Account navigation | After | None |
-| `account.overview.before` | Account overview | Before | None |
-| `account.overview.after` | Account overview | After | None |
-| `account.api.before` | API keys page | Before | `RouteSlotData` |
-| `account.api.after` | API keys page | After | `RouteSlotData` |
-| `account.ssh.before` | SSH keys page | Before | `RouteSlotData` |
-| `account.ssh.after` | SSH keys page | After | `RouteSlotData` |
-| `account.activity.before` | Activity page | Before | `RouteSlotData` |
-| `account.activity.after` | Activity page | After | `RouteSlotData` |
+| `account.navigation.before` | 账户导航 | 之前 | 无 |
+| `account.navigation.after` | 账户导航 | 之后 | 无 |
+| `account.overview.before` | 账户概览 | 之前 | 无 |
+| `account.overview.after` | 账户概览 | 之后 | 无 |
+| `account.api.before` | API 密钥页面 | 之前 | `RouteSlotData` |
+| `account.api.after` | API 密钥页面 | 之后 | `RouteSlotData` |
+| `account.ssh.before` | SSH 密钥页面 | 之前 | `RouteSlotData` |
+| `account.ssh.after` | SSH 密钥页面 | 之后 | `RouteSlotData` |
+| `account.activity.before` | 活动页面 | 之前 | `RouteSlotData` |
+| `account.activity.after` | 活动页面 | 之后 | `RouteSlotData` |
 
-### Server Slots
+### 服务器插槽
 
-| Slot | Location | Position | `data` |
+| 插槽 | 位置 | 方位 | `data` |
 | --- | --- | --- | --- |
-| `server.navigation.before` | Server navigation | Before | `SdkServer` |
-| `server.navigation.after` | Server navigation | After | `SdkServer` |
-| `server.console.before` | Console page | Before | `SdkServer` |
-| `server.console.power.before` | Console power buttons | Before | `SdkServer` |
-| `server.console.power.after` | Console power buttons | After | `SdkServer` |
-| `server.console.after` | Console page | After | `SdkServer` |
-| `server.files.before` | File manager | Before | None |
-| `server.files.after` | File manager | After | None |
-| `server.files.toolbar` | File manager toolbar | Inside | `FileManagerSlotData` |
-| `server.files.rowActions` | File row and context menu | Actions | `FileRowSlotData` |
-| `server.files.selectionActions` | Selected-file action bar | Actions | `FileManagerSlotData` |
-| `server.files.editor.before` | File editor | Before | `RouteSlotData` |
-| `server.files.editor.after` | File editor | After | `RouteSlotData` |
-| `server.databases.before` | Databases page | Before | `RouteSlotData` |
-| `server.databases.after` | Databases page | After | `RouteSlotData` |
-| `server.schedules.before` | Schedules page | Before | `RouteSlotData` |
-| `server.schedules.after` | Schedules page | After | `RouteSlotData` |
-| `server.schedules.detail.before` | Schedule details page | Before | `RouteSlotData` |
-| `server.schedules.detail.after` | Schedule details page | After | `RouteSlotData` |
-| `server.users.before` | Users page | Before | `RouteSlotData` |
-| `server.users.after` | Users page | After | `RouteSlotData` |
-| `server.users.create.before` | Create subuser page | Before | `RouteSlotData` |
-| `server.users.create.after` | Create subuser page | After | `RouteSlotData` |
-| `server.users.permissions.before` | Subuser permission editor | Before | `SubuserPermissionsSlotData` |
-| `server.backups.before` | Backups page | Before | `RouteSlotData` |
-| `server.backups.after` | Backups page | After | `RouteSlotData` |
-| `server.network.before` | Network page | Before | `RouteSlotData` |
-| `server.network.after` | Network page | After | `RouteSlotData` |
-| `server.startup.before` | Startup page | Before | `RouteSlotData` |
-| `server.startup.after` | Startup page | After | `RouteSlotData` |
-| `server.startup.form` | Startup configuration | Inside | `StartupFormSlotData` |
-| `server.settings.before` | Settings page | Before | `RouteSlotData` |
-| `server.settings.after` | Settings page | After | `RouteSlotData` |
-| `server.activity.before` | Activity page | Before | `RouteSlotData` |
-| `server.activity.after` | Activity page | After | `RouteSlotData` |
+| `server.navigation.before` | 服务器导航 | 之前 | `SdkServer` |
+| `server.navigation.after` | 服务器导航 | 之后 | `SdkServer` |
+| `server.console.before` | 控制台页面 | 之前 | `SdkServer` |
+| `server.console.power.before` | 控制台电源按钮 | 之前 | `SdkServer` |
+| `server.console.power.after` | 控制台电源按钮 | 之后 | `SdkServer` |
+| `server.console.after` | 控制台页面 | 之后 | `SdkServer` |
+| `server.files.before` | 文件管理器 | 之前 | 无 |
+| `server.files.after` | 文件管理器 | 之后 | 无 |
+| `server.files.toolbar` | 文件管理器工具栏 | 内部 | `FileManagerSlotData` |
+| `server.files.rowActions` | 文件行和上下文菜单 | 操作 | `FileRowSlotData` |
+| `server.files.selectionActions` | 所选文件操作栏 | 操作 | `FileManagerSlotData` |
+| `server.files.editor.before` | 文件编辑器 | 之前 | `RouteSlotData` |
+| `server.files.editor.after` | 文件编辑器 | 之后 | `RouteSlotData` |
+| `server.databases.before` | 数据库页面 | 之前 | `RouteSlotData` |
+| `server.databases.after` | 数据库页面 | 之后 | `RouteSlotData` |
+| `server.schedules.before` | 计划任务页面 | 之前 | `RouteSlotData` |
+| `server.schedules.after` | 计划任务页面 | 之后 | `RouteSlotData` |
+| `server.schedules.detail.before` | 计划任务详情页面 | 之前 | `RouteSlotData` |
+| `server.schedules.detail.after` | 计划任务详情页面 | 之后 | `RouteSlotData` |
+| `server.users.before` | 用户页面 | 之前 | `RouteSlotData` |
+| `server.users.after` | 用户页面 | 之后 | `RouteSlotData` |
+| `server.users.create.before` | 创建子用户页面 | 之前 | `RouteSlotData` |
+| `server.users.create.after` | 创建子用户页面 | 之后 | `RouteSlotData` |
+| `server.users.permissions.before` | 子用户权限编辑器 | 之前 | `SubuserPermissionsSlotData` |
+| `server.backups.before` | 备份页面 | 之前 | `RouteSlotData` |
+| `server.backups.after` | 备份页面 | 之后 | `RouteSlotData` |
+| `server.network.before` | 网络页面 | 之前 | `RouteSlotData` |
+| `server.network.after` | 网络页面 | 之后 | `RouteSlotData` |
+| `server.startup.before` | 启动页面 | 之前 | `RouteSlotData` |
+| `server.startup.after` | 启动页面 | 之后 | `RouteSlotData` |
+| `server.startup.form` | 启动配置 | 内部 | `StartupFormSlotData` |
+| `server.settings.before` | 设置页面 | 之前 | `RouteSlotData` |
+| `server.settings.after` | 设置页面 | 之后 | `RouteSlotData` |
+| `server.activity.before` | 活动页面 | 之前 | `RouteSlotData` |
+| `server.activity.after` | 活动页面 | 之后 | `RouteSlotData` |
 
-### Admin Slots
+### 管理插槽
 
-| Slot | Location | Position | `data` |
+| 插槽 | 位置 | 方位 | `data` |
 | --- | --- | --- | --- |
-| `panel.navigation.before` | Admin navigation | Before | None |
-| `panel.navigation.after` | Admin navigation | After | None |
-| `panel.overview.before` | Admin overview | Before | None |
-| `panel.overview.after` | Admin overview | After | None |
-| `panel.users.before` | Users list | Before | `RouteSlotData` |
-| `panel.users.after` | Users list | After | `RouteSlotData` |
-| `panel.users.create.before` | Create user page | Before | `RouteSlotData` |
-| `panel.users.create.after` | Create user page | After | `RouteSlotData` |
-| `panel.users.detail.before` | User details page | Before | `RouteSlotData` |
-| `panel.users.detail.after` | User details page | After | `RouteSlotData` |
-| `panel.users.detail.actions` | User detail header | Actions | `admin.user` resource context |
-| `panel.users.detail.form` | Native user form | Inside | `AdminUserFormSlotData` |
-| `panel.locations.before` | Locations list | Before | `RouteSlotData` |
-| `panel.locations.after` | Locations list | After | `RouteSlotData` |
-| `panel.locations.detail.before` | Location details page | Before | `RouteSlotData` |
-| `panel.locations.detail.after` | Location details page | After | `RouteSlotData` |
-| `panel.nodes.before` | Nodes list | Before | `RouteSlotData` |
-| `panel.nodes.after` | Nodes list | After | `RouteSlotData` |
-| `panel.nodes.create.before` | Create node page | Before | `RouteSlotData` |
-| `panel.nodes.create.after` | Create node page | After | `RouteSlotData` |
-| `panel.nodes.detail.before` | Node details page | Before | `RouteSlotData` |
-| `panel.nodes.detail.after` | Node details page | After | `RouteSlotData` |
-| `panel.nodes.detail.actions` | Node detail header | Actions | `admin.node` resource context |
-| `panel.nodes.detail.about.before` | Node About tab | Before | `RouteSlotData` |
-| `panel.nodes.detail.about.after` | Node About tab | After | `RouteSlotData` |
-| `panel.nodes.detail.settings.before` | Node Settings tab | Before | `RouteSlotData` |
-| `panel.nodes.detail.settings.after` | Node Settings tab | After | `RouteSlotData` |
-| `panel.nodes.detail.configuration.before` | Node Configuration tab | Before | `RouteSlotData` |
-| `panel.nodes.detail.configuration.after` | Node Configuration tab | After | `RouteSlotData` |
-| `panel.nodes.detail.allocations.before` | Node Allocations tab | Before | `RouteSlotData` |
-| `panel.nodes.detail.allocations.after` | Node Allocations tab | After | `RouteSlotData` |
-| `panel.nodes.detail.servers.before` | Node Servers tab | Before | `RouteSlotData` |
-| `panel.nodes.detail.servers.after` | Node Servers tab | After | `RouteSlotData` |
-| `panel.servers.before` | Servers list | Before | `RouteSlotData` |
-| `panel.servers.after` | Servers list | After | `RouteSlotData` |
-| `panel.servers.create.before` | Create server page | Before | `RouteSlotData` |
-| `panel.servers.create.after` | Create server page | After | `RouteSlotData` |
-| `panel.servers.detail.before` | Server details page | Before | `RouteSlotData` |
-| `panel.servers.detail.after` | Server details page | After | `RouteSlotData` |
-| `panel.servers.detail.actions` | Server detail header | Actions | `admin.server` resource context |
-| `panel.servers.detail.about.before` | Server About tab | Before | `RouteSlotData` |
-| `panel.servers.detail.about.after` | Server About tab | After | `RouteSlotData` |
-| `panel.servers.detail.details.before` | Server Details tab | Before | `RouteSlotData` |
-| `panel.servers.detail.details.after` | Server Details tab | After | `RouteSlotData` |
-| `panel.servers.detail.build.before` | Server Build tab | Before | `RouteSlotData` |
-| `panel.servers.detail.build.after` | Server Build tab | After | `RouteSlotData` |
-| `panel.servers.detail.startup.before` | Server Startup tab | Before | `RouteSlotData` |
-| `panel.servers.detail.startup.after` | Server Startup tab | After | `RouteSlotData` |
-| `panel.servers.detail.databases.before` | Server Databases tab | Before | `RouteSlotData` |
-| `panel.servers.detail.databases.after` | Server Databases tab | After | `RouteSlotData` |
-| `panel.servers.detail.mounts.before` | Server Mounts tab | Before | `RouteSlotData` |
-| `panel.servers.detail.mounts.after` | Server Mounts tab | After | `RouteSlotData` |
-| `panel.servers.detail.manage.before` | Server Manage tab | Before | `RouteSlotData` |
-| `panel.servers.detail.manage.after` | Server Manage tab | After | `RouteSlotData` |
-| `panel.servers.detail.delete.before` | Server Delete tab | Before | `RouteSlotData` |
-| `panel.servers.detail.delete.after` | Server Delete tab | After | `RouteSlotData` |
-| `panel.databaseHosts.before` | Database hosts list | Before | `RouteSlotData` |
-| `panel.databaseHosts.after` | Database hosts list | After | `RouteSlotData` |
-| `panel.databaseHosts.create.before` | Create database host page | Before | `RouteSlotData` |
-| `panel.databaseHosts.create.after` | Create database host page | After | `RouteSlotData` |
-| `panel.databaseHosts.detail.before` | Database host details page | Before | `RouteSlotData` |
-| `panel.databaseHosts.detail.after` | Database host details page | After | `RouteSlotData` |
-| `panel.mounts.before` | Mounts list | Before | `RouteSlotData` |
-| `panel.mounts.after` | Mounts list | After | `RouteSlotData` |
-| `panel.mounts.create.before` | Create mount page | Before | `RouteSlotData` |
-| `panel.mounts.create.after` | Create mount page | After | `RouteSlotData` |
-| `panel.mounts.detail.before` | Mount details page | Before | `RouteSlotData` |
-| `panel.mounts.detail.after` | Mount details page | After | `RouteSlotData` |
-| `panel.eggs.before` | Eggs list | Before | `RouteSlotData` |
-| `panel.eggs.after` | Eggs list | After | `RouteSlotData` |
-| `panel.eggs.create.before` | Create egg page | Before | `RouteSlotData` |
-| `panel.eggs.create.after` | Create egg page | After | `RouteSlotData` |
-| `panel.eggs.detail.before` | Egg details page | Before | `RouteSlotData` |
-| `panel.eggs.detail.after` | Egg details page | After | `RouteSlotData` |
-| `panel.eggs.detail.actions` | Egg detail header | Actions | `admin.egg` resource context |
-| `panel.eggs.detail.configuration.before` | Egg Configuration tab | Before | `RouteSlotData` |
-| `panel.eggs.detail.configuration.after` | Egg Configuration tab | After | `RouteSlotData` |
-| `panel.eggs.detail.tags.before` | Egg Tags tab | Before | `RouteSlotData` |
-| `panel.eggs.detail.tags.after` | Egg Tags tab | After | `RouteSlotData` |
-| `panel.eggs.detail.variables.before` | Egg Variables tab | Before | `RouteSlotData` |
-| `panel.eggs.detail.variables.after` | Egg Variables tab | After | `RouteSlotData` |
-| `panel.eggs.detail.script.before` | Egg Install script tab | Before | `RouteSlotData` |
-| `panel.eggs.detail.script.after` | Egg Install script tab | After | `RouteSlotData` |
-| `panel.tags.before` | Tags page | Before | `RouteSlotData` |
-| `panel.tags.after` | Tags page | After | `RouteSlotData` |
-| `panel.activity.before` | Admin activity page | Before | `RouteSlotData` |
-| `panel.activity.after` | Admin activity page | After | `RouteSlotData` |
-| `panel.settings.before` | Settings pages | Before | `RouteSlotData` |
-| `panel.settings.after` | Settings pages | After | `RouteSlotData` |
-| `panel.extensions.before` | Extensions page | Before | `RouteSlotData` |
-| `panel.extensions.after` | Extensions page | After | `RouteSlotData` |
-| `panel.apiKeys.before` | API keys page | Before | `RouteSlotData` |
-| `panel.apiKeys.after` | API keys page | After | `RouteSlotData` |
+| `panel.navigation.before` | 管理导航 | 之前 | 无 |
+| `panel.navigation.after` | 管理导航 | 之后 | 无 |
+| `panel.overview.before` | 管理概览 | 之前 | 无 |
+| `panel.overview.after` | 管理概览 | 之后 | 无 |
+| `panel.users.before` | 用户列表 | 之前 | `RouteSlotData` |
+| `panel.users.after` | 用户列表 | 之后 | `RouteSlotData` |
+| `panel.users.create.before` | 创建用户页面 | 之前 | `RouteSlotData` |
+| `panel.users.create.after` | 创建用户页面 | 之后 | `RouteSlotData` |
+| `panel.users.detail.before` | 用户详情页面 | 之前 | `RouteSlotData` |
+| `panel.users.detail.after` | 用户详情页面 | 之后 | `RouteSlotData` |
+| `panel.users.detail.actions` | 用户详情头部 | 操作 | `admin.user` 资源上下文 |
+| `panel.users.detail.form` | 原生用户表单 | 内部 | `AdminUserFormSlotData` |
+| `panel.locations.before` | 位置列表 | 之前 | `RouteSlotData` |
+| `panel.locations.after` | 位置列表 | 之后 | `RouteSlotData` |
+| `panel.locations.detail.before` | 位置详情页面 | 之前 | `RouteSlotData` |
+| `panel.locations.detail.after` | 位置详情页面 | 之后 | `RouteSlotData` |
+| `panel.nodes.before` | 节点列表 | 之前 | `RouteSlotData` |
+| `panel.nodes.after` | 节点列表 | 之后 | `RouteSlotData` |
+| `panel.nodes.create.before` | 创建节点页面 | 之前 | `RouteSlotData` |
+| `panel.nodes.create.after` | 创建节点页面 | 之后 | `RouteSlotData` |
+| `panel.nodes.detail.before` | 节点详情页面 | 之前 | `RouteSlotData` |
+| `panel.nodes.detail.after` | 节点详情页面 | 之后 | `RouteSlotData` |
+| `panel.nodes.detail.actions` | 节点详情头部 | 操作 | `admin.node` 资源上下文 |
+| `panel.nodes.detail.about.before` | 节点 About 选项卡 | 之前 | `RouteSlotData` |
+| `panel.nodes.detail.about.after` | 节点 About 选项卡 | 之后 | `RouteSlotData` |
+| `panel.nodes.detail.settings.before` | 节点 Settings 选项卡 | 之前 | `RouteSlotData` |
+| `panel.nodes.detail.settings.after` | 节点 Settings 选项卡 | 之后 | `RouteSlotData` |
+| `panel.nodes.detail.configuration.before` | 节点 Configuration 选项卡 | 之前 | `RouteSlotData` |
+| `panel.nodes.detail.configuration.after` | 节点 Configuration 选项卡 | 之后 | `RouteSlotData` |
+| `panel.nodes.detail.allocations.before` | 节点 Allocations 选项卡 | 之前 | `RouteSlotData` |
+| `panel.nodes.detail.allocations.after` | 节点 Allocations 选项卡 | 之后 | `RouteSlotData` |
+| `panel.nodes.detail.servers.before` | 节点 Servers 选项卡 | 之前 | `RouteSlotData` |
+| `panel.nodes.detail.servers.after` | 节点 Servers 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.before` | 服务器列表 | 之前 | `RouteSlotData` |
+| `panel.servers.after` | 服务器列表 | 之后 | `RouteSlotData` |
+| `panel.servers.create.before` | 创建服务器页面 | 之前 | `RouteSlotData` |
+| `panel.servers.create.after` | 创建服务器页面 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.before` | 服务器详情页面 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.after` | 服务器详情页面 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.actions` | 服务器详情头部 | 操作 | `admin.server` 资源上下文 |
+| `panel.servers.detail.about.before` | 服务器 About 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.about.after` | 服务器 About 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.details.before` | 服务器 Details 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.details.after` | 服务器 Details 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.build.before` | 服务器 Build 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.build.after` | 服务器 Build 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.startup.before` | 服务器 Startup 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.startup.after` | 服务器 Startup 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.databases.before` | 服务器 Databases 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.databases.after` | 服务器 Databases 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.mounts.before` | 服务器 Mounts 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.mounts.after` | 服务器 Mounts 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.manage.before` | 服务器 Manage 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.manage.after` | 服务器 Manage 选项卡 | 之后 | `RouteSlotData` |
+| `panel.servers.detail.delete.before` | 服务器 Delete 选项卡 | 之前 | `RouteSlotData` |
+| `panel.servers.detail.delete.after` | 服务器 Delete 选项卡 | 之后 | `RouteSlotData` |
+| `panel.databaseHosts.before` | 数据库主机列表 | 之前 | `RouteSlotData` |
+| `panel.databaseHosts.after` | 数据库主机列表 | 之后 | `RouteSlotData` |
+| `panel.databaseHosts.create.before` | 创建数据库主机页面 | 之前 | `RouteSlotData` |
+| `panel.databaseHosts.create.after` | 创建数据库主机页面 | 之后 | `RouteSlotData` |
+| `panel.databaseHosts.detail.before` | 数据库主机详情页面 | 之前 | `RouteSlotData` |
+| `panel.databaseHosts.detail.after` | 数据库主机详情页面 | 之后 | `RouteSlotData` |
+| `panel.mounts.before` | 挂载列表 | 之前 | `RouteSlotData` |
+| `panel.mounts.after` | 挂载列表 | 之后 | `RouteSlotData` |
+| `panel.mounts.create.before` | 创建挂载页面 | 之前 | `RouteSlotData` |
+| `panel.mounts.create.after` | 创建挂载页面 | 之后 | `RouteSlotData` |
+| `panel.mounts.detail.before` | 挂载详情页面 | 之前 | `RouteSlotData` |
+| `panel.mounts.detail.after` | 挂载详情页面 | 之后 | `RouteSlotData` |
+| `panel.eggs.before` | Egg 列表 | 之前 | `RouteSlotData` |
+| `panel.eggs.after` | Egg 列表 | 之后 | `RouteSlotData` |
+| `panel.eggs.create.before` | 创建 egg 页面 | 之前 | `RouteSlotData` |
+| `panel.eggs.create.after` | 创建 egg 页面 | 之后 | `RouteSlotData` |
+| `panel.eggs.detail.before` | Egg 详情页面 | 之前 | `RouteSlotData` |
+| `panel.eggs.detail.after` | Egg 详情页面 | 之后 | `RouteSlotData` |
+| `panel.eggs.detail.actions` | Egg 详情头部 | 操作 | `admin.egg` 资源上下文 |
+| `panel.eggs.detail.configuration.before` | Egg Configuration 选项卡 | 之前 | `RouteSlotData` |
+| `panel.eggs.detail.configuration.after` | Egg Configuration 选项卡 | 之后 | `RouteSlotData` |
+| `panel.eggs.detail.tags.before` | Egg Tags 选项卡 | 之前 | `RouteSlotData` |
+| `panel.eggs.detail.tags.after` | Egg Tags 选项卡 | 之后 | `RouteSlotData` |
+| `panel.eggs.detail.variables.before` | Egg Variables 选项卡 | 之前 | `RouteSlotData` |
+| `panel.eggs.detail.variables.after` | Egg Variables 选项卡 | 之后 | `RouteSlotData` |
+| `panel.eggs.detail.script.before` | Egg Install script 选项卡 | 之前 | `RouteSlotData` |
+| `panel.eggs.detail.script.after` | Egg Install script 选项卡 | 之后 | `RouteSlotData` |
+| `panel.tags.before` | 标签页面 | 之前 | `RouteSlotData` |
+| `panel.tags.after` | 标签页面 | 之后 | `RouteSlotData` |
+| `panel.activity.before` | 管理活动页面 | 之前 | `RouteSlotData` |
+| `panel.activity.after` | 管理活动页面 | 之后 | `RouteSlotData` |
+| `panel.settings.before` | 设置页面 | 之前 | `RouteSlotData` |
+| `panel.settings.after` | 设置页面 | 之后 | `RouteSlotData` |
+| `panel.extensions.before` | 扩展页面 | 之前 | `RouteSlotData` |
+| `panel.extensions.after` | 扩展页面 | 之后 | `RouteSlotData` |
+| `panel.apiKeys.before` | API 密钥页面 | 之前 | `RouteSlotData` |
+| `panel.apiKeys.after` | API 密钥页面 | 之后 | `RouteSlotData` |

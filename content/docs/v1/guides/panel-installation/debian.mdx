@@ -1,23 +1,23 @@
 ---
-title: Debian 11, 12 & 13
-description: Install Pterodactyl Panel on Debian 11, 12, and 13
+title: Debian 11、12 与 13
+description: 在 Debian 11、12 和 13 上安装 Pterodactyl Panel
 ---
 
 
 
 <Callout type="info">
-This guide is based off the [official installation documentation](/v1/panel/getting-started) but is tailored specifically for Debian 11, 12 and 13.
+本指南基于[官方安装文档](/v1/panel/getting-started)，但专门针对 Debian 11、12 和 13 进行了定制。
 </Callout>
 
-| Operating System | Version | Supported | Notes |
+| 操作系统 | 版本 | 受支持 | 备注 |
 | --- | --- | --- | --- |
 | **Debian** | 11 | ✅ | |
 | | 12 | ✅ | |
-| | 13 | ✅ | - MariaDB can be installed without the repo setup script<br/> - Redis can be installed without the Redis APT repository |
+| | 13 | ✅ | - 无需仓库设置脚本即可安装 MariaDB<br/> - 无需 Redis 官方 APT 仓库即可安装 Redis |
 
-## Dependency Installation
+## 安装依赖
 
-In this guide, we will install the required dependencies for the Pterodactyl panel. After that, you can follow the official installation documentation.
+在本指南中，我们将安装 Pterodactyl 面板所需的依赖。之后，你可以遵循官方安装文档。
 
 ```bash
 # Install necessary packages
@@ -41,18 +41,18 @@ apt update
 apt install -y php8.3 php8.3-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,zip} mariadb-server nginx tar unzip git redis-server
 ```
 
-### Installing Composer
+### 安装 Composer
 
-Composer is a dependency manager for PHP that allows us to ship everything you'll need code wise to operate the Panel. You'll need composer installed before continuing in this process.
+Composer 是 PHP 的依赖管理器，它让我们能够提供运行面板所需的全部代码相关内容。在继续此过程之前，你需要安装 composer。
 
 ```bash
 curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
 ```
 
-### Download Files
+### 下载文件
 
-Great, now all of the dependencies have been dealt with. Continue the installation by following the [official documentation Download Files section](/v1/panel/getting-started#download-files).
+很好，现在所有依赖都已处理完毕。按照[官方文档的下载文件部分](/v1/panel/getting-started#download-files)继续安装。
 
 ### Wings
 
-There is no additional configuration required for Wings on Debian 11, 12 or 13. You can follow the [official Wings install documentation](/v1/wings/installing), which covers Docker installation for Debian.
+在 Debian 11、12 或 13 上，Wings 无需额外配置。你可以遵循[官方 Wings 安装文档](/v1/wings/installing)，其中涵盖了 Debian 的 Docker 安装。

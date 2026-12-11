@@ -17,10 +17,10 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { DISCORD_URL, GITHUB_URL, MENUS, SITES, resolveHref, type NavLink, type NavMenu, type SiteId } from '../core/sites';
+import { GITHUB_URL, MENUS, SITES, resolveHref, type NavLink, type NavMenu, type SiteId } from '../core/sites';
 import { LightField } from './LightField';
 import { Lockup } from './Lockup';
-import { DiscordMark, GitHubMark } from './Marks';
+import { CommunityMark, GitHubMark, QQChannelMark } from './Marks';
 
 type MenuId = NavMenu['id'];
 
@@ -46,14 +46,14 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 export function SiteNav({ current, search, actions }: SiteNavProps) {
   return (
     <header className="sticky top-0 z-50 border-b bg-black/90 backdrop-blur-md">
-      <nav aria-label="Pterodactyl" className="wrapper flex h-nav items-center gap-6 px-gutter sm:px-gutter-lg">
+      <nav aria-label="Pterodactyl-China" className="wrapper flex h-nav items-center gap-6 px-gutter sm:px-gutter-lg">
         <Brand current={current} />
         <Menus current={current} />
         <div data-nav-end className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
           {search}
           {actions}
           {/* On phones GitHub is in the menu, which leaves room for the site's own buttons */}
-          <a href={GITHUB_URL} aria-label="Pterodactyl on GitHub" className="btn btn-ghost max-sm:hidden">
+          <a href={GITHUB_URL} aria-label="Pterodactyl-China 的 GitHub" className="btn btn-ghost max-sm:hidden">
             <GitHubMark className="size-4" />
             GitHub
           </a>
@@ -69,7 +69,7 @@ function Brand({ current }: { current: SiteId }) {
   const site = SITES[current];
   return (
     <div className="flex shrink-0 items-center">
-      <a href={resolveHref({ site: 'www', href: '/' }, current)} aria-label="Pterodactyl home" className="flex min-h-11 items-center text-white">
+      <a href={resolveHref({ site: 'www', href: '/' }, current)} aria-label="Pterodactyl-China 首页" className="flex min-h-11 items-center text-white">
         <Lockup className="h-5 w-auto" />
       </a>
       {current !== 'www' && (
@@ -433,7 +433,7 @@ function Sheet({ current }: { current: SiteId }) {
       <button
         type="button"
         onClick={openSheet}
-        aria-label="Open menu"
+        aria-label="打开菜单"
         aria-haspopup="dialog"
         className="flex size-11 items-center justify-center rounded-lg border border-hairline-strong text-fg-strong transition-colors hover:bg-surface-raised lg:hidden"
       >
@@ -442,7 +442,7 @@ function Sheet({ current }: { current: SiteId }) {
 
       <dialog
         ref={ref}
-        aria-label="Menu"
+        aria-label="菜单"
         className="sitenav-sheet"
         // A link closes the menu, so it is not open on a page the reader comes back to.
         onClick={(e) => (e.target as Element).closest('a') && ref.current?.close()}
@@ -453,7 +453,7 @@ function Sheet({ current }: { current: SiteId }) {
             <button
               type="button"
               onClick={() => ref.current?.close()}
-              aria-label="Close menu"
+              aria-label="关闭菜单"
               className="flex size-11 items-center justify-center rounded-lg border border-hairline-strong text-fg-strong transition-colors hover:bg-surface-raised"
             >
               <X className="size-5" strokeWidth={1.5} aria-hidden="true" />
@@ -522,9 +522,13 @@ function Sheet({ current }: { current: SiteId }) {
                 <GitHubMark className="size-4" />
                 GitHub
               </a>
-              <a href={DISCORD_URL} className="btn btn-ghost">
-                <DiscordMark className="size-4" />
-                Discord
+              <a href="https://bbs.pterodactyl.top/" className="btn btn-ghost">
+                <CommunityMark className="size-4" />
+                翼龙中国社区
+              </a>
+              <a href="https://pd.qq.com/s/6zt1zz145" className="btn btn-ghost">
+                <QQChannelMark className="size-4" />
+                QQ 频道
               </a>
             </div>
           </div>

@@ -1,18 +1,18 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Pterodactyl Panel API v1",
+    "title": "Pterodactyl 1.x API 参考",
     "version": "1.0.0",
-    "description": "REST API for the Pterodactyl Panel. Uses two authentication scopes: **Application API** keys (admin, created in the panel admin area) and **Client API** keys (per-user, created in account settings). All requests must include an `Authorization: Bearer <token>` header. Responses are JSON."
+    "description": "Pterodactyl 面板的 REST API。使用两种认证作用域：**Application API** 密钥（管理员，在面板管理区创建）和 **Client API** 密钥（每个用户一个，在账户设置中创建）。所有请求都必须包含 `Authorization: Bearer <token>` 请求头。响应为 JSON。"
   },
   "servers": [
     {
       "url": "{panel}",
-      "description": "Pterodactyl Panel",
+      "description": "Pterodactyl 面板",
       "variables": {
         "panel": {
           "default": "https://pterodactyl.file.properties",
-          "description": "Your panel URL"
+          "description": "你的面板 URL"
         }
       }
     }
@@ -20,79 +20,79 @@
   "tags": [
     {
       "name": "Application - Servers",
-      "description": "Create, update, and delete servers. Requires an application API key."
+      "description": "创建、更新和删除服务器。需要 Application API 密钥。"
     },
     {
       "name": "Application - Servers - Database Management",
-      "description": "Manage databases attached to servers. Requires an application API key."
+      "description": "管理附加到服务器的数据库。需要 Application API 密钥。"
     },
     {
       "name": "Application - Nests",
-      "description": "List and view nests. Requires an application API key."
+      "description": "列出并查看 Nest。需要 Application API 密钥。"
     },
     {
       "name": "Application - Nests - Eggs Management",
-      "description": "List and view eggs within a nest. Requires an application API key."
+      "description": "列出并查看 nest 中的 egg。需要 Application API 密钥。"
     },
     {
       "name": "Client - Server - Startup",
-      "description": "View and update server startup variables."
+      "description": "查看并更新服务器启动配置变量。"
     },
     {
       "name": "Client - General",
-      "description": "List servers the authenticated user can access, and view global permissions."
+      "description": "列出已认证用户可以访问的服务器，并查看全局权限。"
     },
     {
       "name": "Client - Server",
-      "description": "Server details, console WebSocket, resource usage, power actions, and command execution."
+      "description": "服务器详情、控制台 WebSocket、资源使用情况、电源操作和命令执行。"
     },
     {
       "name": "Client - Server - Databases",
-      "description": "Create, delete, and rotate passwords for server databases."
+      "description": "创建、删除和轮换服务器数据库的密码。"
     },
     {
       "name": "Client - Server - File Manager",
-      "description": "Browse, read, write, copy, rename, compress, and delete server files."
+      "description": "浏览、读取、写入、复制、重命名、压缩和删除服务器文件。"
     },
     {
       "name": "Client - Server - Schedules",
-      "description": "Manage scheduled tasks (cron jobs) for a server."
+      "description": "管理服务器的计划任务（cron 作业）。"
     },
     {
       "name": "Client - Server - Network",
-      "description": "View and manage server network allocations."
+      "description": "查看并管理服务器网络分配。"
     },
     {
       "name": "Client - Server - Users",
-      "description": "Manage subusers and their permissions on a server."
+      "description": "管理服务器上的子用户及其权限。"
     },
     {
       "name": "Client - Server - Backups",
-      "description": "Create, view, download, and delete server backups."
+      "description": "创建、查看、下载和删除服务器备份。"
     },
     {
       "name": "Application - Users",
-      "description": "Create, update, and delete panel users. Requires an application API key."
+      "description": "创建、更新和删除面板用户。需要 Application API 密钥。"
     },
     {
       "name": "Application - Nodes",
-      "description": "Create, update, and delete nodes. Requires an application API key."
+      "description": "创建、更新和删除节点。需要 Application API 密钥。"
     },
     {
       "name": "Application - Locations",
-      "description": "Create, update, and delete locations. Requires an application API key."
+      "description": "创建、更新和删除位置。需要 Application API 密钥。"
     },
     {
       "name": "Application - Nodes - Allocations",
-      "description": "Manage port allocations on a node. Requires an application API key."
+      "description": "管理节点上的端口分配。需要 Application API 密钥。"
     },
     {
       "name": "Client - Server - Settings",
-      "description": "Rename or reinstall a server."
+      "description": "重命名或重装服务器。"
     },
     {
       "name": "Client - Account",
-      "description": "View and update account details, two-factor auth, email, password, and API keys."
+      "description": "查看并更新账户详情、两步验证、邮箱、密码和 API 密钥。"
     }
   ],
   "paths": {
@@ -101,12 +101,12 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "List servers",
+        "summary": "列出服务器",
         "operationId": "get-list-servers",
-        "description": "Retrieves all servers",
+        "description": "获取所有服务器",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -445,9 +445,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Create server",
+        "summary": "创建服务器",
         "operationId": "post-create-server",
-        "description": "Creates a new server",
+        "description": "创建新的服务器",
         "requestBody": {
           "required": true,
           "content": {
@@ -552,7 +552,7 @@
         },
         "responses": {
           "201": {
-            "description": "Created",
+            "description": "已创建",
             "content": {
               "application/json": {
                 "schema": {
@@ -747,9 +747,9 @@
         "tags": [
           "Application - Servers - Database Management"
         ],
-        "summary": "List databases",
+        "summary": "列出数据库",
         "operationId": "get-list-databases",
-        "description": "Retrieves all databases on a server\n\n## Available include parameters\n| Parameter | Description                         |\n|-----------|-------------------------------------|\n| password  | Includes the database user password |\n| host      | Information about the database host |",
+        "description": "获取服务器上的所有数据库\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-----------|-------------------------------------|\n| password | 包含数据库用户密码 |\n| host | 数据库主机的信息 |",
         "parameters": [
           {
             "name": "id",
@@ -758,7 +758,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           },
           {
@@ -772,7 +772,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -973,9 +973,9 @@
         "tags": [
           "Application - Servers - Database Management"
         ],
-        "summary": "Create database",
+        "summary": "创建数据库",
         "operationId": "post-create-database",
-        "description": "Creates a new database on the specified server",
+        "description": "在指定服务器上创建新的数据库",
         "parameters": [
           {
             "name": "id",
@@ -984,7 +984,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
@@ -997,15 +997,15 @@
                 "properties": {
                   "database": {
                     "type": "string",
-                    "description": "Name for database"
+                    "description": "数据库名称"
                   },
                   "remote": {
                     "type": "string",
-                    "description": "Permitted remotes that can access the database"
+                    "description": "允许访问数据库的远程主机"
                   },
                   "host": {
                     "type": "integer",
-                    "description": "ID of the database host to use"
+                    "description": "要使用的数据库主机的 ID"
                   }
                 },
                 "required": [
@@ -1022,7 +1022,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -1107,9 +1107,9 @@
         "tags": [
           "Application - Servers - Database Management"
         ],
-        "summary": "Database details",
+        "summary": "数据库详情",
         "operationId": "get-database-details",
-        "description": "Retrieves the specified database\n\n## Available include parameters\n| Parameter | Description                         |\n|-----------|-------------------------------------|\n| password  | Includes the database user password |\n| host      | Information about the database host |",
+        "description": "获取指定数据库\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-----------|-------------------------------------|\n| password | 包含数据库用户密码 |\n| host | 数据库主机的信息 |",
         "parameters": [
           {
             "name": "id",
@@ -1118,7 +1118,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           },
           {
@@ -1128,13 +1128,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Database ID",
+            "description": "数据库 ID",
             "example": 1
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -1205,9 +1205,9 @@
         "tags": [
           "Application - Servers - Database Management"
         ],
-        "summary": "Delete database",
+        "summary": "删除数据库",
         "operationId": "delete-delete-database",
-        "description": "Deletes the specified database",
+        "description": "删除指定的数据库",
         "parameters": [
           {
             "name": "id",
@@ -1216,7 +1216,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           },
           {
@@ -1226,13 +1226,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Database ID",
+            "description": "数据库 ID",
             "example": 1
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -1247,9 +1247,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Server details",
+        "summary": "服务器详情",
         "operationId": "get-server-details",
-        "description": "Retrieves the specified server\n\n## Available include parameters\n| Parameter   | Description                                |\n|-------------|--------------------------------------------|\n| allocations | List of allocations assigned to the server |\n| user        | Information about the server owner         |\n| subusers    | List of users added to the server          |\n| nest        | Information about the server's egg nest    |\n| egg         | Information about the server's egg         |\n| variables   | List of server variables                   |\n| location    | Information about server's node location   |\n| node        | Information about the server's node        |\n| databases   | List of databases on the server            |",
+        "description": "获取指定服务器\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-------------|--------------------------------------------|\n| allocations | 分配给该服务器的分配列表 |\n| user | 服务器所有者的信息 |\n| subusers | 添加到该服务器的用户列表 |\n| nest | 服务器的 egg Nest 的信息 |\n| egg | 服务器的 egg 的信息 |\n| variables | 服务器变量列表 |\n| location | 服务器节点所在位置的信息 |\n| node | 服务器的节点的信息 |\n| databases | 服务器上的数据库列表 |",
         "parameters": [
           {
             "name": "id",
@@ -1258,13 +1258,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -1461,12 +1461,12 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Delete server",
+        "summary": "删除服务器",
         "operationId": "delete-delete-server",
-        "description": "Deletes the specified server",
+        "description": "删除指定的服务器",
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -1481,12 +1481,12 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Server details",
+        "summary": "服务器详情",
         "operationId": "get-server-details",
-        "description": "Retrieves a server by its external ID\n\n## Available include parameters\n| Parameter   | Description                                |\n|-------------|--------------------------------------------|\n| allocations | List of allocations assigned to the server |\n| user        | Information about the server owner         |\n| subusers    | List of users added to the server          |\n| nest        | Information about the server's egg nest    |\n| egg         | Information about the server's egg         |\n| variables   | List of server variables                   |\n| location    | Information about server's node location   |\n| node        | Information about the server's node        |\n| databases   | List of databases on the server            |",
+        "description": "根据外部 ID 获取服务器\n\n## 可用的包含参数\n| 参数   | 描述                                |\n|-------------|--------------------------------------------|\n| allocations | 分配给服务器的分配列表 |\n| user        | 服务器所有者的信息 |\n| subusers    | 添加到服务器的用户列表 |\n| nest        | 服务器 egg 所属的 Nest 的信息 |\n| egg         | 服务器 egg 的信息 |\n| variables   | 服务器变量列表 |\n| location    | 服务器节点位置的信息 |\n| node        | 服务器节点的信息 |\n| databases   | 服务器上的数据库列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -1686,7 +1686,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "External identifier",
+            "description": "外部标识符",
             "example": "RemoteId1"
           }
         ]
@@ -1697,9 +1697,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Update details",
+        "summary": "更新详情",
         "operationId": "patch-update-details",
-        "description": "Updates the server details",
+        "description": "更新服务器详情",
         "parameters": [
           {
             "name": "id",
@@ -1708,7 +1708,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
@@ -1721,11 +1721,11 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Name for the server"
+                    "description": "服务器的名称"
                   },
                   "user": {
                     "type": "integer",
-                    "description": "ID of the user which the server belongs to"
+                    "description": "服务器所属用户的 ID"
                   }
                 },
                 "required": [
@@ -1744,7 +1744,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -1938,9 +1938,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Update build",
+        "summary": "更新构建配置",
         "operationId": "patch-update-build",
-        "description": "Updates the server build information",
+        "description": "更新服务器的构建配置信息",
         "parameters": [
           {
             "name": "id",
@@ -1949,7 +1949,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
@@ -1962,35 +1962,35 @@
                 "properties": {
                   "allocation": {
                     "type": "integer",
-                    "description": "ID of primary allocation"
+                    "description": "主分配的 ID"
                   },
                   "memory": {
                     "type": "integer",
-                    "description": "The maximum amount of memory allowed for this container. Setting this to 0 will allow unlimited memory in a container."
+                    "description": "此容器允许的最大内存量。将其设置为 0 将允许容器使用无限制的内存。"
                   },
                   "swap": {
                     "type": "integer",
-                    "description": "Setting this to 0 will disable swap space on this server. Setting to -1 will allow unlimited swap."
+                    "description": "将其设置为 0 将禁用此服务器上的交换空间。设置为 -1 将允许无限制的交换空间。"
                   },
                   "io": {
                     "type": "integer",
-                    "description": "IO performance of this server relative to other running containers"
+                    "description": "此服务器相对于其他运行中容器的 IO 性能"
                   },
                   "cpu": {
                     "type": "integer",
-                    "description": "Each physical core on the system is considered to be 100%. Setting this value to 0 will allow a server to use CPU time without restrictions."
+                    "description": "系统中的每个物理核心均视为 100%。将此值设为 0 可使服务器不受限制地使用 CPU 时间。"
                   },
                   "disk": {
                     "type": "integer",
-                    "description": "This server will not be allowed to boot if it is using more than this amount of space. If a server goes over this limit while running it will be safely stopped and locked until enough space is available. Set to 0 to allow unlimited disk usage."
+                    "description": "如果此服务器使用的空间超过此量，将不允许其启动。如果服务器在运行过程中超过此限制，它将被安全停止并锁定，直到有足够的可用空间。设置为 0 将允许无限制的磁盘使用量。"
                   },
                   "feature_limits.databases": {
                     "type": "integer",
-                    "description": "The total number of databases a user is allowed to create for this server."
+                    "description": "用户可为该服务器创建的数据库总数。"
                   },
                   "feature_limits.backups": {
                     "type": "integer",
-                    "description": "The total number of allocations a user is allowed to create for this server."
+                    "description": "用户可为该服务器创建的分配总数。"
                   }
                 },
                 "required": [
@@ -2021,7 +2021,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -2215,9 +2215,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Update startup",
+        "summary": "更新启动配置",
         "operationId": "patch-update-startup",
-        "description": "Updates the server startup information",
+        "description": "更新服务器的启动配置信息",
         "parameters": [
           {
             "name": "id",
@@ -2226,7 +2226,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
@@ -2239,23 +2239,23 @@
                 "properties": {
                   "startup": {
                     "type": "string",
-                    "description": "Edit your server's startup command here."
+                    "description": "在此处编辑服务器的启动命令。"
                   },
                   "environment": {
                     "type": "object",
-                    "description": "Environment variables that the egg requires/supports"
+                    "description": "Egg 需要或支持的环境变量"
                   },
                   "egg": {
                     "type": "string",
-                    "description": "ID of the egg to use"
+                    "description": "要使用的 egg 的 ID"
                   },
                   "image": {
                     "type": "string",
-                    "description": "The Docker image to use for this server"
+                    "description": "用于此服务器的 Docker 镜像"
                   },
                   "skip_scripts": {
                     "type": "string",
-                    "description": "If enabled, if the Egg has an install script, it will NOT be ran during install."
+                    "description": "如果启用，且 Egg 具有安装脚本，则在安装过程中不会运行它。"
                   }
                 },
                 "required": [
@@ -2279,7 +2279,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -2473,9 +2473,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Suspend server",
+        "summary": "挂起服务器",
         "operationId": "post-suspend-server",
-        "description": "Suspends the specified server",
+        "description": "挂起指定服务器",
         "parameters": [
           {
             "name": "id",
@@ -2484,13 +2484,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -2505,9 +2505,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Unsuspend server",
+        "summary": "解除挂起服务器",
         "operationId": "post-unsuspend-server",
-        "description": "Unuspends the specified",
+        "description": "解除挂起指定对象",
         "parameters": [
           {
             "name": "id",
@@ -2516,13 +2516,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -2537,9 +2537,9 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Reinstall server",
+        "summary": "重装服务器",
         "operationId": "post-reinstall-server",
-        "description": "Reinstalls the specified server",
+        "description": "重装指定的服务器",
         "parameters": [
           {
             "name": "id",
@@ -2548,13 +2548,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -2569,12 +2569,12 @@
         "tags": [
           "Application - Servers"
         ],
-        "summary": "Force delete server",
+        "summary": "强制删除服务器",
         "operationId": "delete-force-delete-server",
-        "description": "Forcefully deletes the specified server",
+        "description": "强制删除指定的服务器",
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -2589,9 +2589,9 @@
         "tags": [
           "Application - Servers - Database Management"
         ],
-        "summary": "Reset password",
+        "summary": "重置密码",
         "operationId": "post-reset-password",
-        "description": "Rotates the password of the database",
+        "description": "轮换数据库的密码",
         "parameters": [
           {
             "name": "id",
@@ -2600,7 +2600,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Server ID (internal numeric ID)",
+            "description": "服务器 ID（内部数字 ID）",
             "example": 5
           },
           {
@@ -2610,13 +2610,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Database ID",
+            "description": "数据库 ID",
             "example": 1
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -2631,12 +2631,12 @@
         "tags": [
           "Application - Nests"
         ],
-        "summary": "List nests",
+        "summary": "列出 Nest",
         "operationId": "get-list-nests",
-        "description": "Retrieves all nests\n\n# Available include parameters\n| Parameter | Description                     |\n|-----------|---------------------------------|\n| eggs      | List of eggs in the location    |\n| servers   | List of servers in the location |",
+        "description": "获取所有 Nest\n\n# 可用的 include 参数\n| 参数 | 描述 |\n|-----------|---------------------------------|\n| eggs | 该位置中的 egg 列表 |\n| servers | 该位置中的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -2792,9 +2792,9 @@
         "tags": [
           "Application - Nests - Eggs Management"
         ],
-        "summary": "List eggs",
+        "summary": "列出 Egg",
         "operationId": "get-list-eggs",
-        "description": "Retrieves a list of eggs\n\n## Available include parameters\n| Parameter | Description                                  |\n|-----------|----------------------------------------------|\n| nest      | Information about the nest that owns the egg |\n| servers   | List of servers using the egg                |\n| config    | Config options of the egg                    |\n| script    | Egg install script                           |\n| variables | List of egg variables                        |",
+        "description": "获取 egg 列表\n\n## 可用的包含参数\n| 参数 | 描述                                  |\n|-----------|----------------------------------------------|\n| nest      | 拥有该 egg 的 Nest 的信息 |\n| servers   | 使用该 egg 的服务器列表 |\n| config    | egg 的配置选项 |\n| script    | egg 安装脚本 |\n| variables | egg 变量列表 |",
         "parameters": [
           {
             "name": "include",
@@ -2811,13 +2811,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Nest ID",
+            "description": "Nest 标识符",
             "example": 1
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -3411,12 +3411,12 @@
         "tags": [
           "Application - Nests - Eggs Management"
         ],
-        "summary": "Egg details",
+        "summary": "Egg 详情",
         "operationId": "get-egg-details",
-        "description": "Retrieves the specified egg\n\n## Available include parameters\n| Parameter | Description                                  |\n|-----------|----------------------------------------------|\n| nest      | Information about the nest that owns the egg |\n| servers   | List of servers using the egg                |\n| config    | Config options of the egg                    |\n| script    | Egg install script                           |\n| variables | List of egg variables                        |",
+        "description": "获取指定 egg\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-----------|----------------------------------------------|\n| nest | 拥有该 egg 的 Nest 的信息 |\n| servers | 使用该 egg 的服务器列表 |\n| config | 该 egg 的配置选项 |\n| script | egg 安装脚本 |\n| variables | egg 变量列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -3625,7 +3625,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Nest ID",
+            "description": "Nest 标识符",
             "example": 1
           },
           {
@@ -3635,7 +3635,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Egg ID",
+            "description": "Egg 标识符",
             "example": 1
           }
         ]
@@ -3646,12 +3646,12 @@
         "tags": [
           "Application - Nests"
         ],
-        "summary": "Nest details",
+        "summary": "Nest 详情",
         "operationId": "get-nest-details",
-        "description": "Retrieves the specified nests\n\n# Available include parameters\n| Parameter | Description                     |\n|-----------|---------------------------------|\n| eggs      | List of eggs in the location    |\n| servers   | List of servers in the location |",
+        "description": "获取指定 Nest\n\n# 可用的 include 参数\n| 参数 | 描述 |\n|-----------|---------------------------------|\n| eggs | 该位置中的 egg 列表 |\n| servers | 该位置中的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -3717,7 +3717,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Nest ID",
+            "description": "Nest 标识符",
             "example": 1
           }
         ]
@@ -3728,9 +3728,9 @@
         "tags": [
           "Client - Server - Startup"
         ],
-        "summary": "List Variables",
+        "summary": "列出变量",
         "operationId": "get-list-variables",
-        "description": "Lists all variables on the server",
+        "description": "列出服务器上的所有变量",
         "parameters": [
           {
             "name": "server",
@@ -3739,13 +3739,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"object\": \"egg_variable\",\n      \"attributes\": {\n        \"name\": \"Server Jar File\",\n        \"description\": \"The name of the server jarfile to run the server with.\",\n        \"env_variable\": \"SERVER_JARFILE\",\n        \"default_value\": \"server.jar\",\n        \"server_value\": \"server.jar\",\n        \"is_editable\": true,\n        \"rules\": \"required|regex:\\/^([\\\\w\\\\d._-]+)(\\\\.jar)$\\/\"\n      }\n    },\n    {\n      \"object\": \"egg_variable\",\n      \"attributes\": {\n        \"name\": \"Server Version\",\n        \"description\": \"The version of Minecraft Vanilla to install. Use \\\"latest\\\" to install the latest version.\",\n        \"env_variable\": \"VANILLA_VERSION\",\n        \"default_value\": \"latest\",\n        \"server_value\": \"latest\",\n        \"is_editable\": true,\n        \"rules\": \"required|string|between:3,15\"\n      }\n    }\n  ],\n  \"meta\": {\n    \"startup_command\": \"java -Xms128M -Xmx512M -jar server.jar\",\n    \"raw_startup_command\": \"java -Xms128M -Xmx\\{\\{ SERVER_MEMORY }}M -jar {\\{ SERVER_JARFILE }}\"\n  }\n}"
+            "description": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"object\": \"egg_variable\",\n      \"attributes\": {\n        \"name\": \"Server Jar File\",\n        \"description\": \"用于运行服务器的服务器 jar 文件的名称。\",\n        \"env_variable\": \"SERVER_JARFILE\",\n        \"default_value\": \"server.jar\",\n        \"server_value\": \"server.jar\",\n        \"is_editable\": true,\n        \"rules\": \"required|regex:\\/^([\\\\w\\\\d._-]+)(\\\\.jar)$\\/\"\n      }\n    },\n    {\n      \"object\": \"egg_variable\",\n      \"attributes\": {\n        \"name\": \"Server Version\",\n        \"description\": \"要安装的 Minecraft Vanilla 版本。使用 \\\"latest\\\" 安装最新版本。\",\n        \"env_variable\": \"VANILLA_VERSION\",\n        \"default_value\": \"latest\",\n        \"server_value\": \"latest\",\n        \"is_editable\": true,\n        \"rules\": \"required|string|between:3,15\"\n      }\n    }\n  ],\n  \"meta\": {\n    \"startup_command\": \"java -Xms128M -Xmx512M -jar server.jar\",\n    \"raw_startup_command\": \"java -Xms128M -Xmx\\{\\{ SERVER_MEMORY }}M -jar {\\{ SERVER_JARFILE }}\"\n  }\n}"
           }
         },
         "security": [
@@ -3760,12 +3760,12 @@
         "tags": [
           "Client - General"
         ],
-        "summary": "List servers",
+        "summary": "列出服务器",
         "operationId": "get-list-servers",
-        "description": "Lists all servers\n\n## Include parameters\n| Parameter | Description                               |\n|-----------|-------------------------------------------|\n| egg       | Information about the egg the server uses |\n| subusers  | List of subusers on the server            |",
+        "description": "列出所有服务器\n\n## 包含参数\n| 参数 | 描述                               |\n|-----------|-------------------------------------------|\n| egg       | 服务器所使用的 egg 的信息 |\n| subusers  | 服务器上的子用户列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -4028,9 +4028,9 @@
         "tags": [
           "Client - Server"
         ],
-        "summary": "Server details",
+        "summary": "服务器详情",
         "operationId": "get-server-details",
-        "description": "Retrieves information about the specified server\n\n## Include parameters\n| Parameter | Description                               |\n|-----------|-------------------------------------------|\n| egg       | Information about the egg the server uses |\n| subusers  | List of subusers on the server            |",
+        "description": "获取指定服务器的信息\n\n## include 参数\n| 参数 | 描述 |\n|-----------|-------------------------------------------|\n| egg | 服务器所使用的 egg 的信息 |\n| subusers | 服务器上的子用户列表 |",
         "parameters": [
           {
             "name": "server",
@@ -4039,13 +4039,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -4275,9 +4275,9 @@
         "tags": [
           "Client - Server"
         ],
-        "summary": "Console details",
+        "summary": "控制台详情",
         "operationId": "get-console-details",
-        "description": "Generates credentials to establish a websocket\n\n## How to connect\n1. Connect to the websocket address (in this example \"wss://pterodactyl.file.properties:8080/api/servers/1a7ce997-259b-452e-8b4e-cecc464142ca/ws\")\n2. Send the token to the websocket like this: `{\"event\":\"auth\",\"args\":[\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6Ij...\"]}`\n\n* Tokens last about 10-15 minutes, and the websocket will notify you once you need to send a new token with `{\"event\":\"token expiring\"}` and `{\"event\":\"token expired\"}`\n\n## Things you can send\n* `{\"event\":\"auth\",\"args\":[\"<token>\"]}` # Authenticate with websocket\n* `{\"event\":\"send stats\",\"args\":[null]}` # Request stats\n* `{\"event\":\"send logs\",\"args\":[null]}` # Request logs\n* `{\"event\":\"set state\",\"args\":[\"<power-action>\"]}` # Send power action\n* `{\"event\":\"send command\",\"args\":[\"<command>\"]}` # Send command\n\n## Things you'll receive\n* `{\"event\":\"auth success\"}` # Upon successful websocket authentication\n* `{\"event\":\"status\",\"args\":[\"offline\"]}` # Status updates of the server\n* `{\"event\":\"console output\",\"args\":[\"[14:07:12] [Query Listener #1/INFO]: Query running on 0.0.0.0:25565\"]}` # Logs from server\n* `{\"event\":\"stats\",\"args\":[\"{\\\"memory_bytes\\\":526626816,\\\"memory_limit_bytes\\\":588800000,\\\"cpu_absolute\\\":588.815,\\\"network\\\":{\\\"rx_bytes\\\":1126,\\\"tx_bytes\\\":1126},\\\"state\\\":\\\"stopping\\\",\\\"disk_bytes\\\":128118626}\"]}` # Stats from server\n* `{\"event\":\"token expiring\"}` # Token is expiring soon so request a new one and send it to the websocket\n* `{\"event\":\"token expired\"}` # Token has expired",
+        "description": "生成用于建立 websocket 的凭据\n\n## 如何连接\n1. 连接到 websocket 地址（例如 \"wss://pterodactyl.file.properties:8080/api/servers/1a7ce997-259b-452e-8b4e-cecc464142ca/ws\"）\n2. 像这样将令牌发送到 websocket：`{\"event\":\"auth\",\"args\":[\"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImp0aSI6Ij...\"]}`\n\n* 令牌有效期约为 10-15 分钟，当需要发送新令牌时，websocket 会通过以下事件通知你：`{\"event\":\"token expiring\"}` 和 `{\"event\":\"token expired\"}`\n\n## 可以发送的内容\n* `{\"event\":\"auth\",\"args\":[\"<token>\"]}` # 使用 websocket 进行认证\n* `{\"event\":\"send stats\",\"args\":[null]}` # 请求统计信息\n* `{\"event\":\"send logs\",\"args\":[null]}` # 请求日志\n* `{\"event\":\"set state\",\"args\":[\"<power-action>\"]}` # 发送电源操作\n* `{\"event\":\"send command\",\"args\":[\"<command>\"]}` # 发送命令\n\n## 将会接收的内容\n* `{\"event\":\"auth success\"}` # websocket 认证成功时\n* `{\"event\":\"status\",\"args\":[\"offline\"]}` # 服务器的状态更新\n* `{\"event\":\"console output\",\"args\":[\"[14:07:12] [Query Listener #1/INFO]: Query running on 0.0.0.0:25565\"]}` # 来自服务器的日志\n* `{\"event\":\"stats\",\"args\":[\"{\\\"memory_bytes\\\":526626816,\\\"memory_limit_bytes\\\":588800000,\\\"cpu_absolute\\\":588.815,\\\"network\\\":{\\\"rx_bytes\\\":1126,\\\"tx_bytes\\\":1126},\\\"state\\\":\\\"stopping\\\",\\\"disk_bytes\\\":128118626}\"]}` # 来自服务器的统计信息\n* `{\"event\":\"token expiring\"}` # 令牌即将过期，请请求新的令牌并发送到 websocket\n* `{\"event\":\"token expired\"}` # 令牌已过期",
         "parameters": [
           {
             "name": "server",
@@ -4286,13 +4286,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -4333,9 +4333,9 @@
         "tags": [
           "Client - Server"
         ],
-        "summary": "Resource usage",
+        "summary": "资源使用情况",
         "operationId": "get-resource-usage",
-        "description": "Retrieves resource utilization of the specified server",
+        "description": "获取指定服务器的资源使用情况",
         "parameters": [
           {
             "name": "server",
@@ -4344,13 +4344,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -4422,9 +4422,9 @@
         "tags": [
           "Client - Server"
         ],
-        "summary": "Send command",
+        "summary": "发送命令",
         "operationId": "post-send-command",
-        "description": "Sends a command to the server\n\nThe server must be online to send a command to it. You will get HTTP 502 is the server if not online.",
+        "description": "向服务器发送命令\n\n服务器必须在线才能向其发送命令。如果服务器不在线，将收到 HTTP 502。",
         "parameters": [
           {
             "name": "server",
@@ -4433,7 +4433,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -4446,7 +4446,7 @@
                 "properties": {
                   "command": {
                     "type": "string",
-                    "description": "Command to send"
+                    "description": "要发送的命令"
                   }
                 },
                 "required": [
@@ -4461,7 +4461,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -4476,9 +4476,9 @@
         "tags": [
           "Client - Server"
         ],
-        "summary": "Change power state",
+        "summary": "更改电源状态",
         "operationId": "post-change-power-state",
-        "description": "Sends a power signal to the server\n\n## Signals\n| Signal  | Description                      |\n|---------|----------------------------------|\n| start   | Starts the server                |\n| stop    | Gracefully stops the server      |\n| restart | Stops then starts the server     |\n| kill    | Instantly end the server process |",
+        "description": "向服务器发送电源信号\n\n## 信号\n| 信号 | 描述 |\n|---------|----------------------------------|\n| start | 启动服务器 |\n| stop | 正常停止服务器 |\n| restart | 停止后再启动服务器 |\n| kill | 立即结束服务器进程 |",
         "parameters": [
           {
             "name": "server",
@@ -4487,7 +4487,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -4500,7 +4500,7 @@
                 "properties": {
                   "signal": {
                     "type": "string",
-                    "description": "Power signal to send"
+                    "description": "要发送的电源信号"
                   }
                 },
                 "required": [
@@ -4515,7 +4515,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -4530,12 +4530,12 @@
         "tags": [
           "Client - General"
         ],
-        "summary": "Show permissions",
+        "summary": "显示权限",
         "operationId": "get-show-permissions",
-        "description": "Retries all available permissions\n\nThis is used for the frontend",
+        "description": "重试所有可用权限\n\n这用于前端",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -4907,9 +4907,9 @@
         "tags": [
           "Client - Server - Databases"
         ],
-        "summary": "List databases",
+        "summary": "列出数据库",
         "operationId": "get-list-databases",
-        "description": "Lists all databases on a server\n\n## Include parameters\n| Parameter | Description                         |\n|-----------|-------------------------------------|\n| password  | Includes the database user password |",
+        "description": "列出服务器上的所有数据库\n\n## 包含参数\n| 参数 | 描述                         |\n|-----------|-------------------------------------|\n| password  | 包含数据库用户的密码 |",
         "parameters": [
           {
             "name": "server",
@@ -4918,13 +4918,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -5024,9 +5024,9 @@
         "tags": [
           "Client - Server - Databases"
         ],
-        "summary": "Create database",
+        "summary": "创建数据库",
         "operationId": "post-create-database",
-        "description": "Creates a new database",
+        "description": "创建新的数据库",
         "parameters": [
           {
             "name": "server",
@@ -5035,7 +5035,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -5063,7 +5063,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -5164,9 +5164,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "List files",
+        "summary": "列出文件",
         "operationId": "get-list-files",
-        "description": "Lists all files of the server\n\n## Available parameters\n| Parameter | Description                         |\n|-----------|-------------------------------------|\n| directory | URL encoded path to list files from |",
+        "description": "列出服务器的所有文件\n\n## 可用参数\n| 参数 | 描述                         |\n|-----------|-------------------------------------|\n| directory | 用于列出文件的 URL 编码路径 |",
         "parameters": [
           {
             "name": "server",
@@ -5175,7 +5175,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -5189,7 +5189,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -5572,9 +5572,9 @@
         "tags": [
           "Client - Server - Startup"
         ],
-        "summary": "Update Variable",
+        "summary": "更新变量",
         "operationId": "put-update-variable",
-        "description": "Updates the specified variable",
+        "description": "更新指定变量",
         "parameters": [
           {
             "name": "server",
@@ -5583,7 +5583,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -5611,7 +5611,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -5676,9 +5676,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "List schedules",
+        "summary": "列出计划任务",
         "operationId": "get-list-schedules",
-        "description": "Lists all schedules added to the server",
+        "description": "列出添加到服务器的所有计划任务",
         "parameters": [
           {
             "name": "server",
@@ -5687,13 +5687,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -5886,9 +5886,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Create schedule",
+        "summary": "创建计划任务",
         "operationId": "post-create-schedule",
-        "description": "Creates a new schedule",
+        "description": "创建新的计划任务",
         "parameters": [
           {
             "name": "server",
@@ -5897,7 +5897,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -5910,27 +5910,27 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Friendly name for the schedule"
+                    "description": "计划任务的友好名称"
                   },
                   "is_active": {
                     "type": "boolean",
-                    "description": "Specifies whether the schedule is active"
+                    "description": "指定该计划任务是否启用"
                   },
                   "minute": {
                     "type": "string",
-                    "description": "Cron minute syntax"
+                    "description": "Cron 分钟语法"
                   },
                   "hour": {
                     "type": "string",
-                    "description": "Cron hour syntax"
+                    "description": "Cron 小时语法"
                   },
                   "day\\_of\\_week": {
                     "type": "string",
-                    "description": "Cron day-of-month syntax"
+                    "description": "Cron 月内日期语法"
                   },
                   "day\\_of\\_month": {
                     "type": "string",
-                    "description": "Cron day-of-month syntax"
+                    "description": "Cron 月内日期语法"
                   }
                 },
                 "required": [
@@ -5954,7 +5954,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6070,9 +6070,9 @@
         "tags": [
           "Client - Server - Network"
         ],
-        "summary": "List allocations",
+        "summary": "列出分配",
         "operationId": "get-list-allocations",
-        "description": "Retrieves the network information for the specified server",
+        "description": "获取指定服务器的网络信息",
         "parameters": [
           {
             "name": "server",
@@ -6081,13 +6081,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6175,9 +6175,9 @@
         "tags": [
           "Client - Server - Network"
         ],
-        "summary": "Assign allocation",
+        "summary": "指定分配",
         "operationId": "post-assign-allocation",
-        "description": "Automatically assigns a new allocation if auto-assign is enabled on the instance",
+        "description": "若实例启用了自动分配，则自动指派一个新的分配",
         "parameters": [
           {
             "name": "server",
@@ -6186,13 +6186,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6255,9 +6255,9 @@
         "tags": [
           "Client - Server - Network"
         ],
-        "summary": "Set allocation note",
+        "summary": "设置分配备注",
         "operationId": "post-set-allocation-note",
-        "description": "Sets a note for the allocation\n\n# Fields\n| Name  | Required? | Type   | Description         | Rules |\n|-------|-----------|--------|---------------------|-------|\n| notes | required  | string | Note for allocation |       |",
+        "description": "为分配设置备注\n\n# 字段\n| 名称 | 必填？ | 类型 | 描述 | 规则 |\n|-------|-----------|--------|---------------------|-------|\n| notes | required | string | 分配的备注 | |",
         "parameters": [
           {
             "name": "server",
@@ -6266,7 +6266,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -6276,7 +6276,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Allocation ID",
+            "description": "分配 ID",
             "example": 1
           }
         ],
@@ -6300,7 +6300,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6360,9 +6360,9 @@
         "tags": [
           "Client - Server - Network"
         ],
-        "summary": "Unassign allocation",
+        "summary": "取消分配",
         "operationId": "delete-unassign-allocation",
-        "description": "Deletes the specified non-primary allocation",
+        "description": "删除指定的非主分配",
         "parameters": [
           {
             "name": "server",
@@ -6371,7 +6371,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -6381,16 +6381,16 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Allocation ID",
+            "description": "分配 ID",
             "example": 1
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           },
           "400": {
-            "description": "Bad Request",
+            "description": "错误请求",
             "content": {
               "application/json": {
                 "schema": {
@@ -6440,9 +6440,9 @@
         "tags": [
           "Client - Server - Network"
         ],
-        "summary": "Set primary allocation",
+        "summary": "设置主分配",
         "operationId": "post-set-primary-allocation",
-        "description": "Sets the primary allocation",
+        "description": "设置主分配",
         "parameters": [
           {
             "name": "server",
@@ -6451,7 +6451,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -6461,13 +6461,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Allocation ID",
+            "description": "分配 ID",
             "example": 1
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6529,9 +6529,9 @@
         "tags": [
           "Client - Server - Users"
         ],
-        "summary": "List Users",
+        "summary": "列出用户",
         "operationId": "get-list-users",
-        "description": "Lists all users added to the server, along with details about them and their permissions",
+        "description": "列出添加到服务器的所有用户，以及他们的详细信息及权限",
         "parameters": [
           {
             "name": "server",
@@ -6540,13 +6540,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6726,9 +6726,9 @@
         "tags": [
           "Client - Server - Users"
         ],
-        "summary": "Create User",
+        "summary": "创建用户",
         "operationId": "post-create-user",
-        "description": "Adds a user to the server\n\n# Fields\n| Name        | Required? | Type   | Description                        | Rules |\n|-------------|-----------|--------|------------------------------------|-------|\n| email       | required  | string | Email address of the user          |       |\n| permissions | required  | object | Permissions that user is permitted |       |",
+        "description": "向服务器添加用户\n\n# 字段\n| 名称        | 是否必填 | 类型   | 描述                   | 规则 |\n|-------------|-----------|--------|-------------------------|-------|\n| email       | 必填      | 字符串 | 用户的电子邮箱地址      |       |\n| permissions | 必填      | 对象   | 允许该用户拥有的权限    |       |",
         "parameters": [
           {
             "name": "server",
@@ -6737,7 +6737,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -6771,7 +6771,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6843,9 +6843,9 @@
         "tags": [
           "Client - Server - Backups"
         ],
-        "summary": "List backups",
+        "summary": "列出备份",
         "operationId": "get-list-backups",
-        "description": "Retrieves a list of backups",
+        "description": "获取备份列表",
         "parameters": [
           {
             "name": "server",
@@ -6854,13 +6854,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -6991,9 +6991,9 @@
         "tags": [
           "Client - Server - Backups"
         ],
-        "summary": "Create backup",
+        "summary": "创建备份",
         "operationId": "post-create-backup",
-        "description": "Creates a new backup",
+        "description": "创建新的备份",
         "parameters": [
           {
             "name": "server",
@@ -7002,13 +7002,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -7076,9 +7076,9 @@
         "tags": [
           "Application - Users"
         ],
-        "summary": "List users",
+        "summary": "列出用户",
         "operationId": "get-list-users",
-        "description": "Retrieves all users\n\n## Available Include parameters\n| Parameter | Description                            |\n|-----------|----------------------------------------|\n| servers   | List of servers the user has access to |\n\n## Filters\n| Parameter   |\n|-------------|\n| email       |\n| uuid        |\n| username    |\n| external_id |\n\n## Sort by\n| Parameter   |\n|-------------|\n| id          |\n| uuid        |",
+        "description": "获取所有用户\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-----------|----------------------------------------|\n| servers | 该用户有权访问的服务器列表 |\n\n## 过滤\n| 参数 |\n|-------------|\n| email |\n| uuid |\n| username |\n| external_id |\n\n## 排序方式\n| 参数 |\n|-------------|\n| id |\n| uuid |",
         "responses": {
           "200": {
             "description": "// GET /api/application/users?filter%5Bemail%5D=dane%40daneeveritt.com\n{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"object\": \"user\",\n      \"attributes\": {\n        \"id\": 27,\n        \"external_id\": null,\n        \"uuid\": \"18528bb9-8f60-45e2-adc6-f72611559fd7\",\n        \"username\": \"hodor7wm\",\n        \"email\": \"hodor@example.com\",\n        \"first_name\": \"Server\",\n        \"last_name\": \"Subuser\",\n        \"language\": \"en\",\n        \"root_admin\": false,\n        \"2fa\": false,\n        \"created_at\": \"2020-08-19T03:23:35+00:00\",\n        \"updated_at\": \"2020-08-19T03:23:35+00:00\"\n      }\n    },\n    {\n      \"object\": \"user\",\n      \"attributes\": {\n        \"id\": 26,\n        \"external_id\": null,\n        \"uuid\": \"b83673f6-3387-4a37-97cd-dd3a4f508343\",\n        \"username\": \"testfz0\",\n        \"email\": \"test@example.com\",\n        \"first_name\": \"Server\",\n        \"last_name\": \"Subuser\",\n        \"language\": \"en\",\n        \"root_admin\": false,\n        \"2fa\": false,\n        \"created_at\": \"2020-08-19T03:15:51+00:00\",\n        \"updated_at\": \"2020-08-19T03:15:51+00:00\"\n      }\n    }\n  ],\n  \"meta\": {\n    \"pagination\": {\n      \"total\": 2,\n      \"count\": 2,\n      \"per_page\": 100,\n      \"current_page\": 1,\n      \"total_pages\": 1,\n      \"links\": {}\n    }\n  }\n}"
@@ -7094,9 +7094,9 @@
         "tags": [
           "Application - Users"
         ],
-        "summary": "Create user",
+        "summary": "创建用户",
         "operationId": "post-create-user",
-        "description": "Creates a new user",
+        "description": "创建新的用户",
         "requestBody": {
           "required": true,
           "content": {
@@ -7129,7 +7129,7 @@
         },
         "responses": {
           "201": {
-            "description": "Created",
+            "description": "已创建",
             "content": {
               "application/json": {
                 "schema": {
@@ -7226,12 +7226,12 @@
         "tags": [
           "Application - Nodes"
         ],
-        "summary": "List nodes",
+        "summary": "列出节点",
         "operationId": "get-list-nodes",
-        "description": "Retrieves a list of nodes\n\n## Available include parameters\n| Parameter   | Description                                            |\n|-------------|--------------------------------------------------------|\n| allocations | List of allocations added to the node                  |\n| location    | Information about the location the node is assigned to |\n| servers     | List of servers on the node                            |",
+        "description": "获取节点列表\n\n## 可用的包含参数\n| 参数   | 描述                                            |\n|-------------|--------------------------------------------------------|\n| allocations | 添加到节点的分配列表 |\n| location    | 节点所属位置的信息 |\n| servers     | 节点上的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -7426,9 +7426,9 @@
         "tags": [
           "Application - Nodes"
         ],
-        "summary": "Create node",
+        "summary": "创建节点",
         "operationId": "post-create-node",
-        "description": "Creates a new node",
+        "description": "创建新的节点",
         "requestBody": {
           "required": true,
           "content": {
@@ -7489,7 +7489,7 @@
         },
         "responses": {
           "201": {
-            "description": "Created",
+            "description": "已创建",
             "content": {
               "application/json": {
                 "schema": {
@@ -7633,12 +7633,12 @@
         "tags": [
           "Application - Locations"
         ],
-        "summary": "List locations",
+        "summary": "列出位置",
         "operationId": "get-list-locations",
-        "description": "Retrieves all locations\n\n# Available include parameters\n| Parameter | Description                            |\n|-----------|----------------------------------------|\n| nodes     | List of nodes assigned to the location |\n| servers   | List of servers in the location        |",
+        "description": "获取所有位置\n\n# 可用的 include 参数\n| 参数 | 描述 |\n|-----------|----------------------------------------|\n| nodes | 分配给该位置的节点列表 |\n| servers | 该位置中的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -7748,9 +7748,9 @@
         "tags": [
           "Application - Locations"
         ],
-        "summary": "Create location",
+        "summary": "创建位置",
         "operationId": "post-create-location",
-        "description": "Creates a new location",
+        "description": "创建新的位置",
         "requestBody": {
           "required": true,
           "content": {
@@ -7760,11 +7760,11 @@
                 "properties": {
                   "short": {
                     "type": "string",
-                    "description": "Location identifier"
+                    "description": "位置标识符"
                   },
                   "long": {
                     "type": "string",
-                    "description": "Location description"
+                    "description": "位置描述"
                   }
                 },
                 "required": [
@@ -7780,7 +7780,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -7848,12 +7848,12 @@
         "tags": [
           "Application - Locations"
         ],
-        "summary": "Location details",
+        "summary": "位置详情",
         "operationId": "get-location-details",
-        "description": "Retrieves the specified location\n\n# Available include parameters\n| Parameter | Description                            |\n|-----------|----------------------------------------|\n| nodes     | List of nodes assigned to the location |\n| servers   | List of servers in the location        |",
+        "description": "获取指定位置\n\n# 可用的 include 参数\n| 参数 | 描述 |\n|-----------|----------------------------------------|\n| nodes | 分配给该位置的节点列表 |\n| servers | 该位置中的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -7911,7 +7911,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Location ID",
+            "description": "位置 ID",
             "example": 1
           }
         ]
@@ -7920,9 +7920,9 @@
         "tags": [
           "Application - Locations"
         ],
-        "summary": "Update location",
+        "summary": "更新位置",
         "operationId": "patch-update-location",
-        "description": "Updates the specified location",
+        "description": "更新指定位置",
         "requestBody": {
           "required": true,
           "content": {
@@ -7947,7 +7947,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -8005,7 +8005,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Location ID",
+            "description": "位置 ID",
             "example": 1
           }
         ]
@@ -8014,12 +8014,12 @@
         "tags": [
           "Application - Locations"
         ],
-        "summary": "Delete location",
+        "summary": "删除位置",
         "operationId": "delete-delete-location",
-        "description": "Deletes the specified location",
+        "description": "删除指定的位置",
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -8035,7 +8035,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Location ID",
+            "description": "位置 ID",
             "example": 1
           }
         ]
@@ -8046,12 +8046,12 @@
         "tags": [
           "Application - Nodes"
         ],
-        "summary": "Node details",
+        "summary": "节点详情",
         "operationId": "get-node-details",
-        "description": "Retrieves the specified node\n\n## Available include parameters\n| Parameter   | Description                                            |\n|-------------|--------------------------------------------------------|\n| allocations | List of allocations added to the node                  |\n| location    | Information about the location the node is assigned to |\n| servers     | List of servers on the node                            |",
+        "description": "获取指定节点\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-------------|--------------------------------------------------------|\n| allocations | 添加到该节点的分配列表 |\n| location | 该节点所分配到的位置的信息 |\n| servers | 该节点上的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -8169,7 +8169,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Node ID",
+            "description": "节点 ID",
             "example": 1
           }
         ]
@@ -8178,9 +8178,9 @@
         "tags": [
           "Application - Nodes"
         ],
-        "summary": "Update node",
+        "summary": "更新节点",
         "operationId": "patch-update-node",
-        "description": "Updates the node details",
+        "description": "更新节点详情",
         "requestBody": {
           "required": true,
           "content": {
@@ -8253,7 +8253,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -8391,7 +8391,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Node ID",
+            "description": "节点 ID",
             "example": 1
           }
         ]
@@ -8400,12 +8400,12 @@
         "tags": [
           "Application - Nodes"
         ],
-        "summary": "Delete node",
+        "summary": "删除节点",
         "operationId": "delete-delete-node",
-        "description": "Deletes the specified node",
+        "description": "删除指定的节点",
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -8421,7 +8421,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Node ID",
+            "description": "节点 ID",
             "example": 1
           }
         ]
@@ -8432,12 +8432,12 @@
         "tags": [
           "Application - Nodes"
         ],
-        "summary": "Node configuration",
+        "summary": "节点配置",
         "operationId": "get-node-configuration",
-        "description": "Displays the Wings configuration",
+        "description": "显示 Wings 配置",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -8544,7 +8544,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Node ID",
+            "description": "节点 ID",
             "example": 1
           }
         ]
@@ -8555,12 +8555,12 @@
         "tags": [
           "Application - Users"
         ],
-        "summary": "User details",
+        "summary": "用户详情",
         "operationId": "get-user-details",
-        "description": "Retrieves the specified user\n\n## Available include parameters\n| Parameter | Description                            |\n|-----------|----------------------------------------|\n| servers   | List of servers the user has access to |",
+        "description": "获取指定用户\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-----------|----------------------------------------|\n| servers | 该用户有权访问的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -8646,7 +8646,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "User ID",
+            "description": "用户 ID",
             "example": 1
           }
         ]
@@ -8655,9 +8655,9 @@
         "tags": [
           "Application - Users"
         ],
-        "summary": "Update user",
+        "summary": "更新用户",
         "operationId": "patch-update-user",
-        "description": "Updates the user information",
+        "description": "更新用户信息",
         "requestBody": {
           "required": true,
           "content": {
@@ -8698,7 +8698,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -8785,7 +8785,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "User ID",
+            "description": "用户 ID",
             "example": 1
           }
         ]
@@ -8794,12 +8794,12 @@
         "tags": [
           "Application - Users"
         ],
-        "summary": "Delete user",
+        "summary": "删除用户",
         "operationId": "delete-delete-user",
-        "description": "Deletes the specified user",
+        "description": "删除指定的用户",
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -8815,7 +8815,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "User ID",
+            "description": "用户 ID",
             "example": 1
           }
         ]
@@ -8826,12 +8826,12 @@
         "tags": [
           "Application - Users"
         ],
-        "summary": "User details",
+        "summary": "用户详情",
         "operationId": "get-user-details",
-        "description": "Retrieves the specified user by its external ID\n\n## Available include parameters\n| Parameter | Description                            |\n|-----------|----------------------------------------|\n| servers   | List of servers the user has access to |",
+        "description": "通过外部 ID 获取指定用户\n\n## 可用的 include 参数\n| 参数 | 描述 |\n|-----------|----------------------------------------|\n| servers | 该用户有权访问的服务器列表 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -8917,7 +8917,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "External identifier",
+            "description": "外部标识符",
             "example": "RemoteId1"
           }
         ]
@@ -8928,12 +8928,12 @@
         "tags": [
           "Application - Nodes - Allocations"
         ],
-        "summary": "List allocations",
+        "summary": "列出分配",
         "operationId": "get-list-allocations",
-        "description": "Lists allocations added to the node\n\n## Available include parameters\n| Parameter | Description                                            |\n|-----------|--------------------------------------------------------|\n| node      | Information about the node the allocation belongs to   |\n| server    | Information about the server the allocation belongs to |",
+        "description": "列出添加到节点的分配\n\n## 可用的包含参数\n| 参数 | 描述                                            |\n|-----------|--------------------------------------------------------|\n| node      | 分配所属节点的信息   |\n| server    | 分配所属服务器的信息 |",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -9228,7 +9228,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Node ID",
+            "description": "节点 ID",
             "example": 1
           }
         ]
@@ -9237,9 +9237,9 @@
         "tags": [
           "Application - Nodes - Allocations"
         ],
-        "summary": "Create allocations",
+        "summary": "创建分配",
         "operationId": "post-create-allocations",
-        "description": "Adds an allocation to the node",
+        "description": "向节点添加分配",
         "requestBody": {
           "required": true,
           "content": {
@@ -9249,11 +9249,11 @@
                 "properties": {
                   "ip": {
                     "type": "string",
-                    "description": "IP address for the allocations"
+                    "description": "分配的 IP 地址"
                   },
                   "ports": {
                     "type": "object",
-                    "description": "Object containing the ports to add"
+                    "description": "包含要添加的端口的对象"
                   }
                 },
                 "required": [
@@ -9272,7 +9272,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -9288,7 +9288,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Node ID",
+            "description": "节点 ID",
             "example": 1
           }
         ]
@@ -9299,9 +9299,9 @@
         "tags": [
           "Client - Server - Settings"
         ],
-        "summary": "Rename server",
+        "summary": "重命名服务器",
         "operationId": "post-rename-server",
-        "description": "Renames the server\n\n# Fields\n| Name | Required? | Type   | Description             | Rules |\n|------|-----------|--------|-------------------------|-------|\n| name | required  | string | New name for the server |       |",
+        "description": "重命名服务器\n\n# 字段\n| 名称 | 是否必填 | 类型   | 描述             | 规则 |\n|------|-----------|--------|-------------------------|-------|\n| name | 必填 | 字符串 | 服务器的新名称 |       |",
         "parameters": [
           {
             "name": "server",
@@ -9310,7 +9310,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -9334,7 +9334,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -9349,9 +9349,9 @@
         "tags": [
           "Client - Server - Settings"
         ],
-        "summary": "Reinstall server",
+        "summary": "重装服务器",
         "operationId": "post-reinstall-server",
-        "description": "Renames the server",
+        "description": "重命名服务器",
         "parameters": [
           {
             "name": "server",
@@ -9360,13 +9360,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -9381,12 +9381,12 @@
         "tags": [
           "Application - Nodes - Allocations"
         ],
-        "summary": "Delete allocation",
+        "summary": "删除分配",
         "operationId": "delete-delete-allocation",
-        "description": "Deletes the specified allocation",
+        "description": "删除指定的分配",
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -9402,7 +9402,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Node ID",
+            "description": "节点 ID",
             "example": 1
           },
           {
@@ -9412,7 +9412,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Allocation ID",
+            "description": "分配 ID",
             "example": 1
           }
         ]
@@ -9423,9 +9423,9 @@
         "tags": [
           "Client - Server - Backups"
         ],
-        "summary": "Backup details",
+        "summary": "备份详情",
         "operationId": "get-backup-details",
-        "description": "Retrieves information about the specified backup",
+        "description": "获取指定备份的信息",
         "parameters": [
           {
             "name": "server",
@@ -9434,7 +9434,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -9444,13 +9444,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Backup UUID",
+            "description": "备份 UUID",
             "example": "904df120-a66f-4375-a4ae-40eedbeae630"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -9514,9 +9514,9 @@
         "tags": [
           "Client - Server - Backups"
         ],
-        "summary": "Delete backup",
+        "summary": "删除备份",
         "operationId": "delete-delete-backup",
-        "description": "Deletes the specified backup",
+        "description": "删除指定的备份",
         "parameters": [
           {
             "name": "server",
@@ -9525,7 +9525,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -9535,13 +9535,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Backup UUID",
+            "description": "备份 UUID",
             "example": "904df120-a66f-4375-a4ae-40eedbeae630"
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -9556,9 +9556,9 @@
         "tags": [
           "Client - Server - Backups"
         ],
-        "summary": "Download backup",
+        "summary": "下载备份",
         "operationId": "get-download-backup",
-        "description": "Generates a download link for a backup",
+        "description": "生成备份的下载链接",
         "parameters": [
           {
             "name": "server",
@@ -9567,7 +9567,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -9577,13 +9577,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Backup UUID",
+            "description": "备份 UUID",
             "example": "904df120-a66f-4375-a4ae-40eedbeae630"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -9624,9 +9624,9 @@
         "tags": [
           "Client - Server - Users"
         ],
-        "summary": "User details",
+        "summary": "用户详情",
         "operationId": "get-user-details",
-        "description": "Retrieves information about a specific user",
+        "description": "获取特定用户的信息",
         "parameters": [
           {
             "name": "server",
@@ -9635,7 +9635,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -9645,13 +9645,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Subuser UUID",
+            "description": "子用户 UUID",
             "example": "60a7aec3-e17d-4aa9-abb3-56d944d204b4"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -9721,9 +9721,9 @@
         "tags": [
           "Client - Server - Users"
         ],
-        "summary": "Update user",
+        "summary": "更新用户",
         "operationId": "post-update-user",
-        "description": "Updates the specified user\n\n# Fields\n| Name        | Required? | Type   | Description                        | Rules |\n|-------------|-----------|--------|------------------------------------|-------|\n| permissions | required  | object | Permissions that user is permitted |       |",
+        "description": "更新指定用户\n\n# 字段\n| 名称 | 必填？ | 类型 | 描述 | 规则 |\n|-------------|-----------|--------|------------------------------------|-------|\n| permissions | required | object | 允许该用户拥有的权限 | |",
         "parameters": [
           {
             "name": "server",
@@ -9732,7 +9732,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -9742,7 +9742,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Subuser UUID",
+            "description": "子用户 UUID",
             "example": "60a7aec3-e17d-4aa9-abb3-56d944d204b4"
           }
         ],
@@ -9772,7 +9772,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -9842,9 +9842,9 @@
         "tags": [
           "Client - Server - Users"
         ],
-        "summary": "Delete user",
+        "summary": "删除用户",
         "operationId": "delete-delete-user",
-        "description": "Removes the specified user from the server",
+        "description": "从服务器中删除指定的用户",
         "parameters": [
           {
             "name": "server",
@@ -9853,7 +9853,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -9863,13 +9863,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Subuser UUID",
+            "description": "子用户 UUID",
             "example": "60a7aec3-e17d-4aa9-abb3-56d944d204b4"
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -9884,9 +9884,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Schedule details",
+        "summary": "计划任务详情",
         "operationId": "get-schedule-details",
-        "description": "Retrieves specific schedule",
+        "description": "获取特定计划任务",
         "parameters": [
           {
             "name": "server",
@@ -9895,7 +9895,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -9905,13 +9905,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Schedule ID",
+            "description": "计划任务 ID",
             "example": 1
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -10088,9 +10088,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Update schedule",
+        "summary": "更新计划任务",
         "operationId": "post-update-schedule",
-        "description": "Updates the specified schedule",
+        "description": "更新指定计划任务",
         "parameters": [
           {
             "name": "server",
@@ -10099,7 +10099,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10109,7 +10109,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Schedule ID",
+            "description": "计划任务 ID",
             "example": 1
           }
         ],
@@ -10122,27 +10122,27 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Friendly name for the schedule"
+                    "description": "计划任务的友好名称"
                   },
                   "is_active": {
                     "type": "boolean",
-                    "description": "Specifies whether the schedule is active"
+                    "description": "指定该计划任务是否启用"
                   },
                   "minute": {
                     "type": "string",
-                    "description": "Cron minute syntax"
+                    "description": "Cron 分钟语法"
                   },
                   "hour": {
                     "type": "string",
-                    "description": "Cron hour syntax"
+                    "description": "Cron 小时语法"
                   },
                   "day_of_week": {
                     "type": "string",
-                    "description": "Cron day-of-month syntax"
+                    "description": "Cron 月内日期语法"
                   },
                   "day_of_month": {
                     "type": "string",
-                    "description": "Cron day-of-month syntax"
+                    "description": "Cron 月内日期语法"
                   }
                 },
                 "required": [
@@ -10165,7 +10165,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -10279,9 +10279,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Delete schedule",
+        "summary": "删除计划任务",
         "operationId": "delete-delete-schedule",
-        "description": "Deletes the specified schedule",
+        "description": "删除指定的计划任务",
         "parameters": [
           {
             "name": "server",
@@ -10290,7 +10290,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10300,13 +10300,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Schedule ID",
+            "description": "计划任务 ID",
             "example": 1
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -10321,9 +10321,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Create task",
+        "summary": "创建任务",
         "operationId": "post-create-task",
-        "description": "Creates a new task on the specified schedule",
+        "description": "在指定的计划任务上创建新的任务",
         "parameters": [
           {
             "name": "server",
@@ -10332,7 +10332,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10342,7 +10342,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Schedule ID",
+            "description": "计划任务 ID",
             "example": 1
           }
         ],
@@ -10355,15 +10355,15 @@
                 "properties": {
                   "action": {
                     "type": "string",
-                    "description": "Type of action to use"
+                    "description": "要使用的操作类型"
                   },
                   "payload": {
                     "type": "string",
-                    "description": "Payload to send"
+                    "description": "要发送的载荷"
                   },
                   "time_offset": {
                     "type": "string",
-                    "description": "Offset in seconds"
+                    "description": "偏移量（秒）"
                   }
                 },
                 "required": [
@@ -10382,7 +10382,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -10451,9 +10451,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Update task",
+        "summary": "更新任务",
         "operationId": "post-update-task",
-        "description": "Updates the specified task",
+        "description": "更新指定任务",
         "parameters": [
           {
             "name": "server",
@@ -10462,7 +10462,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10472,7 +10472,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Schedule ID",
+            "description": "计划任务 ID",
             "example": 1
           },
           {
@@ -10482,7 +10482,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Task ID",
+            "description": "任务 ID",
             "example": 1
           }
         ],
@@ -10495,15 +10495,15 @@
                 "properties": {
                   "action": {
                     "type": "string",
-                    "description": "Type of action to use"
+                    "description": "要使用的操作类型"
                   },
                   "payload": {
                     "type": "string",
-                    "description": "Payload to send"
+                    "description": "要发送的载荷"
                   },
                   "time_offset": {
                     "type": "string",
-                    "description": "Offset in seconds"
+                    "description": "偏移量（秒）"
                   }
                 },
                 "required": [
@@ -10522,7 +10522,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -10589,9 +10589,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Delete  task",
+        "summary": "删除任务",
         "operationId": "delete-delete-task",
-        "description": "Deletes the specified task",
+        "description": "删除指定的任务",
         "parameters": [
           {
             "name": "server",
@@ -10600,7 +10600,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10610,7 +10610,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Schedule ID",
+            "description": "计划任务 ID",
             "example": 1
           },
           {
@@ -10620,13 +10620,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Task ID",
+            "description": "任务 ID",
             "example": 1
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -10641,9 +10641,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Get file contents",
+        "summary": "获取文件内容",
         "operationId": "get-get-file-contents",
-        "description": "Displays the contents of the specified file\n\n## Available parameters\n| Parameter | Description                          |\n|-----------|--------------------------------------|\n| file      | URL encoded path to the desired file |",
+        "description": "显示指定文件的内容\n\n## 可用参数\n| 参数 | 描述                                 |\n|-----------|--------------------------------------|\n| file      | 目标文件的 URL 编码路径              |",
         "parameters": [
           {
             "name": "server",
@@ -10652,7 +10652,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10681,9 +10681,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Download file",
+        "summary": "下载文件",
         "operationId": "get-download-file",
-        "description": "Generates a one-time link to download the specified file\n\n## Available parameters\n| Parameter | Description                  |\n|-----------|------------------------------|\n| file      | URL encoded path to the desired file |",
+        "description": "生成用于下载指定文件的一次性链接\n\n## 可用参数\n| 参数 | 描述                  |\n|-----------|------------------------------|\n| file      | 目标文件的 URL 编码路径 |",
         "parameters": [
           {
             "name": "server",
@@ -10692,7 +10692,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10706,7 +10706,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -10747,9 +10747,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Rename file",
+        "summary": "重命名文件",
         "operationId": "put-rename-file",
-        "description": "Renames the specified file(s) or folder(s)",
+        "description": "重命名指定的文件或文件夹",
         "parameters": [
           {
             "name": "server",
@@ -10758,7 +10758,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -10802,7 +10802,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -10817,9 +10817,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Copy file",
+        "summary": "复制文件",
         "operationId": "post-copy-file",
-        "description": "Copies the specified file",
+        "description": "复制指定的文件",
         "parameters": [
           {
             "name": "server",
@@ -10828,7 +10828,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -10852,7 +10852,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -10867,9 +10867,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Write file",
+        "summary": "写入文件",
         "operationId": "post-write-file",
-        "description": "Writes data to the specified file\n\n## Available parameters\n| Parameter | Description                          |\n|-----------|--------------------------------------|\n| file      | URL encoded path to the desired file |",
+        "description": "将数据写入指定文件\n\n## 可用的参数\n| 参数 | 描述 |\n|-----------|--------------------------------------|\n| file | 目标文件的 URL 编码路径 |",
         "parameters": [
           {
             "name": "server",
@@ -10878,7 +10878,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -10892,7 +10892,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -10907,9 +10907,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Compress file",
+        "summary": "压缩文件",
         "operationId": "post-compress-file",
-        "description": "Compresses the specified file",
+        "description": "压缩指定的文件",
         "parameters": [
           {
             "name": "server",
@@ -10918,7 +10918,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -10951,7 +10951,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -11024,9 +11024,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Decompress file",
+        "summary": "解压文件",
         "operationId": "post-decompress-file",
-        "description": "Decompresses the selected file",
+        "description": "解压选中的文件",
         "parameters": [
           {
             "name": "server",
@@ -11035,7 +11035,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -11063,7 +11063,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -11078,9 +11078,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Delete file",
+        "summary": "删除文件",
         "operationId": "post-delete-file",
-        "description": "Deletes the specified file(s) or folder(s)",
+        "description": "删除指定的文件或文件夹",
         "parameters": [
           {
             "name": "server",
@@ -11089,7 +11089,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -11122,7 +11122,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -11137,9 +11137,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Create folder",
+        "summary": "创建文件夹",
         "operationId": "post-create-folder",
-        "description": "Creates the specified folder in the specified directory",
+        "description": "在指定的目录中创建指定的文件夹",
         "parameters": [
           {
             "name": "server",
@@ -11148,7 +11148,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -11176,7 +11176,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -11191,9 +11191,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Upload file",
+        "summary": "上传文件",
         "operationId": "get-upload-file",
-        "description": "Returns a signed URL used to upload files to the server using POST",
+        "description": "返回一个签名 URL，用于通过 POST 向服务器上传文件",
         "parameters": [
           {
             "name": "server",
@@ -11202,13 +11202,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -11249,9 +11249,9 @@
         "tags": [
           "Client - Server - Databases"
         ],
-        "summary": "Rotate password",
+        "summary": "轮换密码",
         "operationId": "post-rotate-password",
-        "description": "Changes the password of a specified database",
+        "description": "更改指定数据库的密码",
         "parameters": [
           {
             "name": "server",
@@ -11260,7 +11260,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -11270,13 +11270,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Database ID",
+            "description": "数据库 ID",
             "example": 1
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -11377,9 +11377,9 @@
         "tags": [
           "Client - Server - Databases"
         ],
-        "summary": "Delete database",
+        "summary": "删除数据库",
         "operationId": "delete-delete-database",
-        "description": "Deletes the specified database",
+        "description": "删除指定的数据库",
         "parameters": [
           {
             "name": "server",
@@ -11388,7 +11388,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -11398,13 +11398,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Database ID",
+            "description": "数据库 ID",
             "example": 1
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -11419,12 +11419,12 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Account details",
+        "summary": "账户详情",
         "operationId": "get-account-details",
-        "description": "Retrieves information about the account",
+        "description": "获取账户的信息",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -11489,12 +11489,12 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "2FA details",
+        "summary": "2FA 详情",
         "operationId": "get-2fa-details",
-        "description": "Generates a TOTP QR code image to allow the setup of 2FA",
+        "description": "生成 TOTP 二维码图片以允许设置 2FA",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -11529,9 +11529,9 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Enable 2FA",
+        "summary": "启用 2FA",
         "operationId": "post-enable-2fa",
-        "description": "Enables TOTP 2FA using the QR code generated by the GET request\n\nUses code generated from `GET /account/two-factor`",
+        "description": "使用 GET 请求生成的二维码启用 TOTP 2FA\n\n使用由 `GET /account/two-factor` 生成的代码",
         "requestBody": {
           "required": true,
           "content": {
@@ -11541,7 +11541,7 @@
                 "properties": {
                   "code": {
                     "type": "string",
-                    "description": "TOTP Code"
+                    "description": "TOTP 验证码"
                   }
                 },
                 "required": [
@@ -11556,7 +11556,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -11599,7 +11599,7 @@
             }
           },
           "400": {
-            "description": "Bad Request",
+            "description": "错误请求",
             "content": {
               "application/json": {
                 "schema": {
@@ -11649,9 +11649,9 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Update email",
+        "summary": "更新邮箱",
         "operationId": "put-update-email",
-        "description": "Updates the email address of the account",
+        "description": "更新账户的邮箱地址",
         "requestBody": {
           "required": true,
           "content": {
@@ -11661,11 +11661,11 @@
                 "properties": {
                   "email": {
                     "type": "string",
-                    "description": "New email"
+                    "description": "新邮箱"
                   },
                   "password": {
                     "type": "string",
-                    "description": "Existing password"
+                    "description": "现有密码"
                   }
                 },
                 "required": [
@@ -11682,7 +11682,7 @@
         },
         "responses": {
           "201": {
-            "description": "Successful"
+            "description": "成功"
           },
           "400": {
             "description": "// Invalid password\n{\n  \"errors\": [\n    {\n      \"code\": \"InvalidPasswordProvidedException\",\n      \"status\": \"400\",\n      \"detail\": \"The password provided was invalid for this account.\"\n    }\n  ]\n}"
@@ -11700,9 +11700,9 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Update password",
+        "summary": "更新密码",
         "operationId": "put-update-password",
-        "description": "Updates the password of the account",
+        "description": "更新账户的密码",
         "requestBody": {
           "required": true,
           "content": {
@@ -11712,15 +11712,15 @@
                 "properties": {
                   "current_password": {
                     "type": "string",
-                    "description": "Existing password"
+                    "description": "现有密码"
                   },
                   "password": {
                     "type": "string",
-                    "description": "New password"
+                    "description": "新密码"
                   },
                   "password_confirmation": {
                     "type": "string",
-                    "description": "Confirm new password"
+                    "description": "确认新密码"
                   }
                 },
                 "required": [
@@ -11739,7 +11739,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -11754,12 +11754,12 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "List API keys",
+        "summary": "列出 API 密钥",
         "operationId": "get-list-api-keys",
-        "description": "Retries a list of API keys",
+        "description": "重试 API 密钥列表",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -11831,9 +11831,9 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Create API key",
+        "summary": "创建 API 密钥",
         "operationId": "post-create-api-key",
-        "description": "Generates a new API key",
+        "description": "生成新的 API 密钥",
         "requestBody": {
           "required": true,
           "content": {
@@ -11843,7 +11843,7 @@
                 "properties": {
                   "description": {
                     "type": "string",
-                    "description": "Note for the API key"
+                    "description": "API 密钥的备注"
                   }
                 },
                 "required": [
@@ -11862,7 +11862,7 @@
         },
         "responses": {
           "201": {
-            "description": "Created",
+            "description": "已创建",
             "content": {
               "application/json": {
                 "schema": {
@@ -11937,12 +11937,12 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Delete API key",
+        "summary": "删除 API 密钥",
         "operationId": "delete-delete-api-key",
-        "description": "Deletes the specified API key",
+        "description": "删除指定的 API 密钥",
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           },
           "404": {
             "description": "// Non existing API key\n{\n  \"errors\": [\n    {\n      \"code\": \"NotFoundHttpException\",\n      \"status\": \"404\",\n      \"detail\": \"An error was encountered while processing this request.\"\n    }\n  ]\n}"
@@ -11961,7 +11961,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "API key identifier",
+            "description": "API 密钥标识符",
             "example": "NWKMYMT2Mrav0Iq2"
           }
         ]
@@ -11972,12 +11972,12 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "List SSH keys",
+        "summary": "列出 SSH 密钥",
         "operationId": "get-list-ssh-keys",
-        "description": "Returns all SSH keys on the authenticated user's account",
+        "description": "返回已认证用户账户上的所有 SSH 密钥",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -12044,9 +12044,9 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Create SSH key",
+        "summary": "创建 SSH 密钥",
         "operationId": "post-create-ssh-key",
-        "description": "Adds an SSH key to the user's account. Used for SFTP authentication. Requires a 2048+ bit RSA key or an ECDSA/Ed25519 key.",
+        "description": "向用户的账户添加 SSH 密钥。用于 SFTP 身份验证。需要 2048 位及以上 RSA 密钥或 ECDSA/Ed25519 密钥。",
         "requestBody": {
           "required": true,
           "content": {
@@ -12075,7 +12075,7 @@
         },
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -12128,9 +12128,9 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Remove SSH key",
+        "summary": "删除 SSH 密钥",
         "operationId": "post-remove-ssh-key",
-        "description": "Removes an SSH key from the user's account by its fingerprint",
+        "description": "按指纹从用户账户中删除 SSH 密钥",
         "requestBody": {
           "required": true,
           "content": {
@@ -12140,7 +12140,7 @@
                 "properties": {
                   "fingerprint": {
                     "type": "string",
-                    "description": "The fingerprint of the SSH key to remove"
+                    "description": "要移除的 SSH 密钥的指纹"
                   }
                 },
                 "required": [
@@ -12155,7 +12155,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -12170,12 +12170,12 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Account activity",
+        "summary": "账户活动",
         "operationId": "get-account-activity",
-        "description": "Returns the activity log for the authenticated user's account",
+        "description": "返回已认证用户账户的活动日志",
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -12269,9 +12269,9 @@
         "tags": [
           "Client - Server"
         ],
-        "summary": "Server activity",
+        "summary": "服务器活动",
         "operationId": "get-server-activity",
-        "description": "Returns the activity log for the specified server",
+        "description": "返回指定服务器的活动日志",
         "parameters": [
           {
             "name": "server",
@@ -12280,13 +12280,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -12377,9 +12377,9 @@
         "tags": [
           "Client - Server - Backups"
         ],
-        "summary": "Toggle backup lock",
+        "summary": "切换备份锁定",
         "operationId": "post-toggle-backup-lock",
-        "description": "Toggles the locked status of a backup. A locked backup cannot be deleted by the automatic backup rotation.",
+        "description": "切换备份的锁定状态。已锁定的备份无法被自动备份轮换删除。",
         "parameters": [
           {
             "name": "server",
@@ -12388,7 +12388,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -12398,13 +12398,13 @@
             "schema": {
               "type": "string"
             },
-            "description": "Backup UUID",
+            "description": "备份 UUID",
             "example": "904df120-a66f-4375-a4ae-40eedbeae630"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -12481,9 +12481,9 @@
         "tags": [
           "Client - Server - Backups"
         ],
-        "summary": "Restore backup",
+        "summary": "恢复备份",
         "operationId": "post-restore-backup",
-        "description": "Restores a backup to the server. Existing files will be overwritten. Returns 400 if the backup has not completed, or if the server is currently installing, transferring, or restoring a different backup.",
+        "description": "将备份恢复到服务器。现有文件将被覆盖。如果备份尚未完成，或服务器当前正在安装、传输或恢复其他备份，则返回 400。",
         "parameters": [
           {
             "name": "server",
@@ -12492,7 +12492,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -12502,7 +12502,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Backup UUID",
+            "description": "备份 UUID",
             "example": "904df120-a66f-4375-a4ae-40eedbeae630"
           }
         ],
@@ -12515,7 +12515,7 @@
                 "properties": {
                   "truncate": {
                     "type": "boolean",
-                    "description": "Whether to delete all files before restoring the backup"
+                    "description": "是否在恢复备份前删除所有文件"
                   }
                 },
                 "required": [
@@ -12530,7 +12530,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -12545,9 +12545,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Change file permissions",
+        "summary": "修改文件权限",
         "operationId": "post-chmod-file",
-        "description": "Updates file permissions for one or more files in the given directory",
+        "description": "更新给定目录中一个或多个文件的文件权限",
         "parameters": [
           {
             "name": "server",
@@ -12556,7 +12556,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -12569,7 +12569,7 @@
                 "properties": {
                   "root": {
                     "type": "string",
-                    "description": "Base directory of the files"
+                    "description": "文件的基础目录"
                   },
                   "files": {
                     "type": "array",
@@ -12608,7 +12608,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -12623,9 +12623,9 @@
         "tags": [
           "Client - Server - File Manager"
         ],
-        "summary": "Pull remote file",
+        "summary": "拉取远程文件",
         "operationId": "post-pull-file",
-        "description": "Downloads a file from an external URL to the server",
+        "description": "从外部 URL 下载文件到服务器",
         "parameters": [
           {
             "name": "server",
@@ -12634,7 +12634,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -12650,19 +12650,19 @@
                   },
                   "directory": {
                     "type": "string",
-                    "description": "Directory to save the file in"
+                    "description": "保存文件的目标目录"
                   },
                   "filename": {
                     "type": "string",
-                    "description": "Override the filename"
+                    "description": "覆盖文件名"
                   },
                   "use_header": {
                     "type": "string",
-                    "description": "Use the filename from the response headers"
+                    "description": "使用响应头中的文件名"
                   },
                   "foreground": {
                     "type": "boolean",
-                    "description": "Whether to download in the foreground"
+                    "description": "是否在前台下载"
                   }
                 },
                 "required": [
@@ -12679,7 +12679,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -12694,9 +12694,9 @@
         "tags": [
           "Client - Server - Schedules"
         ],
-        "summary": "Execute schedule",
+        "summary": "执行计划任务",
         "operationId": "post-execute-schedule",
-        "description": "Triggers a schedule to run now, regardless of its cron timing",
+        "description": "立即触发计划任务运行，无论其 cron 定时如何",
         "parameters": [
           {
             "name": "server",
@@ -12705,7 +12705,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           },
           {
@@ -12715,13 +12715,13 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Schedule ID",
+            "description": "计划任务 ID",
             "example": 1
           }
         ],
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -12736,9 +12736,9 @@
         "tags": [
           "Client - Server - Settings"
         ],
-        "summary": "Update Docker image",
+        "summary": "更新 Docker 镜像",
         "operationId": "put-update-docker-image",
-        "description": "Changes the Docker image the server runs with. The image must be one of the images allowed by the server's egg. Returns 400 if the image was manually set by an admin.",
+        "description": "更改服务器运行所用的 Docker 镜像。该镜像必须是服务器的 egg 所允许的镜像之一。如果镜像由管理员手动设置，则返回 400。",
         "parameters": [
           {
             "name": "server",
@@ -12747,7 +12747,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Server identifier (short 8-character ID)",
+            "description": "服务器标识符（8 字符的短 ID）",
             "example": "1a7ce997"
           }
         ],
@@ -12774,7 +12774,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -12789,9 +12789,9 @@
         "tags": [
           "Client - Account"
         ],
-        "summary": "Disable 2FA",
+        "summary": "禁用 2FA",
         "operationId": "post-disable-2fa",
-        "description": "Disables two-factor authentication on the account",
+        "description": "禁用账户的双因素认证",
         "requestBody": {
           "required": true,
           "content": {
@@ -12801,7 +12801,7 @@
                 "properties": {
                   "password": {
                     "type": "string",
-                    "description": "Account password"
+                    "description": "账户密码"
                   }
                 },
                 "required": [
@@ -12816,7 +12816,7 @@
         },
         "responses": {
           "204": {
-            "description": "No Content"
+            "description": "无内容"
           }
         },
         "security": [
@@ -12831,9 +12831,9 @@
         "tags": [
           "Application - Nodes"
         ],
-        "summary": "List deployable nodes",
+        "summary": "列出可部署的节点",
         "operationId": "get-deployable-nodes",
-        "description": "Returns nodes that have enough resources for a new server with the given requirements",
+        "description": "返回具有足够资源、可承载满足给定要求的新服务器的节点",
         "parameters": [
           {
             "name": "memory",
@@ -12842,7 +12842,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Required memory in MB",
+            "description": "所需的内存（MB）",
             "example": 512
           },
           {
@@ -12852,7 +12852,7 @@
             "schema": {
               "type": "integer"
             },
-            "description": "Required disk space in MB",
+            "description": "所需的磁盘空间（MB）",
             "example": 1024
           },
           {
@@ -12865,12 +12865,12 @@
                 "type": "integer"
               }
             },
-            "description": "Filter by location IDs"
+            "description": "按位置 ID 筛选"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK",
+            "description": "成功",
             "content": {
               "application/json": {
                 "schema": {
@@ -12974,12 +12974,12 @@
       "ClientToken": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Client API key (generated at /account/api)"
+        "description": "Client API 密钥（在 /account/api 创建）"
       },
       "ApplicationToken": {
         "type": "http",
         "scheme": "bearer",
-        "description": "Application API key (generated at /admin/api)"
+        "description": "Application API 密钥（在 /admin/api 创建）"
       }
     }
   }

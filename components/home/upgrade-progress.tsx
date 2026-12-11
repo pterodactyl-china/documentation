@@ -22,7 +22,7 @@ export function UpgradeProgress() {
       <div className="flex items-center justify-between gap-3 border-b border-hairline px-4 py-3 sm:px-5">
         <p className="flex items-center gap-2 text-ui text-fg-strong">
           <span className={`status-dot ${!next ? 'is-running' : started ? 'is-starting' : ''}`} aria-hidden="true" />
-          Upgrade to 2.0
+          升级到 2.0
         </p>
         <p className="font-mono text-mono-sm text-fg-faint tabular-nums">
           {done.size} / {STEPS.length}
@@ -44,7 +44,7 @@ export function UpgradeProgress() {
                       <Link
                         href={`${PAGE}#${step.anchor}`}
                         title={step.title}
-                        aria-label={`${step.title}${isDone ? ', done' : isNext ? ', next' : ''}`}
+                        aria-label={`${step.title}${isDone ? '，已完成' : isNext ? '，下一步' : ''}`}
                         className={[
                           'block h-2.5 rounded-[3px] transition-colors duration-300',
                           isDone ? 'bg-green shadow-[0_0_10px_color-mix(in_srgb,var(--color-green)_45%,transparent)]' : isNext ? 'bg-yellow' : 'bg-surface-raised hover:bg-fg-ghost',
@@ -63,13 +63,13 @@ export function UpgradeProgress() {
         {next ? (
           <Link href={`${PAGE}#${next.anchor}`} className="group flex items-baseline justify-between gap-4">
             <span className="min-w-0">
-              <span className="block text-ui-sm text-fg-subtle">{started ? 'Next step' : 'First step'}</span>
+              <span className="block text-ui-sm text-fg-subtle">{started ? '下一步' : '第一步'}</span>
               <span className="mt-0.5 block truncate text-entry text-white">{next.title}</span>
             </span>
             <span className="shrink-0 font-mono text-mono-sm text-fg-faint transition-colors group-hover:text-white">{next.hint}</span>
           </Link>
         ) : (
-          <p className="text-entry text-white">Upgrade complete. Keep your 1.x files until you are sure.</p>
+          <p className="text-entry text-white">升级完成。在确认无误之前，请保留你的 1.x 文件。</p>
         )}
       </div>
     </div>

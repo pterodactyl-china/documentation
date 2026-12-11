@@ -27,7 +27,7 @@ const EXCHANGES: Exchange[] = [
     path: '/api/client/servers/1a7ce997/resources',
     key: 'ptlc',
     status: '200 OK',
-    summary: 'Resource usage',
+    summary: '资源使用情况',
     response: `{
   "object": "stats",
   "attributes": {
@@ -49,7 +49,7 @@ const EXCHANGES: Exchange[] = [
     key: 'ptlc',
     body: '{"signal": "restart"}',
     status: '204 No Content',
-    summary: 'Change power state',
+    summary: '更改电源状态',
   },
   {
     method: 'POST',
@@ -57,14 +57,14 @@ const EXCHANGES: Exchange[] = [
     key: 'ptlc',
     body: '{"command": "say Restarting in 5 minutes"}',
     status: '204 No Content',
-    summary: 'Send a command',
+    summary: '发送命令',
   },
   {
     method: 'GET',
     path: '/api/application/servers?per_page=2',
     key: 'ptla',
     status: '200 OK',
-    summary: 'List servers',
+    summary: '列出服务器',
     response: `{
   "object": "list",
   "data": [
@@ -123,7 +123,7 @@ export function ApiExchange() {
       onPointerEnter={() => (hold.current = true)}
       onPointerLeave={() => (hold.current = false)}
     >
-      <div role="tablist" aria-label="API examples" className="flex gap-1 overflow-x-auto border-b border-hairline px-2 [scrollbar-width:none]">
+      <div role="tablist" aria-label="API 示例" className="flex gap-1 overflow-x-auto border-b border-hairline px-2 [scrollbar-width:none]">
         {EXCHANGES.map((e, n) => (
           <button
             key={e.path + e.method}

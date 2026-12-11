@@ -106,23 +106,23 @@ function Detail({ path, changed }: { path: string; changed: boolean }) {
   const { doc } = found;
 
   const rows: Array<[string, string | undefined]> = [
-    ['What it does', doc.what],
-    ['Default', doc.def],
-    ['When to change it', doc.change],
-    ['If it is wrong', doc.breaks],
+    ['作用', doc.what],
+    ['默认值', doc.def],
+    ['何时更改', doc.change],
+    ['设置错误时', doc.breaks],
   ];
 
   return (
     <div>
       <p className="font-mono text-mono-lg break-all text-white">{found.path}</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
-        {doc.panel && <Status tone="blue">written by the Panel</Status>}
-        {doc.secret && <Status tone="yellow">secret</Status>}
-        {changed && <Status tone="green">changed by your choices</Status>}
+        {doc.panel && <Status tone="blue">由 Panel 写入</Status>}
+        {doc.secret && <Status tone="yellow">机密</Status>}
+        {changed && <Status tone="green">已根据你的选择更改</Status>}
       </div>
       {doc.secret && (
         <p className="mt-3 rounded-md border border-yellow/30 bg-yellow/10 px-3 py-2 text-note text-fg-strong">
-          Filled in by the Panel&apos;s auto-deploy command. Never share it, and remove it before you post this file anywhere.
+          由 Panel 的自动部署命令填入。切勿分享，在将本文件发布到任何地方之前请先将其删除。
         </p>
       )}
       <dl className="mt-3 space-y-3">
@@ -186,29 +186,29 @@ export function WingsConfigExplorer() {
 
   const warnings: Array<{ tone: 'red' | 'yellow' | 'blue'; text: string }> = [];
   if (setup.ssl && !ssl && !proxy) {
-    warnings.push({ tone: 'red', text: 'The Panel uses HTTPS but Wings does not. Browsers block the console and file transfers from a secure page.' });
+    warnings.push({ tone: 'red', text: 'Panel 使用 HTTPS，但 Wings 不使用。浏览器会阻止来自安全页面的控制台和文件传输连接。' });
   }
   if (ssl && !proxy) {
-    warnings.push({ tone: 'blue', text: `Wings needs a certificate for ${node.toLowerCase()} at the cert and key paths before it starts.` });
+    warnings.push({ tone: 'blue', text: `Wings 需要在 cert 和 key 路径下为 ${node.toLowerCase()} 准备证书，然后才能启动。` });
   }
   if (proxy) {
     warnings.push({
       tone: 'blue',
-      text: `Wings serves plain HTTP on port ${apiPort.port}. The Panel and browsers still connect to https://${node.toLowerCase()}:${apiPort.port}, so your proxy must accept HTTPS there and forward it to Wings.`,
+      text: `Wings 在端口 ${apiPort.port} 上提供普通 HTTP。Panel 和浏览器仍然连接到 https://${node.toLowerCase()}:${apiPort.port}，因此你的代理必须在那里接受 HTTPS 并转发给 Wings。`,
     });
   }
   if (apiPort.port !== DEFAULT_API_PORT || sftpPort.port !== DEFAULT_SFTP_PORT) {
-    warnings.push({ tone: 'yellow', text: 'Set the same ports on the node in the Panel (Daemon Port and Daemon SFTP Port), and open them in the firewall.' });
+    warnings.push({ tone: 'yellow', text: '在 Panel 中为节点设置相同的端口（Daemon Port 和 Daemon SFTP Port），并在防火墙中放行它们。' });
   }
 
   return (
-    <Widget title="Explore Wings' config.yml">
+    <Widget title="浏览 Wings 的 config.yml">
       <div className="grid gap-5 lg:grid-cols-2">
         <div>
-          <Label>Your Panel</Label>
+          <Label>你的 Panel</Label>
           <div className="space-y-2">
             <TextField
-              aria-label="Panel domain"
+              aria-label="Panel 域名"
               placeholder="panel.example.com"
               value={setup.domain}
               onChange={(e) => {
@@ -222,16 +222,16 @@ export function WingsConfigExplorer() {
                 updateSetup({ ssl: value });
                 focus('remote');
               }}
-              label="Panel uses HTTPS"
-              hint="Sets the scheme of remote. Saved with your setup."
+              label="Panel 使用 HTTPS"
+              hint="设置 remote 的协议。随你的安装配置保存。"
             />
           </div>
         </div>
         <div>
-          <Label>This node</Label>
+          <Label>此节点</Label>
           <div className="space-y-2">
             <TextField
-              aria-label="Node FQDN"
+              aria-label="节点 FQDN"
               placeholder={DEFAULT_FQDN}
               value={fqdn}
               onChange={(e) => {
@@ -246,7 +246,7 @@ export function WingsConfigExplorer() {
                   setNodeSsl(value);
                   focus('api.ssl.enabled');
                 }}
-                label="Node uses SSL"
+                label="节点使用 SSL"
                 hint="Communicate Over SSL"
               />
               <Toggle
@@ -255,13 +255,13 @@ export function WingsConfigExplorer() {
                   setProxy(value);
                   focus(view === 'disk' && value ? 'api.trusted_proxies' : 'api.ssl.enabled');
                 }}
-                label="Behind a reverse proxy"
+                label="位于反向代理之后"
                 hint="Behind Proxy"
               />
             </div>
             <div className="grid grid-cols-2 gap-2">
               <label className="block">
-                <span className="mb-1 block text-ui-sm text-fg-subtle">API port</span>
+                <span className="mb-1 block text-ui-sm text-fg-subtle">API 端口</span>
                 <TextField
                   inputMode="numeric"
                   value={apiPortText}
@@ -274,7 +274,7 @@ export function WingsConfigExplorer() {
                 />
               </label>
               <label className="block">
-                <span className="mb-1 block text-ui-sm text-fg-subtle">SFTP port</span>
+                <span className="mb-1 block text-ui-sm text-fg-subtle">SFTP 端口</span>
                 <TextField
                   inputMode="numeric"
                   value={sftpPortText}
@@ -287,7 +287,7 @@ export function WingsConfigExplorer() {
                 />
               </label>
             </div>
-            {(!apiPort.valid || !sftpPort.valid) && <p className="text-ui-sm text-red">Ports run from 1 to 65535. The file keeps the default until you fix it.</p>}
+            {(!apiPort.valid || !sftpPort.valid) && <p className="text-ui-sm text-red">端口范围为 1 到 65535。在你修正之前，文件会保留默认值。</p>}
           </div>
         </div>
       </div>
@@ -297,7 +297,7 @@ export function WingsConfigExplorer() {
           {warnings.map((w) => (
             <li key={w.text} className="flex items-start gap-2 text-note text-fg-muted">
               <span className="shrink-0">
-                <Status tone={w.tone}>{w.tone === 'red' ? 'breaks' : w.tone === 'yellow' ? 'also' : 'note'}</Status>
+                <Status tone={w.tone}>{w.tone === 'red' ? '中断' : w.tone === 'yellow' ? '注意' : '提示'}</Status>
               </span>
               <span className="min-w-0 break-words">{w.text}</span>
             </li>
@@ -307,19 +307,19 @@ export function WingsConfigExplorer() {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <Segmented<View>
-          label="Which file"
+          label="哪个文件"
           value={view}
           onChange={(v) => {
             setView(v);
             setHovered(null);
           }}
           options={[
-            { value: 'disk', label: 'After Wings starts' },
-            { value: 'panel', label: 'From the Panel' },
+            { value: 'disk', label: 'Wings 启动后' },
+            { value: 'panel', label: '来自 Panel' },
           ]}
         />
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-ui-sm text-fg-faint">Jump to</span>
+          <span className="text-ui-sm text-fg-faint">跳转到</span>
           {SECTIONS.filter((s) => lines.some((l) => l.path === s)).map((s) => (
             <button
               key={s}
@@ -335,11 +335,11 @@ export function WingsConfigExplorer() {
 
       <p className="mt-3 text-note text-fg-subtle">
         {view === 'disk'
-          ? 'This is /etc/pterodactyl/config.yml once Wings has started: it fills in every key the Panel left out with its default, and saves the whole file.'
-          : "This is the short file the node's Configuration tab shows and the auto-deploy command fetches. Wings adds everything else when it starts."}{' '}
+          ? '这是 Wings 启动后的 /etc/pterodactyl/config.yml：它会用默认值补全 Panel 未提供的每个键，并保存整个文件。'
+          : '这是节点的“配置”标签页所显示、并由自动部署命令获取的简短文件。Wings 启动时会补全其余所有内容。'}{' '}
         <span className="whitespace-nowrap">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-accent-soft align-middle shadow-[inset_2px_0_0_var(--color-accent)]" /> marks lines your
-          choices changed.
+          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-accent-soft align-middle shadow-[inset_2px_0_0_var(--color-accent)]" /> 标记你的
+          选择所更改的行。
         </span>
       </p>
 

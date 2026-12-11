@@ -1,95 +1,95 @@
 ---
-title: Creating a Custom Egg
-description: Import an egg, or create your own, and organize eggs with tags.
+title: 创建自定义 Egg
+description: 导入 egg，或创建你自己的 egg，并使用标签组织 egg。
 ---
 
-## Introduction
+## 简介
 
-An egg tells the Panel how to install and run one kind of server, such as a Minecraft server or a Discord bot: its Docker image, startup command, user-editable settings, and install script. You organize eggs with [tags](../../project/how-it-works.mdx#terms).
+egg 告诉面板如何安装和运行某一类型的服务器，例如 Minecraft 服务器或 Discord 机器人：包括其 Docker 镜像、启动命令、用户可编辑的设置以及安装脚本。你可以使用[标签](../../project/how-it-works.mdx#terms)组织 egg。
 
 <Callout type="warn">
-Do not edit the eggs that ship with the Panel. Every Panel update replaces them, and your changes are lost. To change one, export it, import it as a new egg, and edit the copy.
+不要编辑面板自带的 egg。每次更新面板都会替换它们，你的修改会丢失。要更改某个 egg，请导出它，将其作为新 egg 导入，然后编辑副本。
 </Callout>
 
-Manage eggs under **Admin → Eggs**. There are three ways to add one:
+在 **管理 → Egg** 下管理 egg。有三种添加方式：
 
-- **Browse Catalog** imports eggs from the community catalog at [eggs.pterodactyl.io](https://eggs.pterodactyl.io).
-- **Import Egg** uploads an egg file you already have.
-- **New Egg** creates an egg from scratch.
+- **浏览目录** 从 [eggs.pterodactyl.io](https://eggs.pterodactyl.io) 的社区目录导入 egg。
+- **导入 Egg** 上传你已经拥有的 egg 文件。
+- **新建 Egg** 从头创建 egg。
 
-## Importing an Egg
+## 导入 Egg
 
-### From the Catalog
+### 从目录导入 [#from-the-catalog]
 
-Click **Browse Catalog**. Search by name or description, or pick a **Category**, then click **Import** on the egg you want. The Panel adds it with its variables and install script.
+点击 **浏览目录**。按名称或描述搜索，或选择一个 **分类**，然后在想要的 egg 上点击 **导入**。面板会连同其变量和安装脚本一起添加它。
 
-The catalog is cached for an hour. Click **Refresh Catalog** to load the latest list.
+目录缓存一个小时。点击 **刷新目录** 以加载最新列表。
 
-### From a File
+### 从文件导入
 
-Click **Import Egg**, choose the egg's `.json` file, and click **Import Egg**. Eggs exported from Pterodactyl 1.x and 2.x are accepted.
+点击 **导入 Egg**，选择 egg 的 `.json` 文件，然后点击 **导入 Egg**。从 Pterodactyl 1.x 和 2.x 导出的 egg 均可接受。
 
-An imported egg has no tags. Add them on the egg's **Tags** tab.
+导入的 egg 没有标签。请在 egg 的 **标签** 选项卡中添加它们。
 
-## Creating an Egg
+## 创建 Egg
 
-Click **New Egg**. The form has two sections.
+点击 **新建 Egg**。表单有两个部分。
 
-### Configuration
+### 配置
 
-- **Name:** The name users see as their server's type.
-- **Description:** A description of the egg.
-- **Force Outgoing IP:** Sends the server's outgoing traffic from its primary allocation's IP address. Use it for games that check the address a server connects from. It also blocks the server from reaching other servers on the node over the internal network.
-- **Docker Images:** The images servers may run in, one per line. See [Docker Images](./egg-docker-images.mdx).
-- **Startup Command:** The command that starts the server. See [Startup and Configuration](./egg-config-parser.mdx).
-- **Features:** Optional, comma-separated names of [features](#features) that help users fix common problems, such as `eula` for Minecraft.
+- **名称：** 用户看到的服务器类型名称。
+- **描述：** egg 的描述。
+- **强制出口 IP：** 使用服务器主分配的 IP 地址发送其出站流量。适用于会检查服务器连接来源地址的游戏。它还会阻止服务器通过内部网络访问节点上的其他服务器。
+- **Docker 镜像：** 服务器可以运行的镜像，每行一个。参见 [Docker 镜像](./egg-docker-images.mdx)。
+- **启动命令：** 启动服务器的命令。参见[启动与配置](./egg-config-parser.mdx)。
+- **功能：** 可选，以逗号分隔的[功能](#features)名称，用于帮助用户解决常见问题，例如 Minecraft 的 `eula`。
 
-### Process Management
+### 进程管理
 
-These settings control how Wings starts, watches, and stops the server. See [Startup and Configuration](./egg-config-parser.mdx) for each one.
+这些设置控制 Wings 如何启动、监视和停止服务器。每一项的说明请参见[启动与配置](./egg-config-parser.mdx)。
 
-Click **Create Egg**. The Panel opens the new egg, where you add its [variables](./egg-variables.mdx) and [install script](./egg-install-script.mdx).
+点击 **创建 Egg**。面板会打开新的 egg，你可以在其中添加其[变量](./egg-variables.mdx)和[安装脚本](./egg-install-script.mdx)。
 
-### Features
+### 功能 [#features]
 
-A feature watches the console for a known problem and shows the user how to fix it. Built-in features:
+功能会监视控制台中的已知问题，并向用户展示解决方法。内置功能：
 
-| Feature | What It Does |
+| 功能 | 作用 |
 | --- | --- |
-| `eula` | Asks the user to accept Minecraft's EULA when the server will not start without it. |
-| `java_version` | Lets the user pick another Docker image when the server needs a different Java version. |
-| `gsl_token` | Warns when the server's Steam Game Server Login Token is missing or invalid. |
-| `pid_limit` | Explains that the server has started too many processes. |
-| `steam_disk_space` | Warns when SteamCMD runs out of disk space. |
-| `hytale_oauth` | Shows the sign-in link when a Hytale server asks for authentication. |
+| `eula` | 当服务器因未接受 Minecraft 的 EULA 而无法启动时，提示用户接受它。 |
+| `java_version` | 当服务器需要其他 Java 版本时，让用户选择另一个 Docker 镜像。 |
+| `gsl_token` | 当服务器的 Steam Game Server Login Token 缺失或无效时发出警告。 |
+| `pid_limit` | 说明服务器启动的进程过多。 |
+| `steam_disk_space` | 当 SteamCMD 磁盘空间不足时发出警告。 |
+| `hytale_oauth` | 当 Hytale 服务器要求身份验证时显示登录链接。 |
 
-Extensions may add their own features.
+扩展也可以添加自己的功能。
 
-## Managing an Egg
+## 管理 Egg
 
-An egg's page has four tabs:
+egg 的页面有四个选项卡：
 
-- **Configuration:** The settings you entered at creation.
-- **Tags:** The egg's tags.
-- **Variables:** Per-server settings that users and administrators can change. See [Egg Variables](./egg-variables.mdx).
-- **Install Script:** The script that installs the server. See [Install Scripts](./egg-install-script.mdx).
+- **配置：** 你在创建时输入的设置。
+- **标签：** egg 的标签。
+- **变量：** 用户和管理员可以更改的每服务器设置。参见 [Egg 变量](./egg-variables.mdx)。
+- **安装脚本：** 安装服务器的脚本。参见[安装脚本](./egg-install-script.mdx)。
 
-Buttons at the top of the page:
+页面顶部的按钮：
 
-- **Export** downloads the egg as a `.json` file. Settings inherited from another egg are written in, so the file is self-contained.
-- **Update From File** replaces the egg's settings with a file's. Variables missing from the file are removed. Servers already using the egg keep their startup command and Docker image.
-- **Delete Egg** deletes the egg. You cannot delete an egg that servers use, or that other eggs copy settings from.
+- **导出** 将 egg 下载为 `.json` 文件。从其他 egg 继承的设置也会写入其中，因此该文件是自包含的。
+- **从文件更新** 用文件中的设置替换 egg 的设置。文件中缺少的变量会被删除。已在使用该 egg 的服务器会保留其启动命令和 Docker 镜像。
+- **删除 Egg** 删除该 egg。你无法删除正在被服务器使用或被其他 egg 复制设置的 egg。
 
-## Organizing Eggs With Tags
+## 使用标签组织 Egg
 
-Tags group related eggs, such as every Minecraft egg. To create one, open **Admin → Tags**, click **New Tag**, and enter:
+标签用于对相关 egg 进行分组，例如所有 Minecraft egg。要创建标签，请打开 **管理 → 标签**，点击 **新建标签**，然后输入：
 
-- **Name:** The label shown throughout the Panel.
-- **Slug:** A short, stable API identifier, such as `minecraft`. It cannot be only numbers.
-- **Color:** Optional. A hexadecimal color.
+- **名称：** 在整个面板中显示的标签名称。
+- **标识：** 简短且稳定的 API 标识符，例如 `minecraft`。它不能只包含数字。
+- **颜色：** 可选。十六进制颜色。
 
-To assign tags, open an egg's **Tags** tab, choose tags under **Assigned Tags**, and click **Save tags**.
+要分配标签，请打开 egg 的 **标签** 选项卡，在 **已分配的标签** 下选择标签，然后点击 **保存标签**。
 
-These slugs are reserved for built-in game tags: `srcds`, `bedrock`, `minecraft`, `rust`, `garrysmod`, `fivem`, and `voice`. A tag created with one of them gets its name and color from the Panel, such as **Minecraft** for `minecraft`, and cannot be edited or deleted.
+以下 slug 保留给内置游戏标签：`srcds`、`bedrock`、`minecraft`、`rust`、`garrysmod`、`fivem` 和 `voice`。使用其中之一创建的标签会从面板获得其名称和颜色，例如 `minecraft` 对应 **Minecraft**，且无法编辑或删除。
 
-A new installation has no tags, and the bundled eggs have none assigned. Upgrading from 1.x creates tags from your nests. See [Nests Are Replaced by Tags](../../upgrading/changes-from-v1.mdx#nests-are-replaced-by-tags).
+全新安装没有任何标签，自带的 egg 也未分配任何标签。从 1.x 升级会根据你的 nest 创建标签。参见 [Nest 已被标签取代](../../upgrading/changes-from-v1.mdx#nests-are-replaced-by-tags)。

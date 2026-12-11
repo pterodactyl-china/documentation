@@ -181,123 +181,123 @@ const r = (attribute: string, rules: Array<string | Rule>, label: string, line: 
 });
 
 const eggRules = (key: 'eggFeatures' | 'eggTags', line: number) => [
-  r(`ui.screens.*.when.${key}`, ['sometimes', 'prohibited_unless:ui.screens.*.area,server', 'array:any,all'], 'Server screens only; an object with any and/or all', line),
-  r(`ui.screens.*.when.${key}.*`, ['required', 'array', 'list', 'min:1', 'max:32'], 'A list of 1 to 32 values', line + 1),
-  r(`ui.screens.*.when.${key}.*.*`, ['required', 'string', 'max:100'], 'Strings of up to 100 characters', line + 2),
+  r(`ui.screens.*.when.${key}`, ['sometimes', 'prohibited_unless:ui.screens.*.area,server', 'array:any,all'], '仅限服务器页面；包含 any 和/或 all 的对象', line),
+  r(`ui.screens.*.when.${key}.*`, ['required', 'array', 'list', 'min:1', 'max:32'], '1 到 32 个值的列表', line + 1),
+  r(`ui.screens.*.when.${key}.*.*`, ['required', 'string', 'max:100'], '最多 100 个字符的字符串', line + 2),
 ];
 
 /** ExtensionManifestValidator.php:92-140, in the same order. */
 export const STRUCTURE_RULES: StructureRule[] = [
-  r('id', ['required', 'string'], 'Required, a string', 93),
-  r('name', ['required', 'string'], 'Required, a string', 94),
-  r('version', ['required', 'string', 'max:64'], 'Required, a string of up to 64 characters', 95),
-  r('description', ['nullable', 'string'], 'A string or null', 96),
-  r('author', ['nullable', 'string'], 'A string or null', 97),
-  r('provider', ['nullable', 'string'], 'A string or null', 98),
-  r('icon', ['nullable', 'string', 'max:255'], 'A string of up to 255 characters, or null', 107),
-  r('autoload', ['sometimes', 'array'], 'An object', 99),
-  r('requires', ['sometimes', 'array:panel,sdk,php,extensions'], 'An object with only panel, sdk, php and extensions', 100),
-  r('requires.panel', ['sometimes', 'string', 'max:255'], 'A string of up to 255 characters', 101),
-  r('requires.sdk', ['required_with:ui.components', 'string', 'max:255'], 'A string of up to 255 characters, required with ui.components', 102),
-  r('requires.php', ['sometimes', 'string', 'max:255'], 'A string of up to 255 characters', 103),
-  r('requires.extensions', ['sometimes', 'array', 'max:64'], 'An object of up to 64 entries', 104),
-  r('requires.extensions.*', ['required', 'string', 'max:255'], 'Each constraint a string of up to 255 characters', 105),
-  r('ui', ['sometimes', 'array'], 'An object', 106),
-  r('ui.entry', ['required_with:ui', 'string'], 'Required with ui, a string', 107),
-  r('ui.mode', ['sometimes', 'string'], 'A string', 108),
-  r('ui.prefix', ['sometimes', 'filled', 'string', `regex:${UI_PREFIX_REGEX}`, notInRule(RESERVED_UI_PREFIXES)], '2 to 12 lowercase letters, not a reserved name', 109),
-  r('ui.components', ['sometimes', 'array', 'list', 'max:64'], 'A list of up to 64 names', 110),
-  r('ui.components.*', ['required', 'string', 'distinct:strict', inRule(COMPONENT_NAMES)], 'Supported component names, each once', 111),
-  r('ui.screens', ['sometimes', 'array', 'list', 'max:64'], 'A list of up to 64 screens', 112),
-  r('ui.screens.*', ['required', 'array:id,area,path,nav,permission,parent,when'], 'An object with only id, area, path, nav, permission, parent and when', 113),
-  r('ui.screens.*.id', ['required', 'string', 'max:48', 'regex:/^[a-z][a-z0-9-]*$/', 'distinct:strict'], 'Required; lowercase letters, numbers and hyphens, starting with a letter; unique', 114),
-  r('ui.screens.*.area', ['required', 'string', 'in:account,server,admin'], 'Required; account, server or admin', 115),
-  r('ui.screens.*.path', ['required', 'string', 'max:255', 'regex:~^[a-z][a-z0-9-]*(?:/(?:[a-z][a-z0-9-]*|\\$[a-zA-Z][a-zA-Z0-9_]*))*/?$~'], 'Required; a static first segment, then static or $named segments', 116),
-  r('ui.screens.*.parent', ['sometimes', 'string', 'prohibited_unless:ui.screens.*.area,admin', 'in:admin.node,admin.server,admin.egg,admin.user'], 'Admin screens only; admin.node, admin.server, admin.egg or admin.user', 117),
-  r('ui.screens.*.nav', ['sometimes', 'array:label,exact,params,order,group,badge,icon', 'required_array_keys:label'], 'An object with a label, and only label, exact, params, order, group, badge and icon', 118),
-  r('ui.screens.*.nav.label', ['required_with:ui.screens.*.nav', 'string', 'max:100'], 'A string of up to 100 characters', 119),
-  r('ui.screens.*.nav.exact', ['sometimes', 'boolean:strict'], 'true or false', 120),
-  r('ui.screens.*.nav.params', ['sometimes', 'array'], 'An object', 121),
-  r('ui.screens.*.nav.params.*', ['required', 'string', 'max:255'], 'Non-empty strings of up to 255 characters', 122),
-  r('ui.screens.*.nav.order', ['sometimes', 'integer', 'between:-10000,10000'], 'An integer from -10000 to 10000', 123),
-  r('ui.screens.*.nav.group', ['sometimes', 'string', 'max:100'], 'A string of up to 100 characters', 124),
-  r('ui.screens.*.nav.badge', ['sometimes', 'string', 'max:32'], 'A string of up to 32 characters', 125),
-  r('ui.screens.*.nav.icon', ['sometimes', 'string', 'max:64', `regex:${ICON_REGEX}`], 'A lucide icon name such as life-buoy', 126),
-  r('ui.screens.*.when', ['sometimes', 'array:eggFeatures,eggTags,match,runtime'], 'An object with only eggFeatures, eggTags, match and runtime', 127),
+  r('id', ['required', 'string'], '必填，字符串', 93),
+  r('name', ['required', 'string'], '必填，字符串', 94),
+  r('version', ['required', 'string', 'max:64'], '必填，最多 64 个字符的字符串', 95),
+  r('description', ['nullable', 'string'], '字符串或 null', 96),
+  r('author', ['nullable', 'string'], '字符串或 null', 97),
+  r('provider', ['nullable', 'string'], '字符串或 null', 98),
+  r('icon', ['nullable', 'string', 'max:255'], '最多 255 个字符的字符串，或 null', 107),
+  r('autoload', ['sometimes', 'array'], '一个对象', 99),
+  r('requires', ['sometimes', 'array:panel,sdk,php,extensions'], '仅包含 panel、sdk、php 和 extensions 的对象', 100),
+  r('requires.panel', ['sometimes', 'string', 'max:255'], '最多 255 个字符的字符串', 101),
+  r('requires.sdk', ['required_with:ui.components', 'string', 'max:255'], '最多 255 个字符的字符串，与 ui.components 一起必填', 102),
+  r('requires.php', ['sometimes', 'string', 'max:255'], '最多 255 个字符的字符串', 103),
+  r('requires.extensions', ['sometimes', 'array', 'max:64'], '最多 64 个条目的对象', 104),
+  r('requires.extensions.*', ['required', 'string', 'max:255'], '每个约束都是最多 255 个字符的字符串', 105),
+  r('ui', ['sometimes', 'array'], '一个对象', 106),
+  r('ui.entry', ['required_with:ui', 'string'], '与 ui 一起必填，字符串', 107),
+  r('ui.mode', ['sometimes', 'string'], '字符串', 108),
+  r('ui.prefix', ['sometimes', 'filled', 'string', `regex:${UI_PREFIX_REGEX}`, notInRule(RESERVED_UI_PREFIXES)], '2 到 12 个小写字母，且不是保留名称', 109),
+  r('ui.components', ['sometimes', 'array', 'list', 'max:64'], '最多 64 个名称的列表', 110),
+  r('ui.components.*', ['required', 'string', 'distinct:strict', inRule(COMPONENT_NAMES)], '受支持的组件名称，每个只能出现一次', 111),
+  r('ui.screens', ['sometimes', 'array', 'list', 'max:64'], '最多 64 个页面的列表', 112),
+  r('ui.screens.*', ['required', 'array:id,area,path,nav,permission,parent,when'], '仅包含 id、area、path、nav、permission、parent 和 when 的对象', 113),
+  r('ui.screens.*.id', ['required', 'string', 'max:48', 'regex:/^[a-z][a-z0-9-]*$/', 'distinct:strict'], '必填；小写字母、数字和连字符，以字母开头；且唯一', 114),
+  r('ui.screens.*.area', ['required', 'string', 'in:account,server,admin'], '必填；account、server 或 admin', 115),
+  r('ui.screens.*.path', ['required', 'string', 'max:255', 'regex:~^[a-z][a-z0-9-]*(?:/(?:[a-z][a-z0-9-]*|\\$[a-zA-Z][a-zA-Z0-9_]*))*/?$~'], '必填；第一段为静态段，其后为静态段或 $命名段', 116),
+  r('ui.screens.*.parent', ['sometimes', 'string', 'prohibited_unless:ui.screens.*.area,admin', 'in:admin.node,admin.server,admin.egg,admin.user'], '仅限管理端页面；admin.node、admin.server、admin.egg 或 admin.user', 117),
+  r('ui.screens.*.nav', ['sometimes', 'array:label,exact,params,order,group,badge,icon', 'required_array_keys:label'], '包含 label 的对象，且只能包含 label、exact、params、order、group、badge 和 icon', 118),
+  r('ui.screens.*.nav.label', ['required_with:ui.screens.*.nav', 'string', 'max:100'], '最多 100 个字符的字符串', 119),
+  r('ui.screens.*.nav.exact', ['sometimes', 'boolean:strict'], 'true 或 false', 120),
+  r('ui.screens.*.nav.params', ['sometimes', 'array'], '一个对象', 121),
+  r('ui.screens.*.nav.params.*', ['required', 'string', 'max:255'], '最多 255 个字符的非空字符串', 122),
+  r('ui.screens.*.nav.order', ['sometimes', 'integer', 'between:-10000,10000'], '-10000 到 10000 之间的整数', 123),
+  r('ui.screens.*.nav.group', ['sometimes', 'string', 'max:100'], '最多 100 个字符的字符串', 124),
+  r('ui.screens.*.nav.badge', ['sometimes', 'string', 'max:32'], '最多 32 个字符的字符串', 125),
+  r('ui.screens.*.nav.icon', ['sometimes', 'string', 'max:64', `regex:${ICON_REGEX}`], 'lucide 图标名称，例如 life-buoy', 126),
+  r('ui.screens.*.when', ['sometimes', 'array:eggFeatures,eggTags,match,runtime'], '仅包含 eggFeatures、eggTags、match 和 runtime 的对象', 127),
   ...eggRules('eggFeatures', 128),
   ...eggRules('eggTags', 131),
-  r('ui.screens.*.when.match', ['sometimes', 'string', 'in:all,any'], 'all or any', 134),
-  r('ui.screens.*.when.runtime', ['sometimes', 'boolean:strict'], 'true or false', 135),
-  r('ui.screens.*.permission', ['sometimes', 'prohibited_unless:ui.screens.*.area,server', 'array', 'list'], 'Server screens only; a list', 136),
-  r('ui.screens.*.permission.*', ['required', 'string', 'max:100'], 'Strings of up to 100 characters', 137),
-  r('routes', ['sometimes', 'array:root'], 'An object with only root', 138),
-  r('routes.root', ['sometimes', 'array', 'list', 'max:8'], 'A list of up to 8 prefixes', 139),
-  r('routes.root.*', ['required', 'string', 'distinct:strict', `regex:${ROOT_PREFIX_REGEX}`], 'Lowercase slugs, each once', 140),
+  r('ui.screens.*.when.match', ['sometimes', 'string', 'in:all,any'], 'all 或 any', 134),
+  r('ui.screens.*.when.runtime', ['sometimes', 'boolean:strict'], 'true 或 false', 135),
+  r('ui.screens.*.permission', ['sometimes', 'prohibited_unless:ui.screens.*.area,server', 'array', 'list'], '仅限服务器页面；列表', 136),
+  r('ui.screens.*.permission.*', ['required', 'string', 'max:100'], '最多 100 个字符的字符串', 137),
+  r('routes', ['sometimes', 'array:root'], '仅包含 root 的对象', 138),
+  r('routes.root', ['sometimes', 'array', 'list', 'max:8'], '最多 8 个前缀的列表', 139),
+  r('routes.root.*', ['required', 'string', 'distinct:strict', `regex:${ROOT_PREFIX_REGEX}`], '小写 slug，每个只能出现一次', 140),
 ];
 
 /** ExtensionManifestValidator.php:141-167 */
 const CUSTOM_MESSAGES: Record<string, string> = {
-  'id.required': 'Manifest field "id" is required and must be a string.',
-  'id.string': 'Manifest field "id" is required and must be a string.',
-  'name.required': 'Manifest field "name" is required and must be a string.',
-  'name.string': 'Manifest field "name" is required and must be a string.',
-  'version.required': 'Manifest field "version" is required and must be a string.',
-  'version.string': 'Manifest field "version" is required and must be a string.',
-  'version.max': 'Manifest field "version" must not be longer than 64 characters.',
-  'provider.string': 'Manifest "provider" must be a class name string.',
-  'icon.string': 'Manifest "icon" must be a lucide icon name or an image path string.',
-  'icon.max': 'Manifest "icon" must not be longer than 255 characters.',
-  'autoload.array': 'Manifest "autoload" must map "Vendor\\\\Prefix\\\\" to a source directory.',
-  'ui.array': 'Manifest "ui" must be an object with an "entry" path.',
-  'ui.entry.required_with': 'Manifest "ui" must be an object with an "entry" path.',
-  'ui.entry.string': 'Manifest "ui" must be an object with an "entry" path.',
-  'ui.mode.string': 'Manifest "ui.mode" must be a string.',
-  'ui.prefix.filled': `Manifest "ui.prefix" must match ${UI_PREFIX_REGEX}.`,
-  'ui.prefix.string': `Manifest "ui.prefix" must match ${UI_PREFIX_REGEX}.`,
-  'ui.prefix.regex': `Manifest "ui.prefix" must match ${UI_PREFIX_REGEX}.`,
-  'ui.prefix.not_in': 'Manifest "ui.prefix" is a Tailwind variant, theme namespace or panel name and cannot be used as a prefix.',
-  'requires.sdk.required_with': 'Component replacements must declare a "requires.sdk" version constraint.',
-  'ui.components.*.in': 'Manifest "ui.components" must contain supported component names.',
-  'ui.screens.*.permission.prohibited_unless': 'Screen "permission" is only supported on server screens.',
-  'ui.screens.*.nav.icon.regex': 'Navigation "icon" must be a lucide icon name such as "life-buoy".',
-  'ui.screens.*.when.eggFeatures.prohibited_unless': 'Screen "when" egg rules are only supported on server screens.',
-  'ui.screens.*.when.eggTags.prohibited_unless': 'Screen "when" egg rules are only supported on server screens.',
-  'routes.array': 'Manifest "routes" must be an object with a "root" list.',
-  'routes.root.*.regex': `Manifest "routes.root" prefixes must match ${ROOT_PREFIX_REGEX}.`,
-  'routes.root.*.distinct': 'Manifest "routes.root" prefixes must be unique.',
+  'id.required': 'manifest 字段 "id" 为必填项，且必须是字符串。',
+  'id.string': 'manifest 字段 "id" 为必填项，且必须是字符串。',
+  'name.required': 'manifest 字段 "name" 为必填项，且必须是字符串。',
+  'name.string': 'manifest 字段 "name" 为必填项，且必须是字符串。',
+  'version.required': 'manifest 字段 "version" 为必填项，且必须是字符串。',
+  'version.string': 'manifest 字段 "version" 为必填项，且必须是字符串。',
+  'version.max': 'manifest 字段 "version" 不能超过 64 个字符。',
+  'provider.string': 'manifest "provider" 必须是类名字符串。',
+  'icon.string': 'manifest "icon" 必须是 lucide 图标名称或图片路径字符串。',
+  'icon.max': 'manifest "icon" 不能超过 255 个字符。',
+  'autoload.array': 'manifest "autoload" 必须把 "Vendor\\\\Prefix\\\\" 映射到源码目录。',
+  'ui.array': 'manifest "ui" 必须是带有 "entry" 路径的对象。',
+  'ui.entry.required_with': 'manifest "ui" 必须是带有 "entry" 路径的对象。',
+  'ui.entry.string': 'manifest "ui" 必须是带有 "entry" 路径的对象。',
+  'ui.mode.string': 'manifest "ui.mode" 必须是字符串。',
+  'ui.prefix.filled': `manifest "ui.prefix" 必须匹配 ${UI_PREFIX_REGEX}。`,
+  'ui.prefix.string': `manifest "ui.prefix" 必须匹配 ${UI_PREFIX_REGEX}。`,
+  'ui.prefix.regex': `manifest "ui.prefix" 必须匹配 ${UI_PREFIX_REGEX}。`,
+  'ui.prefix.not_in': 'manifest "ui.prefix" 是 Tailwind 变体、主题命名空间或 Panel 名称，不能用作前缀。',
+  'requires.sdk.required_with': '组件替换必须声明 "requires.sdk" 版本约束。',
+  'ui.components.*.in': 'manifest "ui.components" 必须包含受支持的组件名称。',
+  'ui.screens.*.permission.prohibited_unless': '页面 "permission" 仅在服务器页面上受支持。',
+  'ui.screens.*.nav.icon.regex': '导航 "icon" 必须是 lucide 图标名称，例如 "life-buoy"。',
+  'ui.screens.*.when.eggFeatures.prohibited_unless': '页面的 "when" egg 规则仅在服务器页面上受支持。',
+  'ui.screens.*.when.eggTags.prohibited_unless': '页面的 "when" egg 规则仅在服务器页面上受支持。',
+  'routes.array': 'manifest "routes" 必须是带有 "root" 列表的对象。',
+  'routes.root.*.regex': `manifest "routes.root" 前缀必须匹配 ${ROOT_PREFIX_REGEX}。`,
+  'routes.root.*.distinct': 'manifest "routes.root" 前缀必须唯一。',
 };
 
 /** resources/lang/en/validation.php, falling back to Laravel's own lines for list, prohibited_unless and required_array_keys. */
 const LINES: Record<string, string | Record<'numeric' | 'string' | 'array', string>> = {
-  array: 'The :attribute must be an array.',
+  array: ':attribute 必须是一个数组。',
   between: {
-    numeric: 'The :attribute must be between :min and :max.',
-    string: 'The :attribute must be between :min and :max characters.',
-    array: 'The :attribute must have between :min and :max items.',
+    numeric: ':attribute 必须介于 :min 和 :max 之间。',
+    string: ':attribute 必须介于 :min 和 :max 个字符之间。',
+    array: ':attribute 必须包含 :min 到 :max 个项目。',
   },
-  boolean: 'The :attribute field must be true or false.',
-  distinct: 'The :attribute field has a duplicate value.',
-  filled: 'The :attribute field is required.',
-  in: 'The selected :attribute is invalid.',
-  integer: 'The :attribute must be an integer.',
-  list: 'The :attribute field must be a list.',
+  boolean: ':attribute 字段必须为 true 或 false。',
+  distinct: ':attribute 字段存在重复值。',
+  filled: ':attribute 字段为必填项。',
+  in: '所选的 :attribute 无效。',
+  integer: ':attribute 必须是一个整数。',
+  list: ':attribute 字段必须是一个列表。',
   max: {
-    numeric: 'The :attribute may not be greater than :max.',
-    string: 'The :attribute may not be greater than :max characters.',
-    array: 'The :attribute may not have more than :max items.',
+    numeric: ':attribute 不能大于 :max。',
+    string: ':attribute 不能超过 :max 个字符。',
+    array: ':attribute 不能多于 :max 个项目。',
   },
   min: {
-    numeric: 'The :attribute must be at least :min.',
-    string: 'The :attribute must be at least :min characters.',
-    array: 'The :attribute must have at least :min items.',
+    numeric: ':attribute 不能小于 :min。',
+    string: ':attribute 至少为 :min 个字符。',
+    array: ':attribute 至少包含 :min 个项目。',
   },
-  not_in: 'The selected :attribute is invalid.',
-  prohibited_unless: 'The :attribute field is prohibited unless :other is in :values.',
-  regex: 'The :attribute format is invalid.',
-  required: 'The :attribute field is required.',
-  required_array_keys: 'The :attribute field must contain entries for: :values.',
-  required_with: 'The :attribute field is required when :values is present.',
-  string: 'The :attribute must be a string.',
+  not_in: '所选的 :attribute 无效。',
+  prohibited_unless: '当 :other 为 :values 时，:attribute 字段被禁止。',
+  regex: ':attribute 格式无效。',
+  required: ':attribute 字段为必填项。',
+  required_array_keys: ':attribute 字段必须包含以下条目：:values。',
+  required_with: '当 :values 存在时，:attribute 字段为必填项。',
+  string: ':attribute 必须是一个字符串。',
 };
 
 const IMPLICIT = new Set(['required', 'required_with', 'filled']);
@@ -507,7 +507,7 @@ export function validateStructure(data: Json): StructureOutcome {
       const regex = new RegExp('^' + key.split('*').map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^.]*') + '$');
       if (regex.test(`${attribute}.${ruleName}`)) return text;
     }
-    const line = LINES[ruleName] ?? 'The :attribute is invalid.';
+    const line = LINES[ruleName] ?? ':attribute 无效。';
     let text = typeof line === 'string' ? line : line[SIZE_RULES.has(ruleName) ? sizeType : 'string'];
     text = text.replace(':attribute', displayable(attribute, implicit));
     switch (ruleName) {
@@ -592,11 +592,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     const result: CheckResult = {
       key: 'json',
       stage: 'read',
-      group: 'File',
-      label: 'Parses as JSON',
+      group: '文件',
+      label: '可解析为 JSON',
       path: 'extension.json',
       status: 'fail',
-      message: `extensions/${options.directory}/extension.json is not valid JSON.`,
+      message: `extensions/${options.directory}/extension.json 不是有效的 JSON。`,
       source: `${V}:23-27`,
     };
     return { results: [result], rejection: result };
@@ -607,11 +607,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     const result: CheckResult = {
       key: 'object',
       stage: 'read',
-      group: 'File',
-      label: 'Is a JSON object',
+      group: '文件',
+      label: '是 JSON 对象',
       path: 'extension.json',
       status: 'fail',
-      message: 'The extension manifest must be a JSON object.',
+      message: '扩展 manifest 必须是 JSON 对象。',
       source: `${V}:90`,
     };
     return { results: [result], rejection: result };
@@ -627,7 +627,7 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: `structure:${item.attribute}`,
       stage: 'read',
-      group: 'Structure',
+      group: '结构',
       label: item.label,
       path: failure?.attribute ?? item.attribute,
       status: failure ? 'fail' : applies ? 'pass' : 'skip',
@@ -649,23 +649,23 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       run();
     } catch (error) {
       status = 'fail';
-      message = 'Invalid extension version or requirement: ' + (error instanceof VersionError ? error.message : String(error));
+      message = '扩展版本或要求无效：' + (error instanceof VersionError ? error.message : String(error));
     }
-    add({ key, stage: 'read', group: 'Versions', label, path, status, message, source: `${V}:31-41` });
+    add({ key, stage: 'read', group: '版本', label, path, status, message, source: `${V}:31-41` });
   };
   if (str('version') !== undefined) {
-    versionRow('version', 'version', 'Parses as a Composer version', () => normalize(str('version')!));
+    versionRow('version', 'version', '可解析为 Composer 版本', () => normalize(str('version')!));
   }
   for (const runtime of ['panel', 'sdk', 'php'] as const) {
     const constraint = requires[runtime];
     if (typeof constraint === 'string') {
-      versionRow(`requires.${runtime}`, `requires.${runtime}`, 'Parses as a Composer constraint', () => parseConstraints(constraint));
+      versionRow(`requires.${runtime}`, `requires.${runtime}`, '可解析为 Composer 约束', () => parseConstraints(constraint));
     }
   }
   const dependencies = isArray(requires.extensions) ? (requires.extensions as Record<string, Json>) : {};
   for (const [dependency, constraint] of Object.entries(dependencies)) {
     if (typeof constraint === 'string') {
-      versionRow(`requires.extensions.${dependency}`, `requires.extensions.${dependency}`, 'Parses as a Composer constraint', () => parseConstraints(constraint));
+      versionRow(`requires.extensions.${dependency}`, `requires.extensions.${dependency}`, '可解析为 Composer 约束', () => parseConstraints(constraint));
     }
   }
 
@@ -675,11 +675,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: `dependency:${dependency}`,
       stage: 'read',
-      group: 'Versions',
-      label: 'Names a valid extension id other than this one',
+      group: '版本',
+      label: '指定了有效的扩展 id，且不是自身',
       path: `requires.extensions.${dependency}`,
       status: ok ? 'pass' : 'fail',
-      message: ok ? undefined : 'Extension dependencies must be valid identifiers other than the extension itself.',
+      message: ok ? undefined : '扩展依赖必须是有效的标识符，且不能是该扩展自身。',
       source: `${V}:43-45`,
     });
   }
@@ -694,13 +694,13 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     const parameters = path.split('/').filter((segment) => segment.startsWith('$'));
 
     let paramMessage: string | undefined;
-    if (parameters.includes('$id')) paramMessage = 'The id path parameter is reserved for the panel.';
-    else if (new Set(parameters).size !== parameters.length) paramMessage = 'Screen path parameters must be unique.';
+    if (parameters.includes('$id')) paramMessage = 'id 路径参数由 Panel 保留。';
+    else if (new Set(parameters).size !== parameters.length) paramMessage = '页面路径参数必须唯一。';
     add({
       key: `screen:${index}:params`,
       stage: 'read',
-      group: 'Screens',
-      label: 'Path parameters are unique, and $id is not one of them',
+      group: '页面',
+      label: '路径参数唯一，且不包含 $id',
       path: `${base}.path`,
       status: paramMessage ? 'fail' : parameters.length ? 'pass' : 'skip',
       message: paramMessage,
@@ -715,11 +715,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       add({
         key: `screen:${index}:nav-params`,
         stage: 'read',
-        group: 'Screens',
-        label: 'nav.params supplies exactly the path parameters',
+        group: '页面',
+        label: 'nav.params 恰好提供路径参数',
         path: `${base}.nav.params`,
         status: ok ? (names.length || defaults.length ? 'pass' : 'skip') : 'fail',
-        message: ok ? undefined : 'Navigation params must supply exactly the screen path parameters.',
+        message: ok ? undefined : '导航参数必须恰好提供页面的路径参数。',
         source: `${V}:51-55`,
       });
     }
@@ -728,18 +728,18 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       const when = screen.when as Record<string, Json>;
       const rules = (['eggFeatures', 'eggTags'] as const).filter((name) => Object.hasOwn(when, name));
       let conditionMessage: string | undefined;
-      if (rules.length === 0 && when.runtime !== true) conditionMessage = 'Screen "when" must declare an egg rule or "runtime": true.';
+      if (rules.length === 0 && when.runtime !== true) conditionMessage = '页面的 "when" 必须声明 egg 规则或 "runtime": true。';
       else if (when.match !== undefined && when.match !== null && rules.length < 2)
-        conditionMessage = 'Screen "when.match" combines "eggFeatures" with "eggTags" and requires both.';
+        conditionMessage = '页面的 "when.match" 会组合 "eggFeatures" 与 "eggTags"，且要求两者都存在。';
       else {
         const emptyRule = rules.find((name) => isArray(when[name]) && count(when[name] as PhpArray) === 0);
-        if (emptyRule) conditionMessage = `Screen "when.${emptyRule}" must list "any" or "all" values.`;
+        if (emptyRule) conditionMessage = `页面的 "when.${emptyRule}" 必须列出 "any" 或 "all" 值。`;
       }
       add({
         key: `screen:${index}:when`,
         stage: 'read',
-        group: 'Screens',
-        label: 'when restricts something',
+        group: '页面',
+        label: 'when 限定了一些条件',
         path: `${base}.when`,
         status: conditionMessage ? 'fail' : 'pass',
         message: conditionMessage,
@@ -756,12 +756,12 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: `root:${index}`,
       stage: 'read',
-      group: 'Routes',
-      label: 'Not a prefix the Panel uses',
+      group: '路由',
+      label: '不是 Panel 使用的前缀',
       path: `routes.root.${index}`,
       status: reserved ? 'fail' : 'pass',
-      message: reserved ? `Root path prefix "/${prefix}" is reserved by the panel.` : undefined,
-      note: reserved ? undefined : 'The Panel also rejects the first segment of any core route and anything in public/.',
+      message: reserved ? `根路径前缀 "/${prefix}" 由 Panel 保留。` : undefined,
+      note: reserved ? undefined : 'Panel 还会拒绝任何核心路由的第一段以及 public/ 中的任何内容。',
       source: `${V}:200-216`,
     });
   });
@@ -772,22 +772,22 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: 'id:regex',
       stage: 'read',
-      group: 'Identity',
-      label: `Matches ${ID_REGEX}`,
+      group: '标识',
+      label: `匹配 ${ID_REGEX}`,
       path: 'id',
       status: matchesRegex ? 'pass' : 'fail',
-      message: matchesRegex ? undefined : `Extension id "${id}" must match ${ID_REGEX}.`,
+      message: matchesRegex ? undefined : `扩展 id "${id}" 必须匹配 ${ID_REGEX}。`,
       source: `${V}:64-65`,
     });
     const reserved = RESERVED_IDS.includes(id);
     add({
       key: 'id:reserved',
       stage: 'read',
-      group: 'Identity',
-      label: 'Is not pterodactyl, panel or core',
+      group: '标识',
+      label: '不是 pterodactyl、panel 或 core',
       path: 'id',
       status: reserved ? 'fail' : 'pass',
-      message: reserved ? `Extension id "${id}" is reserved.` : undefined,
+      message: reserved ? `扩展 id "${id}" 是保留名称。` : undefined,
       source: `${V}:67`,
     });
   }
@@ -803,11 +803,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       add({
         key: `autoload:${prefix}:map`,
         stage: 'read',
-        group: 'Autoload',
-        label: 'Maps a namespace prefix ending in \\ to a directory',
+        group: '自动加载',
+        label: '把以 \\ 结尾的命名空间前缀映射到目录',
         path: `autoload."${prefix}"`,
         status: mapOk ? 'pass' : 'fail',
-        message: mapOk ? undefined : 'Manifest "autoload" must map "Vendor\\\\Prefix\\\\" to a source directory.',
+        message: mapOk ? undefined : 'manifest "autoload" 必须把 "Vendor\\\\Prefix\\\\" 映射到源码目录。',
         source: `${V}:227`,
       });
       if (typeof directory === 'string') {
@@ -815,11 +815,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
         add({
           key: `autoload:${prefix}:relative`,
           stage: 'read',
-          group: 'Autoload',
-          label: 'Directory is a relative path inside the package',
+          group: '自动加载',
+          label: '目录是包内的相对路径',
           path: `autoload."${prefix}"`,
           status: relative ? 'pass' : 'fail',
-          message: relative ? undefined : 'Manifest "autoload" directories must be relative paths inside the package.',
+          message: relative ? undefined : 'manifest "autoload" 的目录必须是包内的相对路径。',
           source: `${V}:229`,
         });
       }
@@ -838,22 +838,22 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       add({
         key: 'ui:entry:relative',
         stage: 'read',
-        group: 'Frontend',
-        label: 'Entry is a relative path inside the package',
+        group: '前端',
+        label: '入口是包内的相对路径',
         path: 'ui.entry',
         status: relative ? 'pass' : 'fail',
-        message: relative ? undefined : 'Manifest "ui.entry" must be a relative path inside the package.',
+        message: relative ? undefined : 'manifest "ui.entry" 必须是包内的相对路径。',
         source: `${V}:247-248`,
       });
       const exact = normalized === UI_ENTRY;
       add({
         key: 'ui:entry:exact',
         stage: 'read',
-        group: 'Frontend',
-        label: `Entry is ${UI_ENTRY}`,
+        group: '前端',
+        label: `入口是 ${UI_ENTRY}`,
         path: 'ui.entry',
         status: exact ? 'pass' : 'fail',
-        message: exact ? undefined : `Manifest "ui.entry" must be "${UI_ENTRY}".`,
+        message: exact ? undefined : `manifest "ui.entry" 必须是 "${UI_ENTRY}"。`,
         source: `${V}:250`,
       });
     } else if (count(ui) === 0) {
@@ -861,12 +861,12 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       add({
         key: 'ui:entry:missing',
         stage: 'read',
-        group: 'Frontend',
-        label: 'Has an entry',
+        group: '前端',
+        label: '包含入口',
         path: 'ui.entry',
         status: 'fail',
         message: 'Undefined array key "entry"',
-        note: 'A PHP warning rather than a manifest error, so the command fails without the usual message.',
+        note: '这是 PHP 警告，而不是 manifest 错误，因此命令会失败而不显示通常的错误消息。',
         source: `${V}:247`,
       });
     }
@@ -876,11 +876,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       add({
         key: 'ui:mode',
         stage: 'read',
-        group: 'Frontend',
-        label: 'Mode is native',
+        group: '前端',
+        label: '模式为 native',
         path: 'ui.mode',
         status: native ? 'pass' : 'fail',
-        message: native ? undefined : `Unsupported ui.mode "${mode}" - this panel supports: native.`,
+        message: native ? undefined : `不支持的 ui.mode "${mode}" —— 此 Panel 仅支持：native。`,
         source: `${V}:252-253`,
       });
     }
@@ -892,11 +892,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: 'provider',
       stage: 'read',
-      group: 'Backend',
-      label: 'Provider is not an empty string',
+      group: '后端',
+      label: 'Provider 不是空字符串',
       path: 'provider',
       status: provider === '' ? 'fail' : 'pass',
-      message: provider === '' ? 'Manifest "provider" must be a class name string.' : undefined,
+      message: provider === '' ? 'manifest "provider" 必须是类名字符串。' : undefined,
       source: `${V}:72-73`,
     });
   }
@@ -909,16 +909,16 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: 'icon',
       stage: 'read',
-      group: 'Identity',
-      label: name ? 'Icon is a lucide icon name' : 'Icon is a lucide icon name or an image inside the package',
+      group: '标识',
+      label: name ? '图标是 lucide 图标名称' : '图标是 lucide 图标名称或包内的图片',
       path: 'icon',
       status: name || file ? 'pass' : 'fail',
       message:
         name || file
           ? undefined
-          : 'Manifest "icon" must be a lucide icon name such as "life-buoy", or the relative path of a .png, .jpg or .webp image inside the package.',
+          : 'manifest "icon" 必须是 lucide 图标名称（例如 "life-buoy"），或是包内 .png、.jpg 或 .webp 图片的相对路径。',
       note: file
-        ? 'The image must exist, be a PNG, JPEG or WebP of at most 512 KB and 2048 px per side, and stay inside the package. p:extension:doctor checks the file; without it the extension list shows initials.'
+        ? '图片必须存在、为 PNG、JPEG 或 WebP 格式、每边不超过 2048 px 且大小不超过 512 KB，并且位于包内。p:extension:doctor 会检查该文件；不运行它时，扩展列表会显示首字母。'
         : undefined,
       source: `${V}:80-81`,
     });
@@ -930,11 +930,11 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: 'directory',
       stage: 'discover',
-      group: 'Identity',
-      label: 'Matches the directory name',
+      group: '标识',
+      label: '与目录名一致',
       path: 'id',
       status: matches ? 'pass' : 'fail',
-      message: matches ? undefined : `Extension directory "${options.directory}" must match its manifest id "${id}".`,
+      message: matches ? undefined : `扩展目录 "${options.directory}" 必须与其 manifest 的 id "${id}" 一致。`,
       source: 'ExtensionRepository.php:64-66',
     });
   }
@@ -945,12 +945,12 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: 'provider:autoload',
       stage: 'enable',
-      group: 'Backend',
-      label: 'Provider class sits under an autoload prefix',
+      group: '后端',
+      label: 'Provider 类位于某个自动加载前缀之下',
       path: 'provider',
       status: found ? 'pass' : 'warn',
-      message: found ? undefined : `Provider class ${provider} was not found via the manifest autoload map.`,
-      note: found ? undefined : 'Unless a bundled vendor/autoload.php defines the class, loading the extension fails with this message.',
+      message: found ? undefined : `未通过 manifest 的自动加载映射找到 Provider 类 ${provider}。`,
+      note: found ? undefined : '除非随包附带的 vendor/autoload.php 定义了该类，否则加载扩展时会以此消息失败。',
       source: 'ExtensionProviderLoader.php:117-118',
     });
   }
@@ -965,7 +965,7 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     let note: string | undefined;
     try {
       status = satisfies(installed, constraint) ? 'pass' : 'fail';
-      if (status === 'fail') message = `Extension "${id}" requires ${runtime} ${constraint}; installed version is ${installed}.`;
+      if (status === 'fail') message = `扩展 "${id}" 要求 ${runtime} ${constraint}；已安装版本为 ${installed}。`;
     } catch (error) {
       status = 'skip';
       note = error instanceof VersionError ? error.message : String(error);
@@ -973,8 +973,8 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: `compat:${runtime}`,
       stage: 'enable',
-      group: 'Compatibility',
-      label: `Accepts the installed ${runtime === 'php' ? 'PHP' : runtime === 'sdk' ? 'SDK' : 'Panel'} version (${installed})`,
+      group: '兼容性',
+      label: `接受已安装的 ${runtime === 'php' ? 'PHP' : runtime === 'sdk' ? 'SDK' : 'Panel'} 版本（${installed}）`,
       path: `requires.${runtime}`,
       status,
       message,
@@ -991,14 +991,14 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
     add({
       key: 'prefix:build',
       stage: 'build',
-      group: 'Frontend',
-      label: 'Declares the Tailwind prefix its build uses',
+      group: '前端',
+      label: '声明其构建使用的 Tailwind 前缀',
       path: 'ui.prefix',
       status: declared ? 'pass' : 'warn',
       message: declared
         ? undefined
-        : `Extension "${id}" ships Tailwind utilities in dist/{file} ({classes}) but declares no Tailwind prefix - add "prefix": "${suggested}" to "ui" in extension.json, build Tailwind with \`prefix(${suggested})\`, write its classes as \`${suggested}:flex\` (see the SDK README, "Styling") and rebuild.`,
-      note: declared ? undefined : 'Install, enable, doctor and pack refuse a build whose CSS has Tailwind utilities or theme variables without a prefix.',
+        : `扩展 "${id}" 在 dist/{file} 中带有 Tailwind 工具类（{classes}），但没有声明 Tailwind 前缀 —— 请在 extension.json 的 "ui" 中添加 "prefix": "${suggested}"，使用 \`prefix(${suggested})\` 构建 Tailwind，把它的类写成 \`${suggested}:flex\`（参见 SDK README 的 "Styling" 一节），然后重新构建。`,
+      note: declared ? undefined : '安装、启用、doctor 和打包都会拒绝 CSS 中带有 Tailwind 工具类或主题变量却没有前缀的构建。',
       source: 'ExtensionStylesheetInspector.php:48-53',
     });
   }
@@ -1015,21 +1015,21 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       const scope = typeof parent === 'string' ? parent : area;
       let failure: string | undefined;
       if ((CORE_PATHS[scope] ?? []).includes(first)) {
-        failure = `screen "${normalized}" collides with core in ${area}`;
+        failure = `页面 "${normalized}" 与 ${area} 中的核心路径冲突`;
       } else {
         const key = `${scope}:${normalized.replace(/\$[a-zA-Z][a-zA-Z0-9_]*/g, '$param')}`;
-        if (claimed.has(key)) failure = `screen "${normalized}" collides with extension "${id}"`;
+        if (claimed.has(key)) failure = `页面 "${normalized}" 与扩展 "${id}" 冲突`;
         else claimed.set(key, index);
       }
       add({
         key: `browser:${index}`,
         stage: 'browser',
-        group: 'Screens',
-        label: 'Path is free in its area',
+        group: '页面',
+        label: '路径在其区域内未被占用',
         path: `ui.screens.${index}.path`,
         status: failure ? 'fail' : 'pass',
         message: failure,
-        note: failure ? 'The Panel installs it, but the browser does not load the extension.' : undefined,
+        note: failure ? 'Panel 会安装它，但浏览器不会加载该扩展。' : undefined,
         source: 'registry.ts:573-583',
       });
     });

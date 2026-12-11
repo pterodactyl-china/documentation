@@ -1,40 +1,40 @@
 ---
-title: Startup and Configuration
-description: Control how Wings starts, watches, stops, and configures a server.
+title: 启动与配置
+description: 控制 Wings 如何启动、监视、停止和配置服务器。
 ---
 
-## Introduction
+## 简介
 
-These settings tell Wings how to start a server, detect that it has started, stop it, and keep its configuration files up to date. They are in the **Configuration** and **Process Management** cards on the egg's **Configuration** tab.
+这些设置告诉 Wings 如何启动服务器、检测它已启动、停止它，并保持其配置文件为最新。它们位于 egg **配置** 选项卡的 **配置** 和 **进程管理** 卡片中。
 
-## Startup Command
+## 启动命令
 
-The **Startup Command** runs every time the server starts. Use `{{VARIABLE}}` to insert one of the egg's [variables](./egg-variables.mdx):
+**启动命令** 在服务器每次启动时运行。使用 `{{VARIABLE}}` 插入 egg 的某个[变量](./egg-variables.mdx)：
 
 ```text
 java -Xms128M -XX:MaxRAMPercentage=95.0 -jar {{SERVER_JARFILE}}
 ```
 
-The Panel shows users the command with the values filled in.
+面板会向用户显示已填入值的命令。
 
-This is the default for new servers. Each server keeps its own copy, so changing it here does not affect existing servers. To change a server's command, use its **Startup** tab in the admin area.
+这是新服务器的默认值。每个服务器保留自己的副本，因此在此处的更改不会影响现有服务器。要更改某个服务器的命令，请使用管理区域中该服务器的 **启动** 选项卡。
 
 <Callout type="warn">
-The official images run the startup command directly, not through a shell, so `&&`, `|`, and `>` do not work. If you need them, start the command with `bash -c`, or put the commands in a script the install script creates.
+官方镜像直接运行启动命令，而不通过 shell，因此 `&&`、`|` 和 `>` 不起作用。如果你需要它们，请以 `bash -c` 开头，或把这些命令放入安装脚本创建的脚本中。
 </Callout>
 
-## Stop Command
+## 停止命令
 
-Wings sends the **Stop Command** to stop the server gracefully. It is either:
+Wings 发送 **停止命令** 以优雅地停止服务器。它可以是：
 
-- a command typed into the server's console, such as `stop` for Minecraft, or
-- `^C`, which sends the process an interrupt signal (`SIGINT`), like pressing Ctrl+C in a terminal.
+- 输入到服务器控制台的命令，例如 Minecraft 的 `stop`，或
+- `^C`，它会向进程发送中断信号（`SIGINT`），就像在终端中按下 Ctrl+C。
 
-If the server does not stop in time, users can kill it from the Panel.
+如果服务器没有及时停止，用户可以从面板中强制终止它。
 
-## Start Configuration
+## 启动配置
 
-The **Start Configuration** tells Wings when the server has started. The Panel shows **Starting** until one of the `done` strings appears in the console, then **Running**:
+**启动检测** 告诉 Wings 服务器何时已启动。在控制台出现 `done` 字符串之一之前，面板显示 **启动中**，之后显示 **运行中**：
 
 ```json
 {
@@ -42,7 +42,7 @@ The **Start Configuration** tells Wings when the server has started. The Panel s
 }
 ```
 
-`done` can be a list if the server prints different messages in different situations:
+如果服务器在不同情况下输出不同的消息，`done` 可以是列表：
 
 ```json
 {
@@ -53,17 +53,17 @@ The **Start Configuration** tells Wings when the server has started. The Panel s
 }
 ```
 
-If no string ever appears, the server stays **Starting**, so match the server's real output.
+如果任何字符串都从未出现，服务器会一直显示 **启动中**，因此请匹配服务器实际输出的内容。
 
-## Log Configuration
+## 日志配置
 
-Leave **Log Configuration** as `{}`. Wings shows the server's console output without it.
+请将 **日志配置** 保留为 `{}`。Wings 无需它即可显示服务器的控制台输出。
 
-## Configuration Files
+## 配置文件
 
-**Configuration Files** lets Wings set values in the server's configuration files every time it starts. For example, it can keep a game server on its assigned port, whatever a user writes in the file.
+**配置文件** 让 Wings 在服务器每次启动时设置其配置文件中的值。例如，无论用户在文件中写入什么，它都能让游戏服务器保持使用其分配的端口。
 
-The value is a JSON object. Each key is a file path relative to the server's directory, with the parser to use and the settings to set:
+该值是一个 JSON 对象。每个键是相对于服务器目录的文件路径，并包含要使用的解析器和要设置的设置：
 
 ```json
 {
@@ -78,39 +78,39 @@ The value is a JSON object. Each key is a file path relative to the server's dir
 }
 ```
 
-On start, Wings sets each key to its value. Most parsers add missing keys and create the file if it does not exist. The `file` parser skips a missing file, and the `json` parser fails on the empty file Wings creates, so have the install script create those files.
+启动时，Wings 会把每个键设置为其值。大多数解析器会添加缺失的键，并在文件不存在时创建它。`file` 解析器会跳过缺失的文件，而 `json` 解析器会在 Wings 创建的空文件上失败，因此请让安装脚本创建那些文件。
 
-### Values
+### 值
 
-A value can be plain text or include these placeholders:
+值可以是纯文本，也可以包含以下占位符：
 
-| Placeholder | Value |
+| 占位符 | 值 |
 | --- | --- |
-| `{{server.build.default.ip}}` | The IP address of the server's primary allocation. |
-| `{{server.build.default.port}}` | The port of the server's primary allocation. |
-| `{{server.build.memory}}` | The server's memory limit, in MiB. |
-| `{{env.VARIABLE}}` | An egg variable's value, such as `{{env.MAX_PLAYERS}}`. For port, IP address, and memory, use the `server` placeholders above; `{{env.SERVER_PORT}}` and similar end up in the file as placeholder text. |
-| `{{config.docker.interface}}` | The node's address on the servers' Docker network, usually `172.18.0.1`. |
+| `{{server.build.default.ip}}` | 服务器主分配的 IP 地址。 |
+| `{{server.build.default.port}}` | 服务器主分配的端口。 |
+| `{{server.build.memory}}` | 服务器的内存限制，单位为 MiB。 |
+| `{{env.VARIABLE}}` | egg 变量的值，例如 `{{env.MAX_PLAYERS}}`。对于端口、IP 地址和内存，请使用上面的 `server` 占位符；`{{env.SERVER_PORT}}` 及类似写法会以占位符文本的形式写入文件。 |
+| `{{config.docker.interface}}` | 节点在服务器 Docker 网络中的地址，通常为 `172.18.0.1`。 |
 
-### Parsers
+### 解析器
 
-| Parser | For |
+| 解析器 | 适用于 |
 | --- | --- |
-| `properties` | `.properties` files, with `key=value` lines. |
-| `ini` | INI files. Keys are `section.key`, such as `Server.Port`. Bracket section names that contain dots, such as `[/Script/Engine.GameSession].MaxPlayers`. |
-| `yaml` | YAML files. Use dots for nested keys, such as `settings.port`, and brackets for list items, such as `listeners[0].host`. |
-| `json` | JSON files. Keys work as for `yaml`. |
-| `xml` | XML files. Keys are element paths, such as `Config.Port` for `<Config><Port>`. Wings sets the element's text, or an attribute if the value is written as `[name='value']`. |
-| `file` | Any text file. Replaces every line starting with the key with the value, so the value must be the whole line, such as `"port=": "port={{server.build.default.port}}"`. It does not add missing lines. Use it only when no other parser fits. |
+| `properties` | `.properties` 文件，使用 `key=value` 行。 |
+| `ini` | INI 文件。键为 `section.key`，例如 `Server.Port`。对于包含点的节名要用方括号，例如 `[/Script/Engine.GameSession].MaxPlayers`。 |
+| `yaml` | YAML 文件。嵌套键使用点号，例如 `settings.port`，列表项使用方括号，例如 `listeners[0].host`。 |
+| `json` | JSON 文件。键的用法与 `yaml` 相同。 |
+| `xml` | XML 文件。键为元素路径，例如 `<Config><Port>` 对应的 `Config.Port`。Wings 会设置元素的文本，如果值写成 `[name='value']` 形式则设置属性。 |
+| `file` | 任意文本文件。把每一行以该键开头的行替换为值，因此值必须是整行内容，例如 `"port=": "port={{server.build.default.port}}"`。它不会添加缺失的行。请仅在没有其他解析器适用时使用。 |
 
-In `yaml` and `json` keys, `*` matches every item at one level. For example, `servers.*.port` sets the port of every entry under `servers`. Only the first `*` in a key works.
+在 `yaml` 和 `json` 的键中，`*` 匹配某一层级的所有项。例如，`servers.*.port` 会设置 `servers` 下每个条目的端口。键中只有第一个 `*` 生效。
 
 <ConfigParserPlayground />
 
-## Copy Settings From
+## 复制设置自
 
-**Copy Settings From** makes an egg inherit another egg's Process Management settings. These fields, if left empty, come from the chosen egg: the stop command, the start, log, and configuration file settings, and the features.
+**复制设置来源** 使 egg 继承另一个 egg 的进程管理设置。以下字段如果留空，将取自所选 egg：停止命令，启动、日志和配置文件设置，以及功能。
 
-This avoids repeating settings across similar eggs, such as several Minecraft server types. Copying goes one level only: settings the chosen egg copies from another egg are not passed on.
+这样可避免在相似 egg 之间重复设置，例如多种 Minecraft 服务器类型。复制仅限一层：所选 egg 从其他 egg 复制的设置不会被传递。
 
-Only these settings are copied. The copying egg still needs its own startup command, Docker images, and variables.
+只会复制这些设置。复制的 egg 仍然需要自己的启动命令、Docker 镜像和变量。

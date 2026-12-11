@@ -1,17 +1,17 @@
 ---
-title: Upgrading Wings
-description: Guide for upgrading Wings to newer versions
+title: 升级 Wings
+description: 将 Wings 升级到较新版本的指南
 ---
 
-Upgrading Wings is a painless process and should take less than a minute to complete.
+升级 Wings 是一个轻松的过程，应能在不到一分钟内完成。
 
-## Wings Version Requirements
+## Wings 版本要求
 
-Each version of Pterodactyl Panel also has a corresponding minimum version of Wings that
-is required for it to run. Please see the chart below for how these versions line up. In
-most cases your base Wings version should match that of your Panel.
+Pterodactyl Panel 的每个版本都有对应的最低 Wings 版本要求，
+才能运行。请参阅下表了解这些版本如何对应。在大多数情况下，
+你的基础 Wings 版本应与面板版本保持一致。
 
-| Panel Version | Wings Version | Supported |
+| 面板版本 | Wings 版本 | 受支持 |
 | ------------- | ------------- | --------- |
 | 1.0.x         | 1.0.x         |           |
 | 1.1.x         | 1.1.x         |           |
@@ -26,12 +26,12 @@ most cases your base Wings version should match that of your Panel.
 | 1.10.x        | 1.7.x         |           |
 | **1.11.x**    | **1.11.x**    | ✅         |
 
-*NOTE: There are no 1.8.x, 1.9.x, or 1.10.x releases of Wings.*
+*注意：Wings 没有 1.8.x、1.9.x 或 1.10.x 版本。*
 
-## Download Updated Binary
+## 下载更新的二进制文件
 
-First, download the updated wings binary into `/usr/local/bin`. You will need to stop Wings briefly. _Your running
-servers **will not** be affected._
+首先，将更新后的 wings 二进制文件下载到 `/usr/local/bin`。你需要短暂停止 Wings。_你正在运行的
+服务器**不会**受到影响。_
 
 ```bash
 systemctl stop wings
@@ -39,10 +39,10 @@ curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/l
 chmod u+x /usr/local/bin/wings
 ```
 
-## Restart Process
+## 重启进程
 
-Finally, restart the wings process. Your running servers will not be affected and any open
-connections to the instance will re-connect automatically.
+最后，重启 wings 进程。你正在运行的服务器不会受到影响，任何到该实例的已打开
+连接都将自动重新连接。
 
 ```bash
 systemctl restart wings

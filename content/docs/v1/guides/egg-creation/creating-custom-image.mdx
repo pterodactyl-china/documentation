@@ -1,19 +1,19 @@
 ---
-title: Creating a Custom Docker Image
-description: Build custom Docker images for use with Pterodactyl eggs
+title: 创建自定义 Docker 镜像
+description: 构建用于 Pterodactyl egg 的自定义 Docker 镜像
 ---
 
 <Callout type="warn">
-All Pterodactyl containers must set `USER=container` and `HOME=/home/container` as environment variables, with `/home/container` as the working directory.
+所有 Pterodactyl 容器都必须将 `USER=container` 和 `HOME=/home/container` 设置为环境变量，并以 `/home/container` 作为工作目录。
 </Callout>
 
-This guide explains how to create a custom Docker image for use with Pterodactyl eggs, using a modern base example from the [Pterodactyl yolks repository](https://github.com/pterodactyl/yolks/tree/main).
+本指南说明如何创建用于 Pterodactyl egg 的自定义 Docker 镜像，使用来自 [Pterodactyl yolks 仓库](https://github.com/pterodactyl/yolks/tree/main)的现代基础示例。
 
-Docker images define the environment in which a server runs — what software is installed, what versions are used, and how everything is launched. Custom images allow you to add packages or modify behavior beyond what official yolks provide.
+Docker 镜像定义了服务器运行的环境——安装了哪些软件、使用哪些版本，以及一切如何启动。自定义镜像允许你添加软件包或修改行为，超越官方 yolks 所提供的范围。
 
-## Dockerfile Example
+## Dockerfile 示例
 
-Here's a full Dockerfile example using Java 21 as the base image:
+以下是使用 Java 21 作为基础镜像的完整 Dockerfile 示例：
 
 ```dockerfile
 FROM --platform=$TARGETOS/$TARGETARCH eclipse-temurin:21-jdk-jammy
@@ -50,55 +50,55 @@ ENTRYPOINT ["/usr/bin/tini", "-g", "--"]
 CMD ["/entrypoint.sh"]
 ```
 
-## Breakdown of the Dockerfile
+## Dockerfile 详解
 
-### Base Image
+### 基础镜像
 ```dockerfile
 FROM --platform=$TARGETOS/$TARGETARCH eclipse-temurin:21-jdk-jammy
 ```
-Uses Eclipse Temurin Java 21 JDK on Ubuntu Jammy. The `--platform` flag ensures compatibility with different system architectures.
+在 Ubuntu Jammy 上使用 Eclipse Temurin Java 21 JDK。`--platform` 标志确保与不同系统架构的兼容性。
 
-### Metadata Labels
+### 元数据标签
 ```dockerfile
 LABEL author="..."
 ```
-Provides metadata such as author, source, and license. Useful for documentation.
+提供作者、来源和许可证等元数据。对文档很有用。
 
-### Dependencies
+### 依赖
 ```dockerfile
 RUN apt update -y && apt install -y [...]
 ```
-Installs useful server packages:
+安装有用的服务器软件包：
 
-- `curl`, `lsof`, `openssl`: Common CLI tools.
-- `fontconfig`, `libfreetype6`: Support Java-based GUI rendering.
-- `tini`: Handles signal forwarding and zombie reaping.
+- `curl`、`lsof`、`openssl`：常用 CLI 工具。
+- `fontconfig`、`libfreetype6`：支持基于 Java 的 GUI 渲染。
+- `tini`：处理信号转发和僵尸进程回收。
 
-### Environment & Working Directory
+### 环境与工作目录
 ```dockerfile
 ENV USER=container HOME=/home/container
 WORKDIR /home/container
 ```
-Sets the required environment variables and default working directory.
+设置所需的环境变量和默认工作目录。
 
-### Entrypoint Setup
+### Entrypoint 设置
 ```dockerfile
 COPY --chmod=755 ./entrypoint.sh /entrypoint.sh
 ```
-Copies the startup script and ensures it's executable.
+复制启动脚本并确保其可执行。
 
-### Entry Command
+### Entry 命令
 ```dockerfile
 ENTRYPOINT ["/usr/bin/tini", "-g", "--"]
 CMD ["/entrypoint.sh"]
 ```
-Uses `tini` to launch the container and execute the custom startup script.
+使用 `tini` 启动容器并执行自定义启动脚本。
 
-## Example entrypoint.sh
+## entrypoint.sh 示例
 
-In order to complete this Dockerfile, we will need an `entrypoint.sh` file which tells Docker how to run this specific server type.
+为了完善此 Dockerfile，我们需要一个 `entrypoint.sh` 文件，它告诉 Docker 如何运行此特定服务器类型。
 
-These entrypoint files are actually fairly abstracted, and the Daemon will pass in the start command as an environment variable before processing it and then executing the command.
+这些 entrypoint 文件实际上相当抽象，Daemon 会在处理并执行命令之前，将启动命令作为环境变量传入。
 
 ```bash
 #!/bin/bash
@@ -130,15 +130,15 @@ printf "\033[1m\033[33mcontainer@pterodactyl~ \033[0m%s\n" "$PARSED"
 eval ${PARSED}
 ```
 
-### Breakdown
+### 详解
 
-- Navigates to the working directory.
-- Outputs the Java version for confirmation.
-- Processes and expands the Pterodactyl `STARTUP` variable.
-- Executes the startup command.
+- 导航到工作目录。
+- 输出 Java 版本以供确认。
+- 处理并展开 Pterodactyl 的 `STARTUP` 变量。
+- 执行启动命令。
 
-## Final Notes
+## 最后说明
 
-- Must set `ENV USER=container HOME=/home/container` and `WORKDIR /home/container`.
-- Build and test locally with: `docker build -t my-image .`
-- Push images to Docker Hub or a private registry and specify them in the egg under Docker Image, or run the image locally first if you want to ensure it functions as expected.
+- 必须设置 `ENV USER=container HOME=/home/container` 和 `WORKDIR /home/container`。
+- 使用以下命令在本地构建并测试：`docker build -t my-image .`
+- 将镜像推送到 Docker Hub 或私有注册表，并在 egg 的 Docker Image 下指定它们，或者如果你希望确保其按预期运行，先在本地运行镜像。

@@ -6,7 +6,7 @@ const withMDX = createMDX();
 const config = {
     reactStrictMode: true,
     output: 'standalone',
-    // Served at the root of docs.pterodactyl.io. The site used to live under
+    // Served at the root of docs.pterodactyl.top. The site used to live under
     // /docs, so every link shared before the move still has to land.
     async redirects() {
         return [

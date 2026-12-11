@@ -1,28 +1,28 @@
 ---
-title: Additional Configuration
-description: Advanced configuration options for Wings
+title: 附加配置
+description: Wings 的高级配置选项
 ---
 
 <Callout type="warn">
-These are advanced configurations for Wings. You risk breaking Wings and making containers unusable if
-you misconfigure something. Proceed only if you know what each configuration value does.
+这些是 Wings 的高级配置。如果配置错误，你可能会破坏 Wings 并使容器无法使用。
+只有在你了解每个配置值的作用时才继续。
 </Callout>
 
-You must apply all changes to your Wings `config.yml` file located at `/etc/pterodactyl` and restart wings. Verify your config file using [Yaml Lint](http://www.yamllint.com/) should you receive errors related to YAML parsing.
+你必须将所有更改应用到位于 `/etc/pterodactyl` 的 Wings `config.yml` 文件，并重启 wings。如果你收到与 YAML 解析相关的错误，请使用 [Yaml Lint](http://www.yamllint.com/) 验证你的配置文件。
 
-## Private Registries
+## 私有注册表
 
-You can use these settings to authenticate against (private) docker registries when pulling images.
+你可以在拉取镜像时使用这些设置对（私有）docker 注册表进行身份验证。
 
-### Available Keys
+### 可用键
 
-| Setting Key | Default Value | Notes             |
+| 设置键 | 默认值 | 备注             |
 | ----------- | :-----------: | ----------------- |
-| name        |     null      | Registry address  |
-| username    |     null      | Registry username |
-| password    |     null      | Registry password |
+| name        |     null      | 注册表地址  |
+| username    |     null      | 注册表用户名 |
+| password    |     null      | 注册表密码 |
 
-### Example of usage
+### 用法示例
 
 ```yml
 docker:
@@ -32,15 +32,15 @@ docker:
       password: "registrypassword"
 ```
 
-## Custom Network Interfaces
+## 自定义网络接口
 
-You can change the network interface that Wings uses for all containers by editing the network name; it is by default set to `pterodactyl_nw`. For example, to enable Docker host mode change the network name to `host`.
+你可以通过编辑网络名称来更改 Wings 用于所有容器的网络接口；默认设置为 `pterodactyl_nw`。例如，要启用 Docker host 模式，请将网络名称更改为 `host`。
 
 <Callout type="warn">
-Changing network mode to `host` grants Pterodactyl direct access to all machine interfaces and Panel users can bind to any IP or Port even if it's not allocated to their container. You will lose all benefits of Docker network isolation. It is not recommended for public installations that are hosting other users' servers.
+将网络模式更改为 `host` 会使 Pterodactyl 直接访问机器的所有接口，面板用户可以绑定到任何 IP 或端口，即使它未分配给他们的容器。你将失去 Docker 网络隔离的所有好处。对于托管其他用户服务器的公共安装，不推荐这样做。
 </Callout>
 
-### Example of usage
+### 用法示例
 
 ```yml
 docker:
@@ -49,24 +49,24 @@ docker:
     network_mode: host
 ```
 
-After making changes, the following commands will stop the Wings, remove the Pterodactyl network, and start the Wings again. Run at your own risk.
+进行更改后，以下命令将停止 Wings、删除 Pterodactyl 网络，然后重新启动 Wings。请自行承担风险运行。
 `systemctl stop wings && docker network rm pterodactyl_nw && systemctl start wings`
 
-## Enabling Cloudflare proxy
+## 启用 Cloudflare 代理
 
-Cloudflare proxying of the Wings isn't beneficial since users will be connecting to the machine directly and bypassing any Cloudflare protection. As such, your Node machine IP will still be exposed.
+对 Wings 使用 Cloudflare 代理并没有好处，因为用户会直接连接到机器并绕过任何 Cloudflare 保护。因此，你节点机器的 IP 仍会暴露。
 
-To enable Cloudflare proxy, you must change the Wings port to one of the Cloudflare HTTPS ports with caching enabled (more info [here](https://developers.cloudflare.com/fundamentals/get-started/reference/network-ports/)), such as 8443, because Cloudflare only supports HTTP on port 8080. Select your Node in the Admin Panel, and on the settings tab, change the port. Make sure that you set "Not Behind Proxy" when using Full SSL settings in Cloudflare. Then on Cloudflare dashboard, your FQDN must have an orange cloud enabled beside it.
+要启用 Cloudflare 代理，你必须将 Wings 端口更改为启用了缓存的 Cloudflare HTTPS 端口之一（更多信息见[此处](https://developers.cloudflare.com/fundamentals/get-started/reference/network-ports/)），例如 8443，因为 Cloudflare 仅在端口 8080 上支持 HTTP。在管理面板中选择你的节点，并在设置标签上更改端口。确保在 Cloudflare 中使用 Full SSL 设置时设置 "Not Behind Proxy"。然后在 Cloudflare 仪表板上，你的 FQDN 旁边必须启用橙色云朵。
 
-You are unable to proxy the SFTP port through Cloudflare unless you have their enterprise plan.
+除非你拥有他们的企业套餐，否则你无法通过 Cloudflare 代理 SFTP 端口。
 
-## Container PID Limit
+## 容器 PID 限制
 
-You can change the total number of processes that can be active in a container at any given moment by changing the `container_pid_limit` value. The default value is `512`.
-You can set it to `0` to disable the limit completely. However, this is _not_ recommended as the limit prevents malicious overloading of the node.
-Restart wings and your game server to apply the new limit.
+你可以通过更改 `container_pid_limit` 值来更改在任意给定时刻容器中可以处于活动状态的进程总数。默认值为 `512`。
+你可以将其设置为 `0` 以完全禁用限制。但是，_不_建议这样做，因为该限制可防止对节点的恶意过载。
+重启 wings 和你的游戏服务器以应用新限制。
 
-### Example of usage
+### 用法示例
 
 ```yml
 docker:
@@ -75,22 +75,22 @@ docker:
   ...
 ```
 
-## Throttles Limits
+## 节流限制
 
-You can use these settings to adjust or completely disable throttling.
+你可以使用这些设置调整或完全禁用节流。
 
-| Setting Key           | Default Value | Notes                                                                                                                               |
+| 设置键           | 默认值 | 备注                                                                                                                               |
 | :-------------------- | :-----------: | ----------------------------------------------------------------------------------------------------------------------------------- |
-| enabled               |     true      | Whether or not the throttler is enabled                                                                                             |
-| lines                 |     2000      | Total lines that can be output in a given line_reset_interval period                                                                |
-| maximum_trigger_count |       5       | Amount of times throttle limit can be triggered before the server will be stopped                                                   |
-| line_reset_interval   |      100      | The amount of time after which the number of lines processed is reset to 0                                                          |
-| decay_interval        |     10000     | Time in milliseconds that must pass without triggering throttle limit before trigger count is decremented                           |
-| stop_grace_period     |      15       | Time that a server is allowed to be stopping for before it is terminated forcefully if it triggers output throttle                  |
-| write_limit           |       0       | Impose I/O write limit for backups to the disk, 0 = unlimited. Value greater than 0 throttles write speed to the set value in MiB/s |
-| download_limit        |       0       | Impose a Network I/O read limit for archives, 0 = unlimited. Value greater than 0 throttles read speed to the set value in MiB/s    |
+| enabled               |     true      | 节流器是否启用                                                                                             |
+| lines                 |     2000      | 在给定的 line_reset_interval 周期内可以输出的总行数                                                                |
+| maximum_trigger_count |       5       | 在服务器被停止之前可以触发节流限制的次数                                                   |
+| line_reset_interval   |      100      | 在此时间之后，已处理的行数重置为 0                                                          |
+| decay_interval        |     10000     | 在触发次数递减之前必须经过的毫秒数（期间未触发节流限制）                           |
+| stop_grace_period     |      15       | 如果触发了输出节流，服务器在被强制终止之前允许处于停止状态的时间                  |
+| write_limit           |       0       | 对备份到磁盘施加 I/O 写入限制，0 = 不限制。大于 0 的值将以 MiB/s 为单位限制写入速度 |
+| download_limit        |       0       | 对归档施加网络 I/O 读取限制，0 = 不限制。大于 0 的值将以 MiB/s 为单位限制读取速度    |
 
-### Example of usage
+### 用法示例
 
 ```yml
 throttles:
@@ -102,16 +102,16 @@ throttles:
   stop_grace_period: 15
 ```
 
-## Installer Limits
+## 安装器限制
 
-Defines the limits on the installer containers that prevents a server's installation process from unintentionally consuming more resources than expected. This is used in conjunction with the server's defined limits. Whichever value is higher will take precedence in the install containers.
+定义安装器容器的限制，防止服务器的安装过程意外消耗超出预期的资源。这与服务器已定义的限制结合使用。在安装容器中，较高的值将优先。
 
-| Setting Key | Default Value | Notes                                                                                                       |
+| 设置键 | 默认值 | 备注                                                                                                       |
 | :---------- | :-----------: | ----------------------------------------------------------------------------------------------------------- |
-| memory      |     1024      | The maximum amount of memory install container can use unless server memory limit is higher than this value |
-| cpu         |      100      | The maximum amount of cpu install container can use unless server cpu limit is higher than this value       |
+| memory      |     1024      | 安装容器可以使用的最大内存量，除非服务器内存限制高于此值 |
+| cpu         |      100      | 安装容器可以使用的最大 cpu 量，除非服务器 cpu 限制高于此值       |
 
-### Example of usage
+### 用法示例
 
 ```yml
 installer_limits:
@@ -119,16 +119,16 @@ installer_limits:
   cpu: 100
 ```
 
-## Other values
+## 其他值
 
-More commonly discussed values. View all Wings config values and explanations in [these two files.](https://github.com/pterodactyl/wings/tree/develop/config)
+更常被讨论的值。在[这两个文件](https://github.com/pterodactyl/wings/tree/develop/config)中查看所有 Wings 配置值及说明。
 
-| Setting Key                | Default Value | Notes                                                                                                                                                      |
+| 设置键                | 默认值 | 备注                                                                                                                                                      |
 | -------------------------- | :-----------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| debug                      |     false     | Force Wings to run in debug mode                                                                                                                           |
-| tmpfs_size                 |      100      | The size of the /tmp directory in MB when mounted into a container                                                                                         |
-| websocket_log_count        |      150      | The number of lines to display in the console                                                                                                              |
-| detect_clean_exit_as_crash |     true      | Mark server as crashed if it's stopped without user interaction, e.g., not pressing stop button                                                            |
-| (crash detection) timeout  |      60       | Timeout between server crashes that will not cause the server to be automatically restarted                                                                |
-| app_name                   | "Pterodactyl" | Changes the name of the daemon, shown in the panel's game console                                                                                          |
-| check_permissions_on_boot  |     true      | Check all file permissions on each boot. Disable this when you have a very large amount of files and the server startup is hanging on checking permissions |
+| debug                      |     false     | 强制 Wings 以调试模式运行                                                                                                                           |
+| tmpfs_size                 |      100      | 挂载到容器中时 /tmp 目录的大小（以 MB 为单位）                                                                                         |
+| websocket_log_count        |      150      | 在控制台中显示的行数                                                                                                              |
+| detect_clean_exit_as_crash |     true      | 如果服务器在没有用户交互的情况下停止（例如未按下停止按钮），则将其标记为崩溃                                                            |
+| (crash detection) timeout  |      60       | 在服务器崩溃之间的超时时间，在此期间不会导致服务器自动重启                                                                |
+| app_name                   | "Pterodactyl" | 更改 daemon 的名称，显示在面板的游戏控制台中                                                                                          |
+| check_permissions_on_boot  |     true      | 每次启动时检查所有文件权限。当你有大量文件且服务器启动因检查权限而挂起时，禁用此项 |

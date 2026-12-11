@@ -1,26 +1,26 @@
 ---
-title: Webserver Configuration
-description: Configure NGINX, Apache, or Caddy to serve the Panel.
+title: Web 服务器配置
+description: 配置 NGINX、Apache 或 Caddy 以提供面板服务。
 ---
 
-## Introduction
+## 简介
 
-The web server passes requests to PHP and serves `/var/www/pterodactyl/public`. Pick your web server and enter your Panel's domain or IP address; the configuration below fills them in.
+Web 服务器把请求传递给 PHP，并提供 `/var/www/pterodactyl/public`。请选择你的 Web 服务器并输入面板的域名或 IP 地址；下方的配置会填入它们。
 
 <Callout type="warn">
-SSL configurations need a certificate for your domain first, or the web server will not start. See [Creating SSL Certificates](../guides/tutorials/ssl-certificates.mdx). Caddy with automatic SSL creates its own.
+SSL 配置需要先为你的域名准备好证书，否则 Web 服务器将无法启动。参见[创建 SSL 证书](../guides/tutorials/ssl-certificates.mdx)。带自动 SSL 的 Caddy 会自行创建证书。
 </Callout>
 
 <SetupPanel fields={['domain', 'webserver', 'ssl', 'php', 'path']} />
 
 <ShowFor webserver="nginx" ssl={true}>
-Remove the default NGINX site:
+移除默认的 NGINX 站点：
 
 ```bash
 rm /etc/nginx/sites-enabled/default
 ```
 
-Create `/etc/nginx/sites-available/pterodactyl.conf`:
+创建 `/etc/nginx/sites-available/pterodactyl.conf`：
 
 ```nginx title="pterodactyl.conf"
 server {
@@ -96,7 +96,7 @@ server {
 }
 ```
 
-Enable the site and restart NGINX:
+启用该站点并重启 NGINX：
 
 ```bash
 ln -s /etc/nginx/sites-available/pterodactyl.conf /etc/nginx/sites-enabled/pterodactyl.conf
@@ -105,13 +105,13 @@ systemctl restart nginx
 </ShowFor>
 
 <ShowFor webserver="nginx" ssl={false}>
-Remove the default NGINX site:
+移除默认的 NGINX 站点：
 
 ```bash
 rm /etc/nginx/sites-enabled/default
 ```
 
-Create `/etc/nginx/sites-available/pterodactyl.conf`:
+创建 `/etc/nginx/sites-available/pterodactyl.conf`：
 
 ```nginx title="pterodactyl.conf"
 server {
@@ -169,7 +169,7 @@ server {
 }
 ```
 
-Enable the site and restart NGINX:
+启用该站点并重启 NGINX：
 
 ```bash
 ln -s /etc/nginx/sites-available/pterodactyl.conf /etc/nginx/sites-enabled/pterodactyl.conf
@@ -178,14 +178,14 @@ systemctl restart nginx
 </ShowFor>
 
 <ShowFor webserver="apache" ssl={true}>
-Install Apache and its PHP module, then disable the default site:
+安装 Apache 及其 PHP 模块，然后禁用默认站点：
 
 ```bash
 apt -y install apache2 libapache2-mod-php8.3
 a2dissite 000-default.conf
 ```
 
-Create `/etc/apache2/sites-available/pterodactyl.conf`:
+创建 `/etc/apache2/sites-available/pterodactyl.conf`：
 
 ```apache title="pterodactyl.conf"
 <VirtualHost *:80>
@@ -225,7 +225,7 @@ Create `/etc/apache2/sites-available/pterodactyl.conf`:
 </VirtualHost>
 ```
 
-Enable the site and its modules, and restart Apache:
+启用该站点及其模块，然后重启 Apache：
 
 ```bash
 a2ensite pterodactyl.conf
@@ -235,14 +235,14 @@ systemctl restart apache2
 </ShowFor>
 
 <ShowFor webserver="apache" ssl={false}>
-Install Apache and its PHP module, then disable the default site:
+安装 Apache 及其 PHP 模块，然后禁用默认站点：
 
 ```bash
 apt -y install apache2 libapache2-mod-php8.3
 a2dissite 000-default.conf
 ```
 
-Create `/etc/apache2/sites-available/pterodactyl.conf`:
+创建 `/etc/apache2/sites-available/pterodactyl.conf`：
 
 ```apache title="pterodactyl.conf"
 <VirtualHost *:80>
@@ -270,7 +270,7 @@ Create `/etc/apache2/sites-available/pterodactyl.conf`:
 </VirtualHost>
 ```
 
-Enable the site and the rewrite module, and restart Apache:
+启用该站点和 rewrite 模块，然后重启 Apache：
 
 ```bash
 a2ensite pterodactyl.conf
@@ -280,9 +280,9 @@ systemctl restart apache2
 </ShowFor>
 
 <ShowFor webserver="caddy" ssl={true}>
-Caddy gets and renews a certificate automatically. Your domain must point at the server, and ports 80 and 443 must be reachable from the internet.
+Caddy 会自动获取并续期证书。你的域名必须指向该服务器，并且 80 和 443 端口必须可从互联网访问。
 
-Replace the contents of `/etc/caddy/Caddyfile` with:
+把 `/etc/caddy/Caddyfile` 的内容替换为：
 
 ```text title="Caddyfile"
 {
@@ -339,9 +339,9 @@ Replace the contents of `/etc/caddy/Caddyfile` with:
 }
 ```
 
-Behind Cloudflare's proxy, Caddy needs a DNS challenge to get its certificate. See [Caddy's documentation](https://caddyserver.com/docs/automatic-https#dns-challenge).
+在 Cloudflare 的代理之后，Caddy 需要通过 DNS 质询来获取证书。参见 [Caddy 的文档](https://caddyserver.com/docs/automatic-https#dns-challenge)。
 
-Restart Caddy:
+重启 Caddy：
 
 ```bash
 systemctl restart caddy
@@ -349,7 +349,7 @@ systemctl restart caddy
 </ShowFor>
 
 <ShowFor webserver="caddy" ssl={false}>
-Replace the contents of `/etc/caddy/Caddyfile` with:
+把 `/etc/caddy/Caddyfile` 的内容替换为：
 
 ```text title="Caddyfile"
 {
@@ -404,13 +404,13 @@ Replace the contents of `/etc/caddy/Caddyfile` with:
 }
 ```
 
-Restart Caddy:
+重启 Caddy：
 
 ```bash
 systemctl restart caddy
 ```
 </ShowFor>
 
-## After Configuring Your Web Server
+## 配置 Web 服务器之后
 
-Open your Panel's address and sign in with the user you created. If you switched from HTTP to HTTPS, make sure `APP_URL` in `.env` starts with `https://`, then run `php artisan config:clear`.
+打开面板地址，并使用你创建的用户登录。如果你从 HTTP 切换到了 HTTPS，请确认 `.env` 中的 `APP_URL` 以 `https://` 开头，然后运行 `php artisan config:clear`。

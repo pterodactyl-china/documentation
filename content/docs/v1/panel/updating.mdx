@@ -1,26 +1,26 @@
 ---
-title: Updating the Panel
-description: Guide for updating Pterodactyl Panel within the 1.x series
+title: 更新面板
+description: 在 1.x 系列内更新 Pterodactyl Panel 的指南
 ---
 
 
 
-This documentation covers the process for updating within the `1.x` series of releases. This means updating from
-— for example — `1.11.x` to `1.12.x`.
+本文档涵盖在 `1.x` 系列发行版内更新的过程。这意味着从
+——例如——`1.11.x` 更新到 `1.12.x`。
 
-<Callout type="warn" title="Upgrading to 2.0">
-Do not use these steps to upgrade to 2.0. They unpack the new version on top of your current files, which leaves a
-2.0 Panel offline. For the same reason, do not pass a 2.x version to `php artisan p:upgrade --release`. To upgrade to
-2.0, follow [Upgrading From 1.x](/v2/upgrading/upgrading-from-v1).
+<Callout type="warn" title="升级到 2.0">
+不要使用这些步骤升级到 2.0。它们会将新版本解包覆盖到你的当前文件之上，这会使
+2.0 面板无法上线。出于同样的原因，不要将 2.x 版本传给 `php artisan p:upgrade --release`。要升级到
+2.0，请遵循[从 1.x 升级](/v2/upgrading/upgrading-from-v1)。
 </Callout>
 
-## Panel Version Requirements
+## 面板版本要求 [#panel-version-requirements]
 
-Each version of Pterodactyl Panel also has a corresponding minimum version of Wings that
-is required for it to run. Please see the chart below for how these versions line up. In
-most cases your base Wings version should match that of your Panel.
+Pterodactyl Panel 的每个版本都有对应的最低 Wings 版本要求，
+才能运行。请参阅下表了解这些版本如何对应。在大多数情况下，
+你的基础 Wings 版本应与面板版本保持一致。
 
-| Panel Version | Wings Version | Supported | PHP Versions          |
+| 面板版本 | Wings 版本 | 受支持 | PHP 版本          |
 | ------------- | ------------- | --------- | --------------------- |
 | 1.0.x         | 1.0.x         |           | 7.3, 7.4              |
 | 1.1.x         | 1.1.x         |           | 7.3, 7.4              |
@@ -37,17 +37,17 @@ most cases your base Wings version should match that of your Panel.
 | **1.12.x**    | **1.12.x**    | ✅        | 8.2, **8.3**           |
 
 <Callout>
-There are no 1.8.x, 1.9.x, or 1.10.x releases of Wings.
+Wings 没有 1.8.x、1.9.x 或 1.10.x 版本。
 </Callout>
 
-## Update Dependencies
+## 更新依赖
 
-- PHP `8.2`, or `8.3` (recommended)
+- PHP `8.2` 或 `8.3`（推荐）
 - Composer `2.X`
 
-**Before continuing**, please ensure that your system and web server configuration has been upgraded to at least PHP 8.2 by running `php -v` and Composer 2 by running `composer --version`. You
-should see an output similar to the result below. If you do not see at least PHP 8.2 and Composer 2, you will need to upgrade by following
-our [PHP Upgrade Guide](/v1/guides/configuration/php-upgrade) and return to this documentation afterward.
+**在继续之前**，请通过运行 `php -v` 和 `composer --version` 确保你的系统和 Web 服务器配置已升级到至少 PHP 8.2 和 Composer 2。你
+应该看到与下面结果类似的输出。如果你没有看到至少 PHP 8.2 和 Composer 2，你需要按照
+我们的 [PHP 升级指南](/v1/guides/configuration/php-upgrade)进行升级，然后返回本文档。
 
 ```shell
 vagrant@pterodactyl:~/app$ php -v
@@ -60,15 +60,15 @@ vagrant@pterodactyl:~/app$ composer --version
 Composer version 2.8.12 2025-09-19 13:41:59
 ```
 
-## Upgrade Steps
+## 升级步骤
 
-Follow the steps below to upgrade your Panel to the latest version.
+按照以下步骤将面板升级到最新版本。
 
-### Enter Maintenance Mode
+### 进入维护模式
 
-Whenever you are performing an update you should be sure to place your Panel into maintenance mode. This will prevent
-users from encountering unexpected errors and ensure everything can be updated before users encounter
-potentially new features.
+每当你执行更新时，都应确保将面板置于维护模式。这将防止
+用户遇到意外错误，并确保在用户遇到可能的新功能之前
+一切都能完成更新。
 
 ```bash
 cd /var/www/pterodactyl
@@ -76,56 +76,56 @@ cd /var/www/pterodactyl
 php artisan down
 ```
 
-### Download the Update
+### 下载更新
 
-The first step in the update process is to download the new panel files from GitHub. The command below will download
-the release archive for the latest 1.x release (1.15.3 at the time of writing) and will automatically unpack the archive
-into your current folder. Do not replace the version with `latest`: once 2.0 is published, `latest` points at 2.0.
+更新过程的第一步是从 GitHub 下载新的面板文件。下面的命令将下载
+最新的 1.x 发行版归档（撰写时为 1.15.3），并会自动将归档解包
+到你当前的文件夹中。不要把版本替换为 `latest`：一旦 2.0 发布，`latest` 就指向 2.0。
 
 ```bash
 curl -L https://github.com/pterodactyl/panel/releases/download/v1.15.3/panel.tar.gz | tar -xzv
 ```
 
-Once all of the files are downloaded we need to set the correct permissions on the cache and storage directories to avoid
-any webserver related errors.
+下载完所有文件后，我们需要在缓存和存储目录上设置正确的权限，以避免
+任何与 Web 服务器相关的错误。
 
 ```bash
 chmod -R 755 storage/* bootstrap/cache
 ```
 
-### Update Dependencies
+### 更新依赖
 
-After you've downloaded all of the new files you will need to upgrade the core components of the panel. To do this,
-simply run the commands below and follow any prompts.
+下载完所有新文件后，你需要升级面板的核心组件。为此，
+只需运行下面的命令并按照提示操作。
 
 ```bash
 composer install --no-dev --optimize-autoloader
 ```
 
-### Clear Compiled Template Cache
+### 清除编译模板缓存
 
-You'll also want to clear the compiled template cache to ensure that new and modified templates show up correctly for
-users.
+你还需要清除编译模板缓存，以确保新增和修改的模板能正确地向
+用户显示。
 
 ```bash
 php artisan view:clear
 php artisan config:clear
 ```
 
-### Database Updates
+### 数据库更新
 
-You'll also need to update your database schema for the newest version of Pterodactyl. Running the command below
-will update the schema and ensure the default eggs we ship are up to date (and add any new ones we might have). Just
-remember, _never edit core eggs we ship_! They will be overwritten by this update process.
+你还需要为新版本的 Pterodactyl 更新数据库架构。运行下面的命令
+将更新架构并确保我们随附的默认 egg 保持最新（并添加我们可能拥有的任何新 egg）。请记住，
+_绝不要编辑我们随附的核心 egg_！它们将被此更新过程覆盖。
 
 ```bash
 php artisan migrate --seed --force
 ```
 
-### Set Permissions
+### 设置权限
 
-The last step is to set the proper owner of the files to be the user that runs your webserver. In most cases this
-is `www-data` but can vary from system to system — sometimes being `nginx`, `caddy`, `apache`, or even `nobody`.
+最后一步是将文件的正确所有者设置为运行你 Web 服务器的用户。在大多数情况下，
+这是 `www-data`，但可能因系统而异——有时是 `nginx`、`caddy`、`apache`，甚至 `nobody`。
 
 ```bash
 # If using NGINX, Apache or Caddy (not on RHEL / Rocky Linux / AlmaLinux)
@@ -138,25 +138,25 @@ chown -R nginx:nginx /var/www/pterodactyl/*
 chown -R apache:apache /var/www/pterodactyl/*
 ```
 
-### Restarting Queue Workers
+### 重启队列工作进程
 
-After _every_ update you should restart the queue worker to ensure that the new code is loaded in and used.
+在_每次_更新后，你都应重启队列工作进程，以确保加载并使用新代码。
 
 ```bash
 php artisan queue:restart
 ```
 
-### Exit Maintenance Mode
+### 退出维护模式
 
-Now that everything has been updated you need to exit maintenance mode so that the Panel can resume accepting
-connections.
+现在所有内容都已更新，你需要退出维护模式，以便面板可以恢复接受
+连接。
 
 ```bash
 php artisan up
 ```
 
-### Telemetry
+### 遥测
 
-Since 1.11, Pterodactyl will collect anonymous telemetry to help us better understand how the
-software is being used. To learn more about this feature and to opt-out, please see our [Telemetry](/v1/panel/additional-configuration#telemetry)
-documentation. Remember to continue with the rest of the upgrade.
+自 1.11 起，Pterodactyl 将收集匿名遥测数据，以帮助我们更好地了解
+软件的使用方式。要了解有关此功能的更多信息并选择退出，请参阅我们的[遥测](/v1/panel/additional-configuration#telemetry)
+文档。请记住继续完成升级的其余部分。

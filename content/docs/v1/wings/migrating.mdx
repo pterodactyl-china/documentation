@@ -1,24 +1,22 @@
 ---
-title: Migrating to Wings
-description: Guide for migrating from the old Node.JS daemon to Wings
+title: 迁移到 Wings
+description: 从旧的 Node.JS 守护进程 迁移到 Wings 的指南
 ---
 
-This guide is for people looking to migrate from the old Node.JS daemon to Wings. Please see the
-[install guide](/v1/wings/installing) if you are trying to install Wings for the first time on
-a new node.
+本指南适用于希望从旧的 Node.JS 守护进程 迁移到 Wings 的用户。如果你要尝试在
+新节点上首次安装 Wings，请参阅[安装指南](/v1/wings/installing)。
 
-<Callout type="error" title="Panel Version Requirement">
-You **must** be running Pterodactyl Panel 1.X in order to use Wings.
+<Callout type="error" title="面板版本要求">
+你**必须**运行 Pterodactyl Panel 1.X 才能使用 Wings。
 </Callout>
 
-You'll have a brief offline period as you perform this process, however no running game processes
-will be affected. Plus, chances are your Panel will be offline (or in maintenance mode) during this
-so your users should not notice anything out of the ordinary.
+在执行此过程时，你会有一段短暂的离线时间，但不会影响任何正在运行的游戏进程。
+此外，你的面板很可能在此期间处于离线（或维护模式），因此你的用户不应该注意到任何异常。
 
-## Install Wings
+## 安装 Wings
 
-The first step for installing the daemon is to make sure we have the required directory structure setup. To do so,
-run the commands below which will create the base directory and download the wings executable.
+安装 daemon 的第一步是确保我们已设置所需的目录结构。为此，
+运行下面的命令，它将创建基础目录并下载 wings 可执行文件。
 
 ```bash
 mkdir -p /etc/pterodactyl
@@ -26,27 +24,27 @@ curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/l
 chmod u+x /usr/local/bin/wings
 ```
 
-## Copy New Configuration File
+## 复制新配置文件
 
-Once you have installed Wings, you'll need to copy over a new configuration file from the Panel. This file
-is in a new format, and should be easier for you to manage and edit in the future.
+安装好 Wings 后，你需要从面板复制一份新的配置文件。此文件
+采用新格式，将来应更易于你管理和编辑。
 
-Simply copy and paste the code block and paste it into a file called `config.yml` within the `/etc/pterodactyl`
-directory and save it.
+只需复制并粘贴代码块，将其粘贴到 `/etc/pterodactyl`
+目录中一个名为 `config.yml` 的文件里并保存。
 
 <Callout type="warn">
-Please note that any modifications you previously made to the configuration will be lost with this. If you have
-modifications to our default settings, the best option is to start Wings once with the copied configuration which
-will then populate all of the other configuration settings.
+请注意，你先前对配置所做的任何修改都将随之丢失。如果你对
+我们的默认设置做了修改，最好的选择是先使用复制的配置启动一次 Wings，
+然后它会填充所有其他配置设置。
 
-From there you can make any adjustments as necessary.
+此后你可以按需进行任何调整。
 </Callout>
 
-## Remove Old Daemon
+## 移除旧 Daemon
 
-Now that Wings is installed, we need to remove all of the old daemon code from the server since it is not being
-used anymore. To do this, simply execute the following commands — assuming your old daemon is in the default
-`/srv/daemon` directory.
+现在 Wings 已安装完毕，我们需要从服务器上移除所有旧的 daemon 代码，因为它已不再
+使用。为此，只需执行以下命令——假设你的旧 daemon 位于默认的
+`/srv/daemon` 目录中。
 
 ```bash
 # Stop the old daemon.
@@ -60,10 +58,10 @@ rm -rf /srv/daemon
 apt -y remove nodejs # or: yum remove nodejs
 ```
 
-### Remove Standalone SFTP
+### 移除独立 SFTP
 
-If you've used the standalone SFTP server with the old daemon, we need to remove it's systemd service as well, as it's no longer needed.
-You can do so using the following commands.
+如果你曾将独立 SFTP 服务器与旧 daemon 一起使用，我们也需要移除它的 systemd 服务，因为它已不再需要。
+你可以使用以下命令来执行此操作。
 
 ```bash
 # stop and disable the standalone sftp
@@ -73,10 +71,10 @@ systemctl disable --now pterosftp
 rm /etc/systemd/system/pterosftp.service
 ```
 
-## Daemonize Wings
+## 守护化 Wings
 
-You'll then need to edit your existing `systemd` service file for Wings to point to the new control software. To do
-this, open `/etc/systemd/system/wings.service` and replace the entire contents of the file with the following:
+接下来，你需要编辑 Wings 现有的 `systemd` 服务文件，使其指向新的控制软件。为此，
+打开 `/etc/systemd/system/wings.service`，并将文件的全部内容替换为以下内容：
 
 ```text
 [Unit]
@@ -96,16 +94,16 @@ StartLimitInterval=600
 WantedBy=multi-user.target
 ```
 
-Then, start wings.
+然后，启动 wings。
 
 ```bash
 systemctl daemon-reload
 systemctl enable --now wings
 ```
 
-<Callout type="warn" title="What if Wings doesn't start?">
-If you encounter issues starting Wings at this point, run the following command to start Wings directly and check
-for any specific error output.
+<Callout type="warn" title="如果 Wings 无法启动怎么办？">
+如果你此时启动 Wings 遇到问题，请运行以下命令直接启动 Wings，并检查
+任何具体的错误输出。
 
 ```bash
 sudo wings --debug

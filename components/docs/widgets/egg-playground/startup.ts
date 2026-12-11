@@ -132,7 +132,7 @@ export function containerEnvironment(
   const set = (key: string, value: string, source: EnvironmentRow['source']) => {
     const previous = panel.get(key);
     if (previous && previous.source === 'Egg variable' && source === 'Panel') {
-      overwritten.push({ name: key, value: previous.value, source: previous.source, dropped: `The Panel sets ${key} itself and overwrites this variable.` });
+      overwritten.push({ name: key, value: previous.value, source: previous.source, dropped: `Panel 会自行设置 ${key} 并覆盖此变量。` });
     }
     panel.set(key, { value, source });
   };
@@ -147,13 +147,13 @@ export function containerEnvironment(
   const ip = server.ip === '127.0.0.1' ? node.dockerInterface : server.ip;
   const rows: EnvironmentRow[] = [
     { name: 'TZ', value: node.timezone, source: 'Wings' },
-    { name: 'STARTUP', value: template, source: 'Wings', note: 'The command as written, placeholders included.' },
+    { name: 'STARTUP', value: template, source: 'Wings', note: '命令原样传递，包含占位符。' },
     { name: 'SERVER_MEMORY', value: server.memory, source: 'Wings' },
     {
       name: 'SERVER_IP',
       value: ip,
       source: 'Wings',
-      note: server.ip === '127.0.0.1' ? 'Wings swaps 127.0.0.1 for the Docker network interface.' : undefined,
+      note: server.ip === '127.0.0.1' ? 'Wings 会将 127.0.0.1 替换为 Docker 网络接口。' : undefined,
     },
     { name: 'SERVER_PORT', value: server.port, source: 'Wings' },
   ];
@@ -170,8 +170,8 @@ export function containerEnvironment(
         source,
         dropped:
           index < builtIn
-            ? `Wings sets ${name} itself and skips this one.`
-            : `Another variable also becomes ${name} in the container. Wings keeps only one of them, and which one is not fixed.`,
+            ? `Wings 会自行设置 ${name} 并跳过此项。`
+            : `另一个变量在容器中也会变成 ${name}。Wings 只保留其中一个，且保留哪一个并不固定。`,
       });
       continue;
     }
@@ -179,7 +179,7 @@ export function containerEnvironment(
       name,
       value,
       source,
-      note: name !== key ? `Wings uppercases ${key} to ${name}.` : undefined,
+      note: name !== key ? `Wings 会将 ${key} 转为大写 ${name}。` : undefined,
     });
   }
 

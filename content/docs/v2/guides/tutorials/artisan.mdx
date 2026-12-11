@@ -1,109 +1,109 @@
 ---
-title: Artisan Commands
-description: Manage users, nodes, servers, and the Panel itself from the command line.
+title: Artisan 命令
+description: 从命令行管理用户、节点、服务器以及面板本身。
 ---
 
-## Introduction
+## 简介
 
-Artisan is the command-line interface of Laravel, the framework the Panel is built on. The Panel's own commands start with `p:`. Run them from the Panel's directory:
+Artisan 是 Laravel（面板所基于的框架）的命令行接口。面板自有的命令以 `p:` 开头。请在面板目录中运行它们：
 
 ```bash
 cd /var/www/pterodactyl
 php artisan list p
 ```
 
-To see a command's options, use `help`:
+要查看某个命令的选项，请使用 `help`：
 
 ```bash
 php artisan help p:user:make
 ```
 
-Most commands prompt for any value you do not pass as an option. To run one without prompts, such as in a script, pass every option and add `--no-interaction`.
+大多数命令会为任何未作为选项传入的值提示输入。要在没有提示的情况下运行（例如在脚本中），请传入所有选项并加上 `--no-interaction`。
 
-## Users
+## 用户
 
-### Creating a User
+### 创建用户
 
 ```bash
 php artisan p:user:make
 ```
 
-The command asks for the email address, username, first and last name, password, and whether the user is an administrator. You can pass these as options instead:
+该命令会询问电子邮件地址、用户名、名字和姓氏、密码，以及该用户是否为管理员。你也可以改为以选项形式传入这些内容：
 
 ```bash
 php artisan p:user:make --email=jane@example.com --username=jane --name-first=Jane --name-last=Doe --admin=0
 ```
 
-The command still asks for the password, to keep it out of your shell history. To create the user without a password, add `--no-password`. The Panel then emails the user a link to set one.
+该命令仍会询问密码，以免密码出现在 shell 历史记录中。要在不设置密码的情况下创建用户，请加上 `--no-password`。面板随后会向该用户发送一封包含设置密码链接的电子邮件。
 
-### Deleting a User
+### 删除用户
 
 ```bash
 php artisan p:user:delete --user=jane@example.com
 ```
 
-`--user` matches the start of a user's ID, username, or email address. The command lists the matches and asks which one to delete. A user who still owns servers cannot be deleted.
+`--user` 匹配用户 ID、用户名或电子邮件地址的开头部分。该命令会列出匹配项并询问要删除哪一个。仍拥有服务器的用户无法删除。
 
-### Disabling Two-Factor Authentication
+### 禁用两步验证
 
-If a user loses their two-factor device and recovery codes, turn off two-factor authentication for them:
+如果用户丢失了两步验证设备和恢复码，请为其关闭两步验证：
 
 ```bash
 php artisan p:user:disable2fa --email=jane@example.com
 ```
 
 <Callout type="warn">
-Confirm the user's identity first. Afterward, anyone who knows the user's password can sign in.
+请先确认该用户的身份。此后，任何知道该用户密码的人都可以登录。
 </Callout>
 
-## Locations and Nodes
+## 位置与节点
 
-### Creating and Deleting Locations
+### 创建和删除位置
 
 ```bash
 php artisan p:location:make --short=us1 --long="United States, East"
 php artisan p:location:delete --short=us1
 ```
 
-A location that still has nodes cannot be deleted.
+仍有节点的位置无法删除。
 
-### Creating a Node
+### 创建节点
 
 ```bash
 php artisan p:node:make
 ```
 
-The command asks for the same details as the admin area's **New node** page, including the location ID, domain name, ports, and resource limits. Run `php artisan help p:node:make` for the matching options.
+该命令会询问与管理区域中 **新建节点** 页面相同的详细信息，包括位置 ID、域名、端口和资源限制。请运行 `php artisan help p:node:make` 查看对应的选项。
 
-### Listing Nodes
+### 列出节点
 
 ```bash
 php artisan p:node:list
 ```
 
-Add `--format=json` for JSON output.
+加上 `--format=json` 可输出 JSON。
 
-### Showing a Node's Configuration
+### 显示节点配置
 
-Prints a node's Wings configuration, the same file its **Configuration** tab shows. Pass the node's ID or UUID:
+输出某个节点的 Wings 配置，即其 **配置** 选项卡所显示的同一文件。请传入节点的 ID 或 UUID：
 
 ```bash
 php artisan p:node:configuration 1
 ```
 
-If the Panel and Wings run on the same machine, you can save it straight to Wings' configuration file:
+如果面板和 Wings 运行在同一台机器上，你可以直接将其保存到 Wings 的配置文件：
 
 ```bash
 php artisan p:node:configuration 1 > /etc/pterodactyl/config.yml
 ```
 
-Add `--format=json` to print it as JSON.
+加上 `--format=json` 可以 JSON 形式输出。
 
-## Servers
+## 服务器
 
-### Power Actions for Many Servers
+### 对多个服务器执行电源操作
 
-`p:server:bulk-power` sends `start`, `stop`, `restart`, or `kill` to many servers at once:
+`p:server:bulk-power` 可以同时向多个服务器发送 `start`、`stop`、`restart` 或 `kill`：
 
 ```bash
 # Restart every server.
@@ -116,21 +116,21 @@ php artisan p:server:bulk-power restart --servers=1,2,3
 php artisan p:server:bulk-power stop --nodes=1,2
 ```
 
-`--servers` and `--nodes` take IDs. Without either, the action applies to every server. The command first shows how many servers it will affect and asks you to confirm.
+`--servers` 和 `--nodes` 接受 ID。两者都不传时，该操作会应用于所有服务器。该命令会先显示将影响多少个服务器，并要求你确认。
 
-## The Panel
+## 面板
 
-### Showing the Panel's Configuration
+### 显示面板配置
 
 ```bash
 php artisan p:info
 ```
 
-Shows the Panel's version, address, and database, cache, and email settings. Include this output when you ask for help, with any passwords removed.
+显示面板的版本、地址以及数据库、缓存和电子邮件设置。在寻求帮助时请附上此输出，并移除其中的任何密码。
 
-### Changing the Environment
+### 更改环境配置
 
-These commands update your `.env` file. They are the same ones you ran during installation:
+这些命令会更新你的 `.env` 文件。它们与你在安装期间运行的是同一组命令：
 
 ```bash
 php artisan p:environment:setup
@@ -138,24 +138,24 @@ php artisan p:environment:database
 php artisan p:environment:mail
 ```
 
-### Updating the Panel
+### 更新面板
 
 ```bash
 php artisan p:upgrade --release=<version>
 ```
 
-Downloads the newest 2.x release, or the release you pass with `--release`, and runs the update steps for you. It only installs 2.x releases. See [Updating the Panel](../../panel/updating.mdx#updating-with-one-command).
+下载最新的 2.x 发行版，或你通过 `--release` 指定的发行版，并为你执行更新步骤。它只会安装 2.x 发行版。参见[更新面板](../../panel/updating.mdx#updating-with-one-command)。
 
-### Viewing Telemetry Data
+### 查看遥测数据
 
 ```bash
 php artisan p:telemetry
 ```
 
-Prints the anonymous usage data the Panel sends when telemetry is enabled, without sending it. See [Telemetry](../../panel/additional-configuration.mdx#telemetry).
+打印面板在启用遥测时发送的匿名使用数据，但不会实际发送。参见[遥测](../../panel/additional-configuration.mdx#telemetry)。
 
-## Extensions and Themes
+## 扩展与主题
 
-The `p:extension` commands install, enable, disable, and remove extensions. See [Extensions](../../extensions/index.mdx).
+`p:extension` 命令用于安装、启用、禁用和移除扩展。参见[扩展](../../extensions/index.mdx)。
 
-The `p:theme` commands apply a theme to the Panel. See [Themes](../customization/themes.mdx).
+`p:theme` 命令用于为面板应用主题。参见[主题](../customization/themes.mdx)。

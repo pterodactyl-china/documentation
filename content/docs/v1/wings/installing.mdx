@@ -1,25 +1,24 @@
 ---
-title: Installing Wings
-description: Guide for installing Wings 1.0 server control plane
+title: 安装 Wings
+description: 安装 Wings 1.0 服务器控制平面的指南
 ---
 
-Wings is the next generation server control plane from Pterodactyl. It has been rebuilt from the
-ground up using Go and lessons learned from our first Nodejs Daemon.
+Wings 是 Pterodactyl 的下一代服务器控制平面。它使用 Go 从头
+重建，并汲取了我们第一个 Node.js 守护进程 的经验教训。
 
-<Callout type="warn" title="Panel Version Requirement">
-You should only install Wings if you are running **Pterodactyl 1.x**. Do not install this software
-for previous versions of Pterodactyl.
+<Callout type="warn" title="面板版本要求">
+你只应在运行 **Pterodactyl 1.x** 时安装 Wings。请勿为旧版本的 Pterodactyl
+安装此软件。
 </Callout>
 
-## Supported Systems
+## 支持的系统
 
-The following is a list of supported operating systems. Please be aware that this is not an exhaustive list,
-there is a high probability that you can run the software on other Linux distributions without much effort.
-You are responsible for determining which packages may be necessary on those systems. There is also a very
-high probability that new releases of the supported OSes below will work just fine, you are not restricted to
-only the versions listed below.
+以下是受支持操作系统的列表。请注意这并非详尽无遗的列表，
+你很有可能无需太多努力即可在其他 Linux 发行版上运行此软件。
+你需要自行确定这些系统上可能需要哪些软件包。下面受支持 OS 的新版本也很有可能
+可以正常工作，你并不局限于下面列出的版本。
 
-| Operating System                   | Version |     Supported      | Notes                                                       |
+| 操作系统                   | 版本 |     受支持      | 备注                                                       |
 | ---------------------------------- | ------- | :----------------: | ----------------------------------------------------------- |
 | **Ubuntu**                         | 22.04   | ✅ |                                                             |
 |                                    | 24.04   | ✅ |                                                             |
@@ -28,83 +27,82 @@ only the versions listed below.
 | **Debian**                         | 11      | ✅ |                                                             |
 |                                    | 12      | ✅ |                                                             |
 |                                    | 13      | ✅ |                                                             |
-| **Windows**                        | All     |        ❌         | This software will not run in Windows environments.         |
+| **Windows**                        | All     |        ❌         | 此软件无法在 Windows 环境中运行。         |
 
-## System Requirements
+## 系统要求
 
-To run Wings, you will need a Linux system capable of running Docker containers. Most VPS and almost all
-dedicated servers should be capable of running Docker, but there are edge cases.
+要运行 Wings，你需要一个能够运行 Docker 容器的 Linux 系统。大多数 VPS 以及几乎所有
+独立服务器都应能运行 Docker，但存在边缘情况。
 
-When your provider uses `Virtuozzo`, `OpenVZ` (or `OVZ`), or `LXC` virtualization, you will most likely be unable to
-run Wings. Some providers have made the necessary changes for nested virtualization to support Docker. Ask your provider's support team to make sure. KVM is guaranteed to work.
+当你的提供商使用 `Virtuozzo`、`OpenVZ`（或 `OVZ`）或 `LXC` 虚拟化时，你很可能无法
+运行 Wings。一些提供商已为嵌套虚拟化做出必要的更改以支持 Docker。请咨询你的提供商的支持团队以确认。KVM 保证可以工作。
 
-The easiest way to check is to type `systemd-detect-virt`.
-If the result doesn't contain `OpenVZ` or`LXC`, it should be fine. The result of `none` will appear when running dedicated hardware without any virtualization.
+检查的最简单方法是输入 `systemd-detect-virt`。
+如果结果不包含 `OpenVZ` 或 `LXC`，则应该没问题。当运行没有任何虚拟化的独立硬件时，会出现 `none` 的结果。
 
-Should that not work for some reason, or you're still unsure, you can also run the command below.
+如果由于某种原因这不起作用，或者你仍然不确定，你也可以运行下面的命令。
 
 ```bash
 dane@pterodactyl:~$ sudo dmidecode -s system-manufacturer
 VMware, Inc.
 ```
 
-## Dependencies
+## 依赖
 
 - curl
 - Docker
 
-### Installing Docker
+### 安装 Docker
 
-For a quick install of Docker CE, you can execute the command below:
+要快速安装 Docker CE，你可以执行下面的命令：
 
 ```bash
 curl -sSL https://get.docker.com/ | CHANNEL=stable bash
 ```
 
-If you would rather do a manual installation, please reference the [official Docker documentation](https://docs.docker.com/engine/install/) for how to install Docker CE on your server.
+如果你更愿意手动安装，请参阅[官方 Docker 文档](https://docs.docker.com/engine/install/)，了解如何在你的服务器上安装 Docker CE。
 
-<Callout type="warn" title="Check your Kernel">
-Please be aware that some hosts install a modified kernel that does not support important docker features. Please
-check your kernel by running `uname -r`. If your kernel ends in `-xxxx-grs-ipv6-64` or `-xxxx-mod-std-ipv6-64` you're
-probably using a non-supported kernel. Ask your host to switch your server to your distribution's standard kernel.
+<Callout type="warn" title="检查你的内核">
+请注意，一些主机安装了不支持重要 docker 功能的修改版内核。请通过运行 `uname -r` 检查你的内核。
+如果你的内核以 `-xxxx-grs-ipv6-64` 或 `-xxxx-mod-std-ipv6-64` 结尾，你很可能使用的是不受支持的内核。请要求你的主机将服务器切换到发行版的标准内核。
 </Callout>
 
-#### Start Docker on Boot
+#### 开机启动 Docker
 
-If you are on an operating system with systemd (Ubuntu 16+, Debian 8+, CentOS 7+) run the command below to have Docker start when you boot your machine.
+如果你使用的是带 systemd 的操作系统（Ubuntu 16+、Debian 8+、CentOS 7+），请运行下面的命令，让 Docker 在机器启动时自动启动。
 
 ```bash
 sudo systemctl enable --now docker
 ```
 
-#### Enabling Swap
+#### 启用 Swap [#enabling-swap]
 
-<Callout type="info" title="Recent Linux kernel">
-Since the version 6.1 of the Linux kernel, swap is enabled by default. If you are running a kernel version 6.1 or newer, you can skip this step. To check your kernel version, run `uname -r`.
+<Callout type="info" title="较新的 Linux 内核">
+自 Linux 内核 6.1 版本起，swap 默认启用。如果你运行的是 6.1 或更新版本的内核，可以跳过此步骤。要检查你的内核版本，请运行 `uname -r`。
 </Callout>
 
-On most systems, Docker will be unable to setup swap space by default. You can confirm this by running `docker info` and looking for the output of `WARNING: No swap limit support` near the bottom.
+在大多数系统上，Docker 默认无法设置 swap 空间。你可以通过运行 `docker info` 并查看靠底部的 `WARNING: No swap limit support` 输出来确认这一点。
 
-Enabling swap is entirely optional, but we recommended doing it if you will be hosting for others and to prevent OOM errors.
+启用 swap 完全是可选的，但如果你要为他人的服务器提供托管服务，我们建议启用它以防止 OOM 错误。
 
-To enable swap, open `/etc/default/grub` as a root user and find the line starting with `GRUB_CMDLINE_LINUX_DEFAULT`. Make
-sure the line includes `swapaccount=1` somewhere inside the double-quotes.
+要启用 swap，请以 root 用户身份打开 `/etc/default/grub`，并找到以 `GRUB_CMDLINE_LINUX_DEFAULT` 开头的行。确保
+该行在双引号内的某个位置包含 `swapaccount=1`。
 
-After that, run `sudo update-grub` followed by `sudo reboot` to restart the server and have swap enabled.
-Below is an example of what the line should look like, _do not copy this line verbatim. It often has additional OS-specific parameters._
+之后，运行 `sudo update-grub`，然后运行 `sudo reboot` 重启服务器并启用 swap。
+下面是该行应有的样子的示例，_不要逐字复制这一行。它通常还有额外的特定于操作系统的参数。_
 
 ```text
 GRUB_CMDLINE_LINUX_DEFAULT="swapaccount=1"
 ```
 
-<Callout type="info" title="GRUB Configuration">
-Some Linux distros may ignore `GRUB_CMDLINE_LINUX_DEFAULT`. Therefore you might have to use `GRUB_CMDLINE_LINUX` instead should the default one not work for you.
+<Callout type="info" title="GRUB 配置">
+某些 Linux 发行版可能会忽略 `GRUB_CMDLINE_LINUX_DEFAULT`。因此，如果默认的设置对你不起作用，你可能需要改用 `GRUB_CMDLINE_LINUX`。
 </Callout>
 
-## Installing Wings
+## 安装 Wings
 
-The first step for installing Wings is to ensure we have the required directory structure setup. To do so,
-run the commands below, which will create the base directory and download the wings executable.
+安装 Wings 的第一步是确保我们已设置所需的目录结构。为此，
+运行下面的命令，它将创建基础目录并下载 wings 可执行文件。
 
 ```bash
 sudo mkdir -p /etc/pterodactyl
@@ -112,36 +110,40 @@ curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/l
 sudo chmod u+x /usr/local/bin/wings
 ```
 
-<Callout type="warn" title="OVH/SYS Servers">
-If you are using a server provided by OVH or SoYouStart please be aware that your main drive space is probably allocated to
-`/home`, and not `/` by default. Please consider using `/home/daemon-data` for server data. This can be easily
-set when creating the node.
+<Callout title="在国内下载">
+中国大陆的服务器访问 GitHub 时，这条命令经常中断。可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。
 </Callout>
 
-## Configure
+<Callout type="warn" title="OVH/SYS 服务器">
+如果你使用的是 OVH 或 SoYouStart 提供的服务器，请注意你的主驱动器空间默认很可能分配给了
+`/home`，而不是 `/`。请考虑使用 `/home/daemon-data` 来存放服务器数据。这可以在
+创建节点时轻松设置。
+</Callout>
 
-Once you have installed Wings and the required components, the next step is to create a node on your installed Panel. Go to your Panel administrative view, select Nodes from the sidebar, and on the right side click Create New button.
+## 配置
 
-After you have created a node, click on it and there will be a tab called Configuration. Copy the code block content, paste it into a new file called `config.yml` in `/etc/pterodactyl` and save it.
+安装好 Wings 和所需组件后，下一步是在你已安装的面板上创建一个节点。前往面板的管理视图，从侧边栏选择「节点」，然后点击「新建」按钮。
 
-Alternatively, you can click on the Generate Token button, copy the bash command and paste it into your terminal.
+创建节点后，点击它，会有一个名为 Configuration 的标签。复制代码块的内容，粘贴到 `/etc/pterodactyl` 中一个名为 `config.yml` 的新文件里并保存。
+
+或者，你可以点击「生成令牌」按钮，复制 bash 命令并粘贴到你的终端中。
 
 <Callout type="warn">
-When your Panel is using SSL, the Wings must also have one created for its FQDN. See the documentation for creating SSL certificates before continuing.
+当你的面板使用 SSL 时，Wings 也必须为其 FQDN 创建一个。在继续之前，请参阅创建 SSL 证书的文档。
 </Callout>
 
-### Starting Wings
+### 启动 Wings
 
-To start Wings, simply run the command below, which will start it in debug mode. Once you confirmed that it is running without errors, use `CTRL+C` to terminate the process and daemonize it by following the instructions below. Depending on your server's internet connection pulling and starting Wings for the first time may take a few minutes.
+要启动 Wings，只需运行下面的命令，它将以调试模式启动。一旦确认它运行无错误，使用 `CTRL+C` 终止进程，并按照下面的说明将其守护化。取决于你服务器的互联网连接，首次拉取并启动 Wings 可能需要几分钟。
 
 ```bash
 sudo wings --debug
 ```
 
-### Daemonizing (using systemd)
+### 守护化（使用 systemd）
 
-Running Wings in the background is a simple task, just make sure that it runs without errors before doing
-this. Place the contents below in a file called `wings.service` in the `/etc/systemd/system` directory.
+在后台运行 Wings 是一项简单的任务，只要确保在执行此操作之前它运行无错误即可。
+将下面的内容放入 `/etc/systemd/system` 目录中一个名为 `wings.service` 的文件里。
 
 ```text
 [Unit]
@@ -165,14 +167,14 @@ RestartSec=5s
 WantedBy=multi-user.target
 ```
 
-Then, run the commands below to reload systemd and start Wings.
+然后，运行下面的命令重新加载 systemd 并启动 Wings。
 
 ```bash
 sudo systemctl enable --now wings
 ```
 
-### Node Allocations
+### 节点分配
 
-Allocation is a combination of IP and Port that you can assign to a server. Each created server must have at least one allocation. The allocation would be the IP address of your network interface. In some cases, such as when behind NAT, it would be the internal IP. To create new allocations go to Nodes > your node > Allocation.
+分配是 IP 和端口的组合，你可以将其分配给服务器。每个创建的服务器必须至少有一个分配。分配将是你网络接口的 IP 地址。在某些情况下，例如位于 NAT 之后时，它将是内部 IP。要创建新的分配，请前往 Nodes > 你的节点 > Allocation。
 
-Type `hostname -I | awk '{print $1}'` to find the IP to be used for the allocation. Alternatively, you can type `ip addr | grep "inet "` to see all your available interfaces and IP addresses. Do not use 127.0.0.1 for allocations.
+输入 `hostname -I | awk '{print $1}'` 找到用于分配的 IP。或者，你可以输入 `ip addr | grep "inet "` 查看所有可用的接口和 IP 地址。不要将 127.0.0.1 用于分配。

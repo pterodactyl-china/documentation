@@ -18,7 +18,7 @@ const assets = Promise.all([
   file('app/og/fonts/IBMPlexSans-SemiBold.ttf'),
   file('app/og/fonts/IBMPlexSans-Regular.ttf'),
   file('app/og/fonts/JetBrainsMono-Regular.ttf'),
-  file('public/pterodactyl-lockup.svg'),
+  file('public/pterodactyl-mark.svg'),
 ]);
 
 export async function GET(_req: Request, { params }: RouteContext<'/og/[...slug]'>) {
@@ -26,7 +26,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/[...slug]
   const page = source.getPage(slug.slice(0, -1));
   if (!page) notFound();
 
-  const [semibold, regular, mono, lockup] = await assets;
+  const [semibold, regular, mono, mark] = await assets;
   const path = page.slugs.join('/');
   const title = page.data.title ?? '';
 
@@ -64,7 +64,19 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/[...slug]
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-              <img src={`data:image/svg+xml;base64,${lockup.toString('base64')}`} width={237} height={44} />
+              <img src={`data:image/svg+xml;base64,${mark.toString('base64')}`} width={48} height={44} />
+              <div
+                style={{
+                  display: 'flex',
+                  marginLeft: 12,
+                  fontFamily: 'Plex',
+                  fontSize: 23,
+                  fontWeight: 600,
+                  letterSpacing: '-0.01em',
+                }}
+              >
+                Pterodactyl<span style={{ color: '#e5484d' }}>-China</span>
+              </div>
               <div
                 style={{
                   display: 'flex',
@@ -76,7 +88,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/[...slug]
                   color: 'rgba(245,245,245,0.55)',
                 }}
               >
-                docs
+                文档
               </div>
             </div>
 
@@ -122,7 +134,7 @@ export async function GET(_req: Request, { params }: RouteContext<'/og/[...slug]
               color: 'rgba(245,245,245,0.4)',
             }}
           >
-            docs.pterodactyl.io/{path}
+            docs.pterodactyl.top/{path}
           </div>
         </div>
       </div>

@@ -14,7 +14,7 @@ export function NavSearch() {
       <div className="hidden xl:block">
         <HomeSearch variant="nav" />
       </div>
-      <button type="button" onClick={() => setOpenSearch(true)} aria-label="Search" className="btn btn-ghost w-11 px-0 xl:hidden">
+      <button type="button" onClick={() => setOpenSearch(true)} aria-label="搜索" className="btn btn-ghost w-11 px-0 xl:hidden">
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" strokeLinecap="round" />

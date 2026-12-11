@@ -1,19 +1,19 @@
 ---
-title: Upgrading Wings
-description: Upgrade Wings to a newer version.
+title: 升级 Wings
+description: 将 Wings 升级到较新的版本。
 ---
 
-## Introduction
+## 简介
 
-Upgrading Wings takes less than a minute. Your running game servers are not affected.
+升级 Wings 只需不到一分钟，正在运行的游戏服务器不会受到影响。
 
-## Wings Version Requirements
+## Wings 版本要求
 
-There is no Wings version table for Pterodactyl 2.0 yet. Wings 1.13.2 and 1.13.3 are tested with the 2.0 Panel. See [Requirements](../panel/requirements.mdx#wings).
+Pterodactyl 2.0 目前还没有 Wings 版本对照表。Wings 1.13.2 和 1.13.3 已针对 2.0 面板进行测试。参见[环境要求](../panel/requirements.mdx#wings)。
 
-## Downloading the New Version
+## 下载新版本
 
-Stop Wings, then download the new binary into `/usr/local/bin`:
+停止 Wings，然后把新的二进制文件下载到 `/usr/local/bin`：
 
 ```bash
 systemctl stop wings
@@ -21,12 +21,12 @@ curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/l
 chmod u+x /usr/local/bin/wings
 ```
 
-## Restarting Wings
+## 重启 Wings
 
-Start Wings again:
+再次启动 Wings：
 
 ```bash
 systemctl restart wings
 ```
 
-Servers keep running, and open console connections reconnect on their own.
+服务器会继续运行，已打开的控制台连接会自动重新连接。

@@ -1,56 +1,56 @@
 ---
-title: Creating a New Node
-description: Step-by-step guide to adding a new node to your Pterodactyl Panel
+title: 创建新节点
+description: 向 Pterodactyl Panel 添加新节点的分步指南
 ---
 
 
 
-## Location
+## 位置
 
-Head to the admin panel and click the Nodes tab on the left sidebar. After that, click 'Create New' on the top right side to open the page to add a node.
+前往管理面板，点击左侧边栏的 Nodes 标签。随后点击右上角的“创建新节点”以打开添加节点的页面。
 
-![Create Node Button](/community/config/nodes/pterodactyl_add_node_create_button.png)
+![创建节点按钮](/community/config/nodes/pterodactyl_add_node_create_button.png)
 
-## Information Required
+## 所需信息
 
-![New Node Page](/community/config/nodes/pterodactyl_add_node_new_page.png)
+![新节点页面](/community/config/nodes/pterodactyl_add_node_new_page.png)
 
-- **Name**: a quick identifiable name for the node.
-- **Description**: a long description that is used to help you identify the node.
-- **Location**: the location you want the node in. These are configured in the 'Locations' section of the panel and one must be created before a node can be created. These simply act as categories for nodes and serve no other purpose at this time.
-- **FQDN**: the fully qualified domain name for the node — for example: `node.pterodactyl.io`
-- **Communicate over SSL**: if the panel is using SSL the Daemon is required to use SSL as well.
-- **Behind Proxy**: if you have the Daemon behind a proxy that terminates SSL connections before arriving at the Daemon then this option should be selected. If none of that sentence made sense, this doesn't affect you.
-- **Server File Directory**: the location on the physical server where the daemon is to store the files the servers generate. By default this is `/var/lib/pterodactyl/volumes`.
+- **名称**：节点的简明易识别名称。
+- **描述**：用于帮助你识别节点的详细描述。
+- **位置**：你希望节点所在的位置。这些在面板的“Locations”部分配置，必须先创建一个位置才能创建节点。位置仅用作节点的分类，目前没有其他用途。
+- **FQDN**：节点的完全限定域名——例如：`node.pterodactyl.io`
+- **通过 SSL 通信**：如果面板使用了 SSL，则 Daemon 也必须使用 SSL。
+- **位于代理之后**：如果你的 Daemon 位于一个会在流量到达 Daemon 之前终止 SSL 连接的代理之后，则应选择此选项。如果这句话完全看不懂，那说明这对你没有影响。
+- **服务器文件目录**：物理服务器上 Daemon 存储服务器生成文件的位置。默认是 `/var/lib/pterodactyl/volumes`。
 
-<Callout type="info" title="OVH Users">
-Some OVH users regularly have their `/home` folder be the largest filesystem. You may want to change to use `/home/pterodactyl/volumes` if you are on a default OVH box.
+<Callout type="info" title="OVH 用户">
+一些 OVH 用户的 `/home` 文件夹通常是最大的文件系统。如果你使用的是默认的 OVH 服务器，可能需要改用 `/home/pterodactyl/volumes`。
 </Callout>
 
-- **Total Memory**: the total amount of RAM the node should be able to allocate automatically.
-- **Memory Overallocate**: the percentage of RAM to over-allocate on a node. For example, if you have set a 10GB memory limit, with a 20% overallocation, the Panel will allocate up to 12GB of memory on this node in total.
-- **Total Disk Space**: the total amount of disk space the node should be able to allocate automatically.
-- **Disk Overallocate**: works the same way as memory overallocation.
+- **总内存**：节点应能自动分配的总 RAM 量。
+- **内存超额分配**：在节点上超额分配的 RAM 百分比。例如，如果你设置了 10GB 的内存限制，并超额分配 20%，则面板最多会在该节点上总共分配 12GB 内存。
+- **总磁盘空间**：节点应能自动分配的总磁盘空间量。
+- **磁盘超额分配**：工作方式与内存超额分配相同。
 
 <Callout type="danger">
-Don't forget to account for OS overhead and other software requirements on machines.
+不要忘记考虑机器上的操作系统开销和其他软件需求。
 </Callout>
 
-- **Daemon Port**: the port that the Daemon should listen on.
-- **Daemon SFTP Port**: the port the Daemon sftp-server or standalone SFTP server should listen on.
+- **Daemon 端口**：Daemon 应监听的端口。
+- **守护进程 SFTP 端口**：守护进程的 sftp-server 或独立 SFTP 服务器应监听的端口。
 
-## Install the Daemon
+## 安装 Daemon
 
-At this point you'll need to have the Daemon installed on your machine. Check out the [documentation](/v1/wings/installing) for more information, or try one of the community guides for [CentOS](/v1/guides/wings-installation/centos7), or [Debian](/v1/guides/panel-installation/debian).
+此时你需要在机器上安装好 Daemon。查看[文档](/v1/wings/installing)获取更多信息，或尝试针对 [CentOS](/v1/guides/wings-installation/centos7) 或 [Debian](/v1/guides/panel-installation/debian) 的社区指南。
 
-## Configuring the Node
+## 配置节点
 
-Go to the Node Configuration page
+前往节点配置页面
 
-![Node Configuration](/community/config/nodes/pterodactyl_add_node_config.png)
+![节点配置](/community/config/nodes/pterodactyl_add_node_config.png)
 
-Copy and paste the config into the `config.yml` file. (Default location is `/etc/pterodactyl/config.yml`)
+复制配置并粘贴到 `config.yml` 文件中。（默认位置为 `/etc/pterodactyl/config.yml`）
 
-### Auto-Deploy
+### 自动部署
 
-This will generate a command to run on the node server to configure the daemon for you.
+这会生成一条命令，在节点服务器上运行即可为你配置 Daemon。

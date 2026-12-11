@@ -134,19 +134,19 @@ export function SetupPreview() {
       <div className="border-b border-hairline px-4 py-3 sm:px-5">
         <p className="flex items-center gap-2 text-ui text-fg-strong">
           <span className={`status-dot ${custom ? 'is-running' : ''}`} aria-hidden="true" />
-          Your server
+          你的服务器
         </p>
       </div>
 
       <div className="grid gap-3 border-b border-hairline px-4 py-4 sm:grid-cols-2 sm:px-5">
         <label className="grid gap-1.5">
-          <span className="text-ui-sm text-fg-subtle">Panel domain</span>
-          <TextField aria-label="Panel domain" placeholder="panel.example.com" value={setup.domain} onChange={(e) => set({ domain: e.target.value })} />
+          <span className="text-ui-sm text-fg-subtle">Panel 域名</span>
+          <TextField aria-label="Panel 域名" placeholder="panel.example.com" value={setup.domain} onChange={(e) => set({ domain: e.target.value })} />
         </label>
         <div className="grid gap-1.5">
-          <span className="text-ui-sm text-fg-subtle">Web server</span>
+          <span className="text-ui-sm text-fg-subtle">Web 服务器</span>
           <Segmented<WebServer>
-            label="Web server"
+            label="Web 服务器"
             value={setup.webserver}
             onChange={(webserver) => set({ webserver })}
             options={[
@@ -166,13 +166,13 @@ export function SetupPreview() {
               onChange={(value) => set({ ssl: value === 'on' })}
               options={[
                 { value: 'on', label: 'HTTPS' },
-                { value: 'off', label: 'HTTP only' },
+                { value: 'off', label: '仅 HTTP' },
               ]}
             />
           </div>
           <div className="grid gap-1.5">
             <span className="text-ui-sm text-fg-subtle">PHP</span>
-            <Segmented label="PHP version" value={setup.php} onChange={(php) => set({ php })} options={PHP_VERSIONS.map((v) => ({ value: v, label: v }))} />
+            <Segmented label="PHP 版本" value={setup.php} onChange={(php) => set({ php })} options={PHP_VERSIONS.map((v) => ({ value: v, label: v }))} />
           </div>
         </div>
       </div>

@@ -28,7 +28,7 @@ export function parseOrderedJson(text: string): JsonValue {
   let i = 0;
   const fail = (what: string): never => {
     const line = text.slice(0, i).split('\n').length;
-    throw new JsonSyntaxError(`${what} on line ${line}`);
+    throw new JsonSyntaxError(`${what}，第 ${line} 行`);
   };
   const ws = () => {
     while (i < text.length && ' \t\n\r'.includes(text[i])) i++;
@@ -46,10 +46,10 @@ export function parseOrderedJson(text: string): JsonValue {
       }
       for (;;) {
         ws();
-        if (text[i] !== '"') fail('Expected a quoted key');
+        if (text[i] !== '"') fail('应为带引号的键');
         const key = string();
         ws();
-        if (text[i] !== ':') fail('Expected ":"');
+        if (text[i] !== ':') fail('应为 ":"');
         i++;
         const v = value();
         const existing = entries.findIndex(([k]) => k === key);
@@ -64,7 +64,7 @@ export function parseOrderedJson(text: string): JsonValue {
           i++;
           return { t: 'object', entries };
         }
-        fail('Expected "," or "}"');
+        fail('应为 "," 或 "}"');
       }
     }
     if (c === '[') {
@@ -86,7 +86,7 @@ export function parseOrderedJson(text: string): JsonValue {
           i++;
           return { t: 'array', items };
         }
-        fail('Expected "," or "]"');
+        fail('应为 "," 或 "]"');
       }
     }
     if (c === '"') return { t: 'string', v: string() };
@@ -101,13 +101,13 @@ export function parseOrderedJson(text: string): JsonValue {
         return v;
       }
     }
-    return fail(i >= text.length ? 'Unexpected end of input' : `Unexpected "${c}"`);
+    return fail(i >= text.length ? '输入意外结束' : `意外的 "${c}"`);
   };
   const string = (): string => {
     i++;
     let out = '';
     for (;;) {
-      if (i >= text.length) fail('Unterminated string');
+      if (i >= text.length) fail('字符串未闭合');
       const c = text[i++];
       if (c === '"') return out;
       if (c === '\\') {
@@ -117,9 +117,9 @@ export function parseOrderedJson(text: string): JsonValue {
         else if (e === 'u' && /^[0-9a-fA-F]{4}$/.test(text.slice(i, i + 4))) {
           out += String.fromCharCode(parseInt(text.slice(i, i + 4), 16));
           i += 4;
-        } else fail('Invalid escape');
+        } else fail('无效的转义');
       } else if (c < ' ') {
-        fail('Control character in string');
+        fail('字符串中包含控制字符');
       } else {
         out += c;
       }
@@ -127,7 +127,7 @@ export function parseOrderedJson(text: string): JsonValue {
   };
   const result = value();
   ws();
-  if (i < text.length) fail(`Unexpected "${text[i]}"`);
+  if (i < text.length) fail(`意外的 "${text[i]}"`);
   return result;
 }
 
@@ -238,7 +238,7 @@ function replaceKeys(input: string, structure: unknown, server: ConfigServer, no
   for (const key of keys) {
     const placeholder = `{{${key}}}`;
     if (!/^(server|env|config)\./.test(key)) {
-      notes.push({ placeholder, tone: 'yellow', text: 'The Panel only fills in server., env., and config. placeholders, so this one stays as written.' });
+      notes.push({ placeholder, tone: 'yellow', text: 'Panel 只会填充 server.、env. 和 config. 占位符，因此此占位符保持原样。' });
       continue;
     }
 
@@ -249,7 +249,7 @@ function replaceKeys(input: string, structure: unknown, server: ConfigServer, no
       notes.push({
         placeholder,
         tone: 'blue',
-        text: legacy ? `The Panel rewrites it to {{${legacy}}} and leaves it for Wings.` : 'The Panel leaves it for Wings.',
+        text: legacy ? `Panel 会将其重写为 {{${legacy}}}，并留给 Wings 处理。` : 'Panel 会将其留给 Wings 处理。',
       });
       continue;
     }
@@ -274,13 +274,13 @@ function replaceKeys(input: string, structure: unknown, server: ConfigServer, no
       } else if (key.startsWith('server.allocations')) {
         hint = ' Placeholders read the older structure. Use {{server.build.default.port}} or {{server.build.default.ip}}.';
       }
-      notes.push({ placeholder, tone: 'red', text: `Missing, so the Panel writes an empty value.${hint}` });
+      notes.push({ placeholder, tone: 'red', text: `缺失，因此 Panel 会写入空值。${hint}` });
     } else if (typeof plucked === 'object' && plucked !== null) {
-      notes.push({ placeholder, tone: 'yellow', text: 'This is a list, not a single value, so the Panel writes the word Array.' });
+      notes.push({ placeholder, tone: 'yellow', text: '这是一个列表，不是单个值，因此 Panel 会写入单词 Array。' });
     } else if (typeof plucked === 'boolean' || plucked === null) {
-      notes.push({ placeholder, tone: 'yellow', text: `The value is ${plucked === null ? 'null' : plucked}, which the Panel writes as "${replacement}".` });
+      notes.push({ placeholder, tone: 'yellow', text: `值为 ${plucked === null ? 'null' : plucked}，Panel 会将其写为 "${replacement}"。` });
     } else {
-      notes.push({ placeholder, tone: 'green', text: replacement === '' ? 'Filled in with an empty value.' : `Filled in with ${replacement}.` });
+      notes.push({ placeholder, tone: 'green', text: replacement === '' ? '已填入空值。' : `已填入 ${replacement}。` });
     }
   }
 
@@ -290,9 +290,9 @@ function replaceKeys(input: string, structure: unknown, server: ConfigServer, no
         ? {
             placeholder,
             tone: 'red',
-            text: `The Panel rewrites it to {{${legacy}}} but never fills that in, so the placeholder text ends up in the file. Write {{${legacy}}} instead.`,
+            text: `Panel 会将其重写为 {{${legacy}}}，但从不填充它，因此占位符文本最终会留在文件中。请改为写入 {{${legacy}}}。`,
           }
-        : { placeholder, tone: 'yellow', text: `The Panel rewrites it to {{${legacy}}}, which a later placeholder in this value happens to fill in.` },
+        : { placeholder, tone: 'yellow', text: `Panel 会将其重写为 {{${legacy}}}，而此值中后面的占位符会恰好填充它。` },
     );
   }
 

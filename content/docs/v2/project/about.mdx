@@ -1,38 +1,55 @@
 ---
-title: About
-description: Information about the Pterodactyl project team, sponsors, and licensing
+title: 关于
+description: 关于 Pterodactyl-China 项目团队、赞助商与许可的信息
 ---
 
-## Core Project Team
+## 关于 Pterodactyl-China
 
-| Name          | GitHub                                                       | Primary Role       |
-| ------------- | ------------------------------------------------------------ | ------------------ |
-| Robert Dennis | [@robertdrakedennis](https://github.com/robertdrakedennis)    | Project Maintainer |
-| Sky Mulley    | [@SkyMulley](https://github.com/SkyMulley)                    | Project Maintainer |
+Pterodactyl-China（翼龙中国）是由 [VLssu](https://vlssu.com/) 维护的 Pterodactyl 第三方中文汉化分支，非官方版本。
 
-Members of the project team have a red username in our Discord server.
+Pterodactyl-China 不隶属于 Pterodactyl Software。上游官方项目与文档见 [pterodactyl.io](https://pterodactyl.io)，本项目官网为 [pterodactyl.top](https://pterodactyl.top)。
 
-## Community Team
+## 项目核心团队
 
-Pterodactyl owes much of its success to our community support team. Its members have a yellow username in our Discord server.
+| 姓名 | Discord | 联系方式 | 负责内容 |
+| --- | --- | --- | --- |
+| [飒爽师叔](https://vlssu.com/) | `vlssu#9657` | [vlssu@vlssu.com](mailto:vlssu@vlssu.com) | 汉化主要负责人、项目维护 |
+| [冰凌](https://sunnyquan.com/) | `a1an#5788` | [sun@sunnyquan.com](mailto:sun@sunnyquan.com) | 汉化主要负责人 |
+| [Wapriaily](https://www.wapriaily.com/) | `Wapriaily#3923` | [kano@wapriaily.com](mailto:kano@wapriaily.com) | Egg、Docker 开发与维护协助 |
 
-## Sponsors
+Pterodactyl-China 项目团队成员在[翼龙中国社区](https://bbs.pterodactyl.top/)中以青绿色标签显示。日常交流也可以加入 [QQ 频道](https://pd.qq.com/s/6zt1zz145)。
 
-These companies help fund Pterodactyl's development. [Interested in becoming a sponsor?](https://github.com/sponsors/pterodactyl)
+## 社区团队
 
-| Company                                                      | About                                                                                                                                                                                                                                                                                                              |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [**Buildurly**](https://buildurly.com/)                      | Buildurly is a hardware procurement company. They deliver tailored, enterprise-grade hardware solutions designed around your unique needs. From sourcing to delivery, Buildurly's white-glove service ensures a seamless, worry-free, professional experience.                                                    |
-| [**BuiltByBit**](https://builtbybit.com/)                    | BuiltByBit is a marketplace for game server and community assets. Creators sell plugins, setups, builds, bots and websites for Minecraft, Roblox, Hytale, Garry's Mod and Discord.                                                                                                                                 |
-| [**Hosturly**](https://hosturly.com/)                        | Hosturly is an enterprise hosting provider. They provide cost-effective, high-performance, and reliable services, including VPS, Web, Dedicated, and Colocation.                                                                                                                                                   |
-| [**indifferent broccoli**](https://indifferentbroccoli.com/) | indifferent broccoli is a game server hosting and rental company. With them, you get top-notch computer power for your gaming sessions. They destroy lag, latency, and complexity--letting you focus on the fun stuff.                                                                                            |
-| [**Infraly, LLC**](https://infraly.co/)                      | Infraly is an infrastructure company powering the next generation of online services. Through their brands, Infraly delivers cutting-edge solutions across multiple markets. Their vertically integrated approach provides unmatched performance, scalability, and reliability, giving our customers full control. |
-| [**MineStrator**](https://minestrator.com/)                  | MineStrator is a game server hosting provider. Looking for the most high-end French hosting company for your Minecraft server? More than 24,000 members on our Discord trust us. Give us a try!                                                                                                                   |
-| [**Physgun**](https://physgun.com/)                          | Physgun is a game server hosting provider. Most providers rent rack space and rebrand a panel. At Physgun, they engineer the performance, write the features, and staff the support. Physgun truly is game hosting perfected!                                                                                      |
-| [**WISP**](https://wisp.gg/)                                 | WISP is an industry-leading SaaS platform for game server management, designed for hosting companies, gaming organizations, and enthusiasts. WISP combines modern, intuitive interfaces with powerful tools, making server deployment and administration seamless, scalable, and efficient.                        |
+如果没有我们出色的社区团队帮助，翼龙面板的汉化与扩展不会如此迅速。这些成员可以在[翼龙中国社区](https://bbs.pterodactyl.top)中找到，并以黄色标签显示。
 
-## License
+## 赞助商 [#sponsors]
 
-Copyright © 2015 Pterodactyl®.
+以下公司/个人资助了 Pterodactyl-China 的发展。欢迎通过[我们的爱发电](https://afdian.tv/a/vlssu)支持我们。
 
-Code released under the [MIT License](https://github.com/pterodactyl/panel/blob/develop/LICENSE.md).
+| 公司/个人 | 简介 |
+| --- | --- |
+| [**飒爽师叔**](https://vlssu.cn) | VLssu 我的世界公益服：一个完善、好玩且拥有活跃社区生态的服务器。 |
+| [**速特互联**](https://www.suteidc.com) | 我的世界服务器出租，支持一键安装 MOD 与插件。 |
+| [**裕米云计算**](https://comcorn.cn) | COMCORN 公共服务平台，为优质项目提供云资源支持。 |
+
+## 与上游的区别
+
+Pterodactyl-China 在上游的基础上提供了大量面向中文用户的本地化改进，包括：
+
+- 用户前端、管理后台、提示、报错、部署流程、预设与 CLI 界面的完整汉化
+- 面板 Docker 镜像国内化，提供 `ghcr.io/pterodactyl-china/panel:latest` 与 `pterodactylchina/panel:latest`
+- 将 Gravatar 切换至 Cravatar，改善国内网络下的加载体验
+- 增加备案号与公安备案的填写入口和显示
+- 优化登录页显示，支持自定义登录页 logo、站点标题与 favicon
+- 让中国用户可以正常使用 reCAPTCHA 验证服务
+- Wings（后端）国内化：DNS、文字与编码优化，解压中文压缩包不再乱码
+- 文档全面中文化
+
+完整差异与最新版本请参见 [pterodactyl-china/panel](https://github.com/pterodactyl-china/panel)。
+
+## 许可
+
+Pterodactyl® 版权所有 © 2015 Dane Everitt 及贡献者。
+
+代码以 [MIT 许可证](https://github.com/pterodactyl/panel/blob/develop/LICENSE.md) 发布；本中文分支的修改同样遵循该许可证。

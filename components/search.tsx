@@ -20,8 +20,8 @@ const VERSIONS: Record<string, string> = {
 };
 
 const TABS = [
-  { id: 'all', label: 'All' },
-  { id: 'guides', label: 'Guides' },
+  { id: 'all', label: '全部' },
+  { id: 'guides', label: '指南' },
   { id: 'api', label: 'API' },
 ] as const;
 
@@ -254,7 +254,7 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
             <span className="flex min-w-0 flex-1 flex-col sm:flex-row sm:items-baseline sm:gap-3">
               <span className="min-w-0 truncate text-[0.90625rem] font-semibold text-white">{title}</span>
               <span className={crumb}>
-                {trail} · {endpoints} {endpoints === 1 ? 'endpoint' : 'endpoints'}
+                {trail} · {endpoints} 个端点
               </span>
             </span>
           </div>
@@ -283,13 +283,13 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
 
   let empty: { title: string; action?: string; onAction?: () => void } | null = null;
 
-  if (loaded && !results) empty = { title: 'Search is unavailable right now.' };
+  if (loaded && !results) empty = { title: '搜索功能当前不可用。' };
   else if (query && results?.cards.length && !cards.length) {
-    empty = { title: `No ${tab === 'api' ? 'endpoints' : 'guides'} for “${results.corrected ?? query}”`, action: 'Show all results', onAction: () => setTab('all') };
+    empty = { title: `${tab === 'api' ? '端点' : '指南'}中没有“${results.corrected ?? query}”`, action: '显示全部结果', onAction: () => setTab('all') };
   } else if (query && results && !cards.length) {
     empty = everywhere
-      ? { title: `No results for “${query}”` }
-      : { title: `No results for “${query}” in ${VERSIONS[scope]}`, action: 'Search all versions', onAction: () => setWidened(true) };
+      ? { title: `没有“${query}”的结果` }
+      : { title: `${VERSIONS[scope]} 中没有“${query}”的结果`, action: '搜索所有版本', onAction: () => setWidened(true) };
   }
 
   return (
@@ -301,13 +301,13 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search the docs"
-            aria-label="Search the documentation"
+            placeholder="搜索文档"
+            aria-label="搜索文档"
             className="h-11 w-0 flex-1 bg-transparent text-[1.0625rem] text-white placeholder:text-fg-subtle focus-visible:outline-none"
           />
           <button
             type="button"
-            aria-label="Close search"
+            aria-label="关闭搜索"
             onClick={() => onOpenChange(false)}
             className="h-[26px] flex-none rounded-md border border-hairline-strong px-2 font-mono text-mono-sm text-fg-muted transition-colors hover:text-white"
           >
@@ -339,7 +339,7 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
                 onClick={() => setWidened(all)}
                 className={`h-6 rounded-md px-2.5 text-ui-sm font-medium transition-colors ${everywhere === all ? 'bg-white/10 text-white' : 'text-fg-subtle hover:text-white'}`}
               >
-                {all ? 'All versions' : VERSIONS[scope].replace('Pterodactyl ', '')}
+                {all ? '所有版本' : VERSIONS[scope].replace('Pterodactyl ', '')}
               </button>
             ))}
           </div>
@@ -349,13 +349,13 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
           <div ref={viewport} className="flex max-h-[min(590px,60dvh)] flex-col gap-2.5 overflow-y-auto p-3 empty:p-0">
             {results?.corrected && (
               <p className={`px-1 text-ui-sm text-fg-subtle ${ENTER}`}>
-                Showing results for <span className="font-medium text-white">{results.corrected}</span>
+                显示 <span className="font-medium text-white">{results.corrected}</span> 的搜索结果
               </p>
             )}
             {cards.map(card)}
             {counts && cards.length > 0 && shown < counts[tab] && (
               <p className="py-1 text-center text-ui-sm text-fg-subtle">
-                Showing {shown} of {counts[tab]} results
+                已显示 {shown} / {counts[tab]} 个结果
               </p>
             )}
             {empty && (
@@ -384,15 +384,15 @@ export default function DefaultSearchDialog({ open, onOpenChange }: SharedProps)
             <Key>
               <ArrowDown aria-hidden="true" />
             </Key>
-            Navigate
+            导航
           </span>
           <span className="flex items-center gap-1.5 max-sm:hidden">
             <Key>
               <CornerDownLeft aria-hidden="true" />
             </Key>
-            Open
+            打开
           </span>
-          <span className="ml-auto">{query ? `Searching ${everywhere ? 'all versions' : VERSIONS[scope]}` : cards.length > 0 && 'Suggested pages'}</span>
+          <span className="ml-auto">{query ? `正在搜索${everywhere ? '所有版本' : VERSIONS[scope]}` : cards.length > 0 && '推荐页面'}</span>
         </div>
       </SearchDialogContent>
     </SearchDialog>

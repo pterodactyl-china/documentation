@@ -1,17 +1,17 @@
 ---
-title: Themes
-description: Change the Panel's colors and shapes without rebuilding it.
+title: 主题
+description: 无需重新构建面板即可更改其配色和形状。
 ---
 
-## Introduction
+## 简介
 
-A theme changes the Panel's colors, corner roundness, and console colors. It is a small folder with a CSS file, so it needs no frontend build and keeps working when you update the Panel.
+主题可以更改面板的配色、圆角大小和控制台配色。它只是一个包含 CSS 文件的小文件夹，因此无需构建前端，并且在更新面板后仍可继续使用。
 
-Themes only change appearance. To add pages or features, use an [extension](../../extensions/index.mdx).
+主题只改变外观。要添加页面或功能，请使用[扩展](../../extensions/index.mdx)。
 
-## Creating a Theme
+## 创建主题
 
-Themes live in the Panel's `themes` directory. Each theme is a folder with two files:
+主题位于面板的 `themes` 目录中。每个主题是一个包含两个文件的文件夹：
 
 ```text
 /var/www/pterodactyl/themes/
@@ -20,7 +20,7 @@ Themes live in the Panel's `themes` directory. Each theme is a folder with two f
     └── tokens.css
 ```
 
-`theme.json` names the theme. Its `id` must match the folder's name, start with a letter, and use only lowercase letters, numbers, and dashes:
+`theme.json` 用于命名主题。其 `id` 必须与文件夹名称一致，以字母开头，并且只能使用小写字母、数字和连字符：
 
 ```json title="theme.json"
 {
@@ -30,9 +30,9 @@ Themes live in the Panel's `themes` directory. Each theme is a folder with two f
 }
 ```
 
-`name` and `version` are optional.
+`name` 和 `version` 是可选的。
 
-`tokens.css` sets the colors you want to change. The Panel uses its dark colors by default, so put your values in a `.dark` block:
+`tokens.css` 设置你想要更改的颜色。面板默认使用深色配色，因此请把值放在 `.dark` 块中：
 
 ```css title="tokens.css"
 .dark {
@@ -44,11 +44,11 @@ Themes live in the Panel's `themes` directory. Each theme is a folder with two f
 }
 ```
 
-Set only the tokens you want to change. Colors can use any CSS color format, such as `oklch()` or `#hex`.
+只需设置你想要更改的 token。颜色可以使用任何 CSS 颜色格式，例如 `oklch()` 或 `#hex`。
 
-### Images and Fonts
+### 图片与字体
 
-Put images and fonts in an `assets` folder inside the theme. They are published to `/assets/theme/`. `tokens.css` is an ordinary stylesheet, so you can add your own rules:
+请把图片和字体放在主题内的 `assets` 文件夹中。它们会被发布到 `/assets/theme/`。`tokens.css` 是普通的样式表，因此你可以添加自己的规则：
 
 ```css
 body {
@@ -57,73 +57,72 @@ body {
 }
 ```
 
-Tokens hold only colors and sizes, not images.
+Token 只包含颜色和尺寸，不包含图片。
 
-## Applying a Theme
+## 应用主题
 
-List the themes the Panel can find:
+列出面板可以找到的主题：
 
 ```bash
 cd /var/www/pterodactyl
 php artisan p:theme:list
 ```
 
-Apply one by its ID:
+通过其 ID 应用某个主题：
 
 ```bash
 php artisan p:theme:apply midnight
 ```
 
-This copies `tokens.css` to `public/assets/theme.css` and the `assets` folder to `public/assets/theme`. The theme loads after the Panel's styles, so its values win. Reload the Panel in your browser to see it.
+这会把 `tokens.css` 复制到 `public/assets/theme.css`，并把 `assets` 文件夹复制到 `public/assets/theme`。主题在面板的样式之后加载，因此其值会生效。在浏览器中刷新面板即可看到效果。
 
-After you change a theme's files, run `p:theme:apply` again.
+更改主题的文件后，请再次运行 `p:theme:apply`。
 
-To restore the Panel's own look, run:
+要恢复面板原本的外观，请运行：
 
 ```bash
 php artisan p:theme:reset
 ```
 
-Only one theme applies at a time, and users cannot choose their own.
+同一时间只能应用一个主题，用户无法自行选择。
 
-## Tokens
+## Token [#tokens]
 
-A theme may set these tokens.
+主题可以设置以下 token。
 
-### Colors
+### 颜色
 
-| Token | Controls |
+| Token | 控制的内容 |
 | --- | --- |
-| `--background` | The page background. |
-| `--foreground` | Main text and icons. |
-| `--muted-foreground` | Less important text. |
-| `--card`, `--card-foreground` | Cards, panels, table rows, and their text. |
-| `--popover`, `--popover-foreground` | Dialogs, dropdown menus, and their text. |
-| `--muted` | Quiet backgrounds, such as code blocks. |
-| `--primary`, `--primary-foreground` | Main buttons and their text. |
-| `--secondary`, `--secondary-foreground` | Secondary buttons and their text. |
-| `--accent`, `--accent-foreground` | Links, active items, and highlights. |
-| `--border` | Borders and dividers. |
-| `--input` | Borders and backgrounds of form fields. |
-| `--ring` | The outline around focused elements. |
-| `--destructive`, `--success`, `--warning` | Error, success, and warning messages and buttons. Each has a matching `-foreground` token for its text. |
-| `--chart-1` to `--chart-5` | Charts and generated avatars. |
+| `--background` | 页面背景。 |
+| `--foreground` | 主要文字和图标。 |
+| `--muted-foreground` | 次要文字。 |
+| `--card`, `--card-foreground` | 卡片、面板、表格行及其文字。 |
+| `--popover`, `--popover-foreground` | 对话框、下拉菜单及其文字。 |
+| `--muted` | 低调的背景，例如代码块。 |
+| `--primary`, `--primary-foreground` | 主要按钮及其文字。 |
+| `--secondary`, `--secondary-foreground` | 次要按钮及其文字。 |
+| `--accent`, `--accent-foreground` | 链接、活动项和高亮。 |
+| `--border` | 边框和分隔线。 |
+| `--input` | 表单字段的边框和背景。 |
+| `--ring` | 聚焦元素周围的外框。 |
+| `--destructive`, `--success`, `--warning` | 错误、成功和警告消息及按钮。每一个都有匹配的 `-foreground` token 用于其文字。 |
+| `--chart-1` 至 `--chart-5` | 图表和生成的头像。 |
+| `--sidebar` 系列 token，例如 `--sidebar` 和 `--sidebar-accent` | 默认跟随上述对应的 token。 |
 
-The `--sidebar` tokens, such as `--sidebar` and `--sidebar-accent`, follow the matching tokens above by default.
+### 形状
 
-### Shape
-
-| Token | Controls |
+| Token | 控制的内容 |
 | --- | --- |
-| `--radius` | How round corners are. The default is `0.5rem`; other corner sizes derive from it. |
+| `--radius` | 圆角的程度。默认值为 `0.5rem`；其他圆角尺寸都由它派生。 |
 
-### Console
+### 控制台
 
-| Token | Controls |
+| Token | 控制的内容 |
 | --- | --- |
-| `--terminal-background` | The console's background. |
-| `--terminal-selection`, `--terminal-selection-foreground` | Selected text in the console. |
-| `--terminal-ansi-black` to `--terminal-ansi-white` | The eight standard console colors: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, and `white`. |
-| `--terminal-ansi-bright-black` to `--terminal-ansi-bright-white` | The eight bright console colors. |
+| `--terminal-background` | 控制台的背景。 |
+| `--terminal-selection`, `--terminal-selection-foreground` | 控制台中选中的文本。 |
+| `--terminal-ansi-black` 至 `--terminal-ansi-white` | 八种标准控制台颜色：`black`、`red`、`green`、`yellow`、`blue`、`magenta`、`cyan` 和 `white`。 |
+| `--terminal-ansi-bright-black` 至 `--terminal-ansi-bright-white` | 八种高亮控制台颜色。 |
 
-Console colors apply the next time the console opens.
+控制台配色会在下次打开控制台时生效。

@@ -1,62 +1,62 @@
 ---
-title: Testing the Upgrade
-description: Try the 1.x to 2.0 upgrade on a copy of your Panel before you upgrade the real one.
+title: 测试升级
+description: 在升级正式面板之前，先在面板副本上尝试 1.x 到 2.0 的升级。
 ---
 
-## Introduction
+## 简介
 
-Try the upgrade on a copy before you upgrade your live Panel. A test run shows how long the upgrade takes and whether your eggs, integrations, and extensions still work, without affecting your users.
+在升级正式面板之前，请先在副本上尝试升级。试运行可以显示升级需要多长时间，以及你的 egg、集成和扩展是否仍然可用，同时不影响你的用户。
 
-## Making a Safe Copy
+## 制作安全副本
 
-Your copy uses real data, so it can reach real systems. Keep it isolated.
+你的副本使用真实数据，因此可能访问真实系统。请让它保持隔离。
 
-1. Back up your database and `.env` file as described in [Back Up Your Panel](./upgrading-from-v1.mdx#back-up-your-panel).
-2. Restore them on a separate machine with the same 1.x version installed. Do not change your live Panel or its backup.
-3. Block the copy from reaching your live Wings nodes, database hosts, mail server, backup storage, and webhooks. Your database contains their addresses and credentials.
-4. Use a separate Redis server for the copy.
-5. Keep the queue worker and the cron entry stopped until you have checked the database.
+1. 按[备份面板](./upgrading-from-v1.mdx#back-up-your-panel)中所述备份数据库和 `.env` 文件。
+2. 在安装了相同 1.x 版本的独立机器上恢复它们。不要更改你的正式面板或其备份。
+3. 阻止副本访问你的正式 Wings 节点、数据库主机、邮件服务器、备份存储和 Webhook。你的数据库包含它们的地址和凭据。
+4. 为副本使用单独的 Redis 服务器。
+5. 在检查完数据库之前，保持队列工作进程和 cron 条目处于停止状态。
 
-## Recording Your Data
+## 记录你的数据
 
-Before you upgrade the copy, record what it contains so you can compare afterwards. At a minimum, count users, servers, eggs, nodes, allocations, schedules, backups, and API keys.
+在升级副本之前，请记录其中包含的内容，以便事后对比。至少统计用户、服务器、egg、节点、分配、计划任务、备份和 API 密钥的数量。
 
-## Running the Upgrade
+## 执行升级
 
-Follow [Upgrading From 1.x](./upgrading-from-v1.mdx) on the copy. Time the database migration and note any errors.
+在副本上遵循[从 1.x 升级](./upgrading-from-v1.mdx)。记录数据库迁移的耗时，并记下任何错误。
 
-Then compare your data with the counts you recorded. They should match.
+然后把你的数据与记录的数量进行对比。它们应当一致。
 
-## Checking the Result
+## 检查结果
 
-Once the data matches, start the queue worker, bring the copy online, and check each of these:
+数据一致后，启动队列工作进程，让副本上线，并检查以下各项：
 
-- Sign in with an existing account, including one that uses two-factor authentication.
-- Use an existing API key with the Application API and the Client API.
-- Connect a test Wings node, and start, stop, and restart a test server. Open its console, files, and SFTP.
-- Run a schedule and create a backup.
-- Test your billing module against the copy, for example by creating, suspending, and deleting a test service.
-- Enable your extensions one at a time.
+- 使用现有账户登录，包括使用两步验证的账户。
+- 使用现有 API 密钥调用 Application API 和 Client API。
+- 连接一个测试 Wings 节点，并启动、停止和重启一个测试服务器。打开其控制台、文件和 SFTP。
+- 运行一个计划任务并创建备份。
+- 针对副本测试你的计费模块，例如创建、暂停和删除一个测试服务。
+- 一次一个地启用你的扩展。
 
-## Practicing a Rollback
+## 演练回滚
 
-Finally, follow [Rolling Back](./upgrading-from-v1.mdx#rolling-back) on the copy and check that 1.x works again. Know how to roll back before you upgrade your live Panel.
+最后，在副本上遵循[回滚](./upgrading-from-v1.mdx#rolling-back)并确认 1.x 能重新工作。在升级正式面板之前，请先掌握回滚方法。
 
-For the live upgrade, plan a maintenance window, and agree in advance on the point at which you will roll back instead of fixing forward.
+对于正式升级，请规划维护窗口，并提前商定在何种情况下选择回滚而不是继续修复。
 
-## For Panel Developers
+## 致面板开发者
 
-The Panel repository includes an automated test of the database upgrade. It imports the 1.15.1 database schema into a temporary MariaDB container, adds test data, and runs the 2.0 migrations against it.
+面板仓库包含数据库升级的自动化测试。它把 1.15.1 数据库架构导入临时 MariaDB 容器，添加测试数据，并对其运行 2.0 迁移。
 
-To run it, install the Composer development dependencies in a 2.x Panel checkout, build a Panel image, and run:
+要运行它，请在 2.x 面板检出中安装 Composer 开发依赖，构建面板镜像，然后运行：
 
 ```bash
 bash .github/docker/migration-pilot.sh pterodactyl-panel:local
 ```
 
-The test uses an isolated Docker network and removes everything when it finishes. It checks that:
+该测试使用隔离的 Docker 网络，并在结束时删除所有内容。它会检查：
 
-- An incomplete 1.x database is refused before anything changes.
-- Existing records and encrypted values are unchanged after the migration.
-- Nests are converted into tags.
-- Running the migrations a second time changes nothing.
+- 不完整的 1.x 数据库会在任何更改之前被拒绝。
+- 迁移后现有记录和加密值保持不变。
+- Nest 会转换为标签。
+- 第二次运行迁移不会更改任何内容。

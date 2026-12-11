@@ -1,20 +1,20 @@
 ---
-title: Testing and Packaging
-description: Test an extension, build it, package it for release, and keep it secure.
+title: 测试与打包
+description: 测试扩展、构建它、将其打包发布，并保持其安全。
 ---
 
-Test the extension before you share it, then build and package it.
+在分享扩展之前先测试它，然后构建并打包。
 
-## Testing
+## 测试
 
-Frontend scaffolds include Vitest, jsdom, Testing Library, and a test against the real SDK runtime. Run the checks inside the extension directory:
+前端脚手架包含 Vitest、jsdom、Testing Library，以及一项针对真实 SDK 运行时的测试。请在扩展目录内运行这些检查：
 
 ```bash
 npm run typecheck
 npm test
 ```
 
-For components that need the Panel's router, current user, permissions, server, or query cache, use `createExtensionTestHost` and `createTestServer` from `@pterodactyl/sdk/testing`. For the Notes screen, mock the extension's API response and provide a server context:
+对于需要面板路由器、当前用户、权限、服务器或查询缓存的组件，请使用 `@pterodactyl/sdk/testing` 中的 `createExtensionTestHost` 和 `createTestServer`。对于 Notes 页面，请模拟扩展的 API 响应并提供服务器上下文：
 
 ```tsx title="src/client/screens/NotesScreen.spec.tsx"
 import { afterEach, expect, test, vi } from 'vitest';
@@ -44,61 +44,61 @@ test('loads notes inside the Panel', async () => {
 });
 ```
 
-Create one host per test, then unmount its wrapper and dispose of it afterwards. The host also supports a typed admin resource, navigation, websocket events, and connection changes. The scaffold's `vitest.config.mjs` supplies SDK aliases and setup through `@pterodactyl/sdk/vitest`; keep them when you customize the configuration.
+请为每个测试创建一个宿主，然后在测试后卸载其包装组件并释放它。该宿主还支持带类型的管理资源、导航、WebSocket 事件和连接变化。脚手架的 `vitest.config.mjs` 通过 `@pterodactyl/sdk/vitest` 提供 SDK 别名和设置；自定义配置时请保留它们。
 
-Backend routes and jobs need their own tests for validation and authorization. The generated GitHub Actions workflow runs frontend type checks, tests, and builds.
+后端路由和任务需要各自针对验证和授权的测试。生成的 GitHub Actions 工作流会运行前端类型检查、测试和构建。
 
-## Building and Packaging
+## 构建与打包
 
-Build the frontend. The build writes `dist/client.js` and a file for each screen:
+构建前端。构建会写入 `dist/client.js` 以及每个页面对应的文件：
 
 ```bash
 npm run build
 ```
 
-From the Panel root, check the built package before installing it:
+在面板根目录中，安装前先检查构建好的软件包：
 
 ```bash
 php artisan p:extension:doctor extensions/server-notes
 ```
 
-This checks the manifest, runtime and extension dependencies, autoload directories, and built frontend files, and reports errors without installing the package. It also warns about an `icon` the extensions page cannot show: a Lucide name this Panel does not ship, or an image that is missing, too large, or not a PNG, JPEG, or WebP file.
+这会检查清单、运行时和扩展依赖、自动加载目录以及已构建的前端文件，并在不安装软件包的情况下报告错误。它还会对扩展页面无法显示的 `icon` 给出警告：此面板未附带该 Lucide 名称，或图片缺失、过大，或不是 PNG、JPEG、WebP 文件。
 
-### Watching Changes
+### 监视更改
 
-To build, publish, and enable a local extension, run the development command from the Panel root:
+要构建、发布并启用本地扩展，请在面板根目录运行开发命令：
 
 ```bash
 php artisan p:extension:dev extensions/server-notes --watch --enable
 ```
 
-It runs an initial build, then runs the extension's `npm run dev` and republishes each successful build. A failed build keeps the last published version. With `APP_DEBUG=true`, open the Panel after starting the watcher, and the browser reloads after each successfully published build. Press Ctrl+C to stop the watcher. Without `--watch`, the command builds and publishes once.
+它会执行一次初始构建，然后运行扩展的 `npm run dev`，并在每次成功构建后重新发布。构建失败时会保留上次发布的版本。在 `APP_DEBUG=true` 时，启动监视器后打开面板，每次成功发布构建后浏览器都会重新加载。按 Ctrl+C 停止监视器。不使用 `--watch` 时，该命令只构建并发布一次。
 
-### Creating a Package
+### 创建软件包
 
-To create a `.pteroext` archive, run:
+要创建 `.pteroext` 归档文件，请运行：
 
 ```bash
 php artisan p:extension:pack extensions/server-notes --output=server-notes.pteroext
 ```
 
-The archive contains the manifest, the image named by `icon`, and runtime directories: routes, migrations, resources, built assets, vendor dependencies, and declared PHP autoload directories. It excludes dotfiles, symlinks, `node_modules`, and test or coverage directories. An existing archive is kept unless you pass `--force`.
+该归档文件包含清单、由 `icon` 指定的图片，以及运行时目录：路由、迁移、资源、已构建的资源文件、vendor 依赖和已声明的 PHP 自动加载目录。它会排除点文件、符号链接、`node_modules` 以及测试或覆盖率目录。除非你传入 `--force`，否则已有的归档文件会被保留。
 
-Check the package's contents before distributing it. Put custom runtime files in a directory the packager includes. Files under the PHP autoload directories, including `src/client`, are included unless the rules above exclude them.
+在分发之前请检查软件包的内容。请把自定义运行时文件放在打包程序会包含的目录中。PHP 自动加载目录下的文件（包括 `src/client`）会被包含，除非上述规则将其排除。
 
-Administrators install this file as described in [Installing Extensions](./index.mdx#installing-extensions).
+管理员会按照[安装扩展](./index.mdx#installing-extensions)中所述安装此文件。
 
-## Security
+## 安全
 
-Your extension runs with the same access as the Panel. Treat it like Panel code:
+你的扩展以与面板相同的权限运行。请像对待面板代码一样对待它：
 
-- Validate every request, and check permissions before changing data.
-- Never expose secrets as frontend settings; every signed-in user can read public configuration.
-- Declare secret settings with `secret()`, or use `setSecret` for managed values.
-- Prefix your database tables so they cannot clash with the Panel's tables.
+- 验证每个请求，并在更改数据之前检查权限。
+- 绝不要将机密作为前端设置暴露；每个已登录用户都可以读取公开配置。
+- 使用 `secret()` 声明机密设置，或对受管理的值使用 `setSecret`。
+- 为数据库表添加前缀，以免与面板的表冲突。
 
-Declare and test the Panel, SDK, PHP, and extension versions your package supports. Compatibility constraints check versions; they do not replace tests of your extension's behavior.
+请声明并测试你的软件包支持的面板、SDK、PHP 和扩展版本。兼容性约束会检查版本；它们不能替代对扩展行为的测试。
 
-## Example Extension
+## 示例扩展
 
-The Panel repository includes a frontend-only example in `packages/hello-world`. It shows slots, a server page, live server events, and the subuser permission editor slot.
+面板仓库在 `packages/hello-world` 中包含一个仅含前端的示例。它展示了插槽、服务器页面、实时服务器事件以及子用户权限编辑器插槽。

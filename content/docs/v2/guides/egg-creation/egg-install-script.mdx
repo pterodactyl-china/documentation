@@ -1,36 +1,36 @@
 ---
-title: Install Scripts
-description: Write the script that downloads and sets up a server's files.
+title: 安装脚本
+description: 编写用于下载和设置服务器文件的脚本。
 ---
 
-## Introduction
+## 简介
 
-The install script runs when a server is created or reinstalled, and puts everything the server needs into its directory: the game server, its configuration files, and any mods. It runs in a temporary container separate from the server's own, and you set it up on the egg's **Install Script** tab.
+安装脚本在创建或重装服务器时运行，把服务器所需的一切放入其目录：游戏服务器、其配置文件以及任何 mod。它运行在与服务器自身容器分开的临时容器中，你可以在 egg 的 **安装脚本** 选项卡上进行设置。
 
-## Script Settings
+## 脚本设置
 
-- **Install Script:** The script itself.
-- **Script Container:** The Docker image the script runs in. Pick one with the tools your script needs, such as `curl` or `unzip`.
-- **Script Entrypoint Command:** The program that runs the script, usually `bash`. Alpine images do not include `bash`, so use `ash` with them.
-- **Copy Script From:** Use another egg's install script. Leave **Install Script** empty when you do. See [Sharing a Script](#sharing-a-script).
-- **Privileged Installation Script:** Kept for older daemon versions. Wings does not use it.
+- **安装脚本：** 脚本本身。
+- **脚本容器：** 脚本运行所在的 Docker 镜像。请选择包含脚本所需工具（例如 `curl` 或 `unzip`）的镜像。
+- **脚本入口命令：** 运行脚本的程序，通常为 `bash`。Alpine 镜像不包含 `bash`，因此请对其使用 `ash`。
+- **复制脚本来源：** 使用另一个 egg 的安装脚本。这样做时请把 **安装脚本** 留空。参见[共享脚本](#sharing-a-script)。
+- **特权安装脚本：** 为旧版守护进程保留。Wings 不使用它。
 
-### Script Containers
+### 脚本容器
 
-Pterodactyl publishes installer images with common tools:
+Pterodactyl 发布了包含常用工具的安装器镜像：
 
-- `ghcr.io/pterodactyl/installers:debian` includes `bash`, `curl`, `wget`, `git`, and `tar`.
-- `ghcr.io/pterodactyl/installers:alpine` includes `curl`, `wget`, `git`, `tar`, `unzip`, and `jq`, but not `bash`.
+- `ghcr.io/pterodactyl/installers:debian` 包含 `bash`、`curl`、`wget`、`git` 和 `tar`。
+- `ghcr.io/pterodactyl/installers:alpine` 包含 `curl`、`wget`、`git`、`tar`、`unzip` 和 `jq`，但不包含 `bash`。
 
-The community publishes more at `ghcr.io/ptero-eggs/installers`, with `debian`, `alpine`, and `ubuntu` tags. Any other image works too, such as `eclipse-temurin:21-jdk` if the install needs Java.
+社区在 `ghcr.io/ptero-eggs/installers` 发布了更多镜像，带有 `debian`、`alpine` 和 `ubuntu` 标签。任何其他镜像也可以使用，例如安装需要 Java 时可用 `eclipse-temurin:21-jdk`。
 
-## Writing the Script
+## 编写脚本
 
-The server's files are at `/mnt/server` in the install container. **Only what the script puts in `/mnt/server` is kept.** Anything else, such as installed packages, is lost when the script finishes. Packages the server needs to run belong in its [Docker image](./egg-docker-images.mdx).
+服务器的文件位于安装容器中的 `/mnt/server`。**只有脚本放入 `/mnt/server` 的内容才会保留。** 其他内容（例如安装的软件包）会在脚本结束时丢失。服务器运行所需的软件包应放在其 [Docker 镜像](./egg-docker-images.mdx)中。
 
-The egg's [variables](./egg-variables.mdx) are available as environment variables, along with `SERVER_MEMORY`, `SERVER_IP`, and `SERVER_PORT`.
+egg 的[变量](./egg-variables.mdx)以环境变量形式可用，此外还有 `SERVER_MEMORY`、`SERVER_IP` 和 `SERVER_PORT`。
 
-A typical script moves into `/mnt/server`, downloads the server, and writes a first configuration:
+一个典型的脚本会进入 `/mnt/server`、下载服务器并写入初始配置：
 
 ```bash
 #!/bin/bash
@@ -42,22 +42,22 @@ curl -sSL "https://example.com/downloads/server-${SERVER_VERSION}.tar.gz" | tar 
 echo "max_players=${MAX_PLAYERS}" > server.cfg
 ```
 
-The script runs as root. When it finishes, Wings gives the files to the user its servers run as.
+脚本以 root 身份运行。完成后，Wings 会把文件交给其服务器运行所用的用户。
 
-When a user or administrator chooses **Reinstall**, the script runs again over the server's existing files. Do not overwrite files users have changed, such as worlds, unless you intend to.
+当用户或管理员选择 **重装** 时，脚本会在服务器现有文件之上再次运行。除非你有意为之，否则不要覆盖用户已更改的文件，例如世界存档。
 
-## Checking the Output
+## 检查输出
 
-The server's console shows the script's output while it runs. Wings also saves the latest install's output on the node:
+服务器运行期间，其控制台会显示脚本的输出。Wings 还会在节点上保存最新一次安装的输出：
 
 ```bash
 cat /var/log/pterodactyl/install/<server uuid>.log
 ```
 
-Wings does not check whether the script succeeded. The server is marked installed even if a command fails or the script exits with an error. Check a new script's output and fix errors before reinstalling.
+Wings 不会检查脚本是否成功。即使某条命令失败或脚本以错误退出，服务器仍会被标记为已安装。请在重装前检查新脚本的输出并修复错误。
 
-## Sharing a Script
+## 共享脚本 [#sharing-a-script]
 
-When several eggs install the same way, such as different Minecraft server types, write the script in one egg and select that egg under **Copy Script From** in the others. Leave their **Install Script** empty: if an egg has its own script, that script runs instead.
+当多个 egg 以相同方式安装时（例如不同的 Minecraft 服务器类型），请在一个 egg 中编写脚本，并在其他 egg 的 **复制脚本来源** 下选择该 egg。请把它们自己的 **安装脚本** 留空：如果 egg 有自己的脚本，则会改为运行该脚本。
 
-An egg that copies its script cannot be copied from. The **Eggs Using This Script** card lists the eggs copying an egg's script.
+复制脚本的 egg 无法被其他 egg 复制。**使用此脚本的 Egg** 卡片列出了复制某个 egg 脚本的所有 egg。

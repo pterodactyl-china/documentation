@@ -25,7 +25,7 @@ export function HomeSearch({ variant = 'hero' }: { variant?: 'hero' | 'nav' }) {
       </svg>
 
       <span className={['min-w-0 flex-1 truncate text-fg-faint', hero ? 'text-lead' : 'text-ui font-normal'].join(' ')}>
-        {hero ? 'Search the documentation' : 'Search'}
+        {hero ? '搜索文档' : '搜索'}
       </span>
 
       <span className="hidden shrink-0 items-center gap-1 sm:flex" aria-hidden="true">

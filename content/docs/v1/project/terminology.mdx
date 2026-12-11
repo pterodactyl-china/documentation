@@ -1,42 +1,42 @@
 ---
-title: Terminology
-description: Key terms and concepts used throughout Pterodactyl documentation
+title: 术语
+description: Pterodactyl 文档中使用的关键术语和概念
 ---
 
-**Panel** — This refers to Pterodactyl Panel itself, and is what allows you to add additional
-nodes and servers to the system.
+**面板（Panel）** —— 这指的是 Pterodactyl Panel 本身，它让你能够向系统中添加额外的
+节点和服务器。
 
-**Node** — A node is a physical machine that runs an instance of Wings.
+**节点（Node）** —— 节点是一台运行 Wings 实例的物理机器。
 
-**Wings** — The newer service written in Go that interfaces with Docker and the Panel to provide secure access for
-controlling servers via the Panel.
+**Wings** —— 使用 Go 编写的较新服务，它与 Docker 和面板交互，提供通过面板
+控制服务器的安全访问。
 
-**Server** — In this case, a server refers to a running instance that is created by the panel. These servers are
-created on nodes, and you can have multiple servers per node.
+**服务器（Server）** —— 在此语境下，服务器指的是由面板创建的运行实例。这些服务器
+在节点上创建，每个节点可以有多个服务器。
 
-**Docker** — Docker is a platform that lets you separate the application from your infrastructure into isolated, secure containers.
+**Docker** —— Docker 是一个平台，可让你将应用程序与基础设施分离为隔离、安全的容器。
 
-**Docker Image**  — A Docker image contains everything needed to run a containerized application. (e.g. Java for a Minecraft Server).
+**Docker 镜像** —— Docker 镜像包含运行容器化应用所需的一切。（例如用于 Minecraft 服务器的 Java）。
 
-**Container** — Each server will be running inside an isolated container to enforce hardware limitations
-(such as CPU and RAM) and avoid any interference between servers on one node. These are created by Docker.
+**容器（Container）** —— 每个服务器都将在隔离的容器中运行，以强制执行硬件限制
+（例如 CPU 和 RAM）并避免同一节点上服务器之间的任何干扰。这些容器由 Docker 创建。
 
-**Nest** — Each nest is usually used as a specific game or service, for example: Minecraft, Teamspeak or Terraria and can contain many eggs.
+**Nest** —— 每个 nest 通常用作特定的游戏或服务，例如：Minecraft、Teamspeak 或 Terraria，并且可以包含许多 egg。
 
-**Egg**  — Each egg is usually used to store the configuration of a specific type of game, for example: Vanilla, Spigot or Bungeecord for Minecraft.
+**Egg** —— 每个 egg 通常用于存储特定类型游戏的配置，例如：Minecraft 的 Vanilla、Spigot 或 Bungeecord。
 
-**Yolks**  — A curated collection of core docker images that can be used with Pterodactyl's Egg system.
-
-
-## Simple Setup Diagram
-
-![Simple Setup Diagram](/simple_setup_diagram.png)
+**Yolks** —— 一个精心挑选的核心 docker 镜像集合，可与 Pterodactyl 的 Egg 系统一起使用。
 
 
-## Advanced Setup Diagram
+## 简单设置示意图
 
-<Callout title="Panel and Wings on the same machine">
-It is also possible to install wings on the panel machine so it acts as panel and node machine at once.
+![简单设置示意图](/simple_setup_diagram.png)
+
+
+## 高级设置示意图
+
+<Callout title="面板和 Wings 在同一台机器上">
+也可以在面板机器上安装 wings，使其同时充当面板和节点机器。
 </Callout>
 
-![Advanced Setup Example](/example_setup.png)
+![高级设置示例](/example_setup.png)

@@ -1,35 +1,35 @@
 ---
-title: Configuration Files & Startup Detection
-description: Configure process management, startup detection, and config file parsing for Pterodactyl eggs
+title: 配置文件与启动检测
+description: 为 Pterodactyl egg 配置进程管理、启动检测和配置文件解析
 ---
 
-After setting the basic egg details, you need to configure how Wings will manage the server process. This includes defining how to start and stop the server, how to handle logs, and how to automatically update any configuration files. These settings are found on the egg's configuration page (under "Process Management").
+设置 egg 基本信息后，你需要配置 Wings 将如何管理服务器进程。这包括定义如何启动和停止服务器、如何处理日志，以及如何自动更新任何配置文件。这些设置可在 egg 的配置页面（"Process Management" 下）找到。
 
-## Startup Command
+## 启动命令
 
-The **Startup Command** is the exact command that will run to start your server. This is executed every time the server is launched (when the user clicks the Start button). You can include egg variables in this command by using the `{{VARIABLE}}` syntax. For example, a startup command might look like:
+**启动命令**是启动服务器时将运行的准确命令。每次启动服务器时（当用户点击 Start 按钮时）都会执行它。你可以使用 `{{VARIABLE}}` 语法在此命令中包含 egg 变量。例如，启动命令可能如下所示：
 
 ```
 java -Xms128M -XX:MaxRAMPercentage=95.0 -jar {{SERVER_JARFILE}}
 ```
 
-## Stop Command
+## 停止命令
 
-The **Stop Command** is the command or signal used to safely stop the server. By default, many eggs use `^C` (Control+C) to send an interrupt signal, which works for most console-based servers. If the application has a special shutdown command (for example, typing "stop" in a Minecraft server console), you can specify that here instead. Wings will execute this command when a user clicks the Stop button.
+**停止命令**是用于安全停止服务器的命令或信号。默认情况下，许多 egg 使用 `^C`（Control+C）发送中断信号，这适用于大多数基于控制台的服务器。如果应用程序有特殊的关闭命令（例如在 Minecraft 服务器控制台中输入 "stop"），你可以改为在此处指定。当用户点击 Stop 按钮时，Wings 将执行此命令。
 
-## Log Configuration
+## 日志配置
 
-In most cases you can leave the **Log Configuration** field blank (which defaults to an empty JSON `{}`). By default, Wings will stream all output from the container's console. The log configuration field is used only in advanced cases where the server's output needs special handling (for example, if the server writes logs only to a file and not to STDOUT, you could configure Wings to tail that file). For typical eggs, this field remains empty.
+在大多数情况下，你可以将 **日志配置** 字段留空（默认为空 JSON `{}`）。默认情况下，Wings 会流式传输容器控制台的所有输出。日志配置字段仅用于需要对服务器输出进行特殊处理的高级情况（例如，如果服务器仅将日志写入文件而不写入 STDOUT，你可以配置 Wings 追踪该文件）。对于典型的 egg，此字段保持为空。
 
-## Configuration Files
+## 配置文件
 
 <Callout type="warn">
-Using configuration file parsing is generally an advanced feature. If you are new to creating eggs, you may skip this section unless your egg needs it.
+使用配置文件解析通常是一项高级功能。如果你是创建 egg 的新手，除非你的 egg 需要它，否则可以跳过本节。
 </Callout>
 
-This section allows you to define files that Pterodactyl should automatically modify each time the server starts, to ensure certain settings are always applied. You can provide a JSON object mapping file names to the values that should be set in those files. Wings will then parse and update those files before the server fully starts.
+本节允许你定义 Pterodactyl 应在每次服务器启动时自动修改的文件，以确保某些设置始终被应用。你可以提供一个 JSON 对象，将文件名映射到应在这些文件中设置的值。然后 Wings 将在服务器完全启动之前解析并更新这些文件。
 
-For example, consider a game that uses a `server.properties` file for its settings. You might add a configuration entry like this:
+例如，假设某个游戏使用 `server.properties` 文件进行设置。你可以添加如下配置条目：
 
 ```json
 {
@@ -44,11 +44,11 @@ For example, consider a game that uses a `server.properties` file for its settin
 }
 ```
 
-Each time the server starts, Wings checks if `server.properties` exists:
-- If it exists, Wings will update those keys to the defined values (inserting the key if it's missing).
-- If the file doesn't exist, Wings will create it with those keys and values.
+每次服务器启动时，Wings 会检查 `server.properties` 是否存在：
+- 如果存在，Wings 会将这些键更新为定义的值（如果键缺失则插入）。
+- 如果文件不存在，Wings 会使用这些键和值创建它。
 
-A more advanced example using a YAML file and wildcards:
+一个使用 YAML 文件和通配符的更高级示例：
 
 ```json
 {
@@ -67,24 +67,24 @@ A more advanced example using a YAML file and wildcards:
 }
 ```
 
-## Parser Types
+## 解析器类型
 
-The available Parser Types are:
+可用的解析器类型有：
 
-| Type | Description |
+| 类型 | 描述 |
 |------|-------------|
-| `properties` | `.properties` files with key=value pairs |
-| `ini` | Supports `[sections]` and `key=value` pairs |
-| `yaml` | Handles nested keys, supports wildcards |
-| `json` | Parses full structure, adds missing keys |
-| `xml` | Can update attributes/values via xpath |
-| `file` | Simple find/replace by line content (avoid if possible) |
+| `properties` | 使用 key=value 对的 `.properties` 文件 |
+| `ini` | 支持 `[sections]` 和 `key=value` 对 |
+| `yaml` | 处理嵌套键，支持通配符 |
+| `json` | 解析完整结构，添加缺失的键 |
+| `xml` | 可通过 xpath 更新属性/值 |
+| `file` | 按行内容进行简单的查找/替换（尽量避免使用） |
 
-## Startup Configuration
+## 启动配置
 
-The Startup Configuration (sometimes called "startup detection") is a JSON block where you define text that indicates when the server has finished starting up. This helps Pterodactyl know when to mark the server as "Online" (running) versus "Starting".
+启动配置（有时称为「启动检测」）是一个 JSON 块，你可以在其中定义表示服务器已完成启动的文本。这有助于 Pterodactyl 知道何时将服务器标记为「运行中」而非「启动中」。
 
-The `done` value can be a single string or an array of strings:
+`done` 值可以是单个字符串或字符串数组：
 
 ```json
 {
@@ -92,7 +92,7 @@ The `done` value can be a single string or an array of strings:
 }
 ```
 
-or with multiple possible strings:
+或使用多个可能的字符串：
 
 ```json
 {
@@ -103,16 +103,16 @@ or with multiple possible strings:
 }
 ```
 
-When any of the strings appear in the console output, Wings will consider the server to be fully started. This helps avoid marking the server as "running" before it's actually ready.
+当控制台输出中出现任一字符串时，Wings 会认为服务器已完全启动。这有助于避免在服务器实际就绪之前将其标记为 "running"。
 
-If this section is omitted, Wings relies on process status or timeout heuristics.
+如果省略本节，Wings 将依赖进程状态或超时启发式判断。
 
-## Copy Settings From
+## 复制设置来源
 
-The **Copy Settings From** option in an egg allows inheriting settings from another egg. This is useful for reducing duplication (e.g., different Minecraft flavors like Vanilla, Spigot, etc.).
+egg 中的 **复制设置来源** 选项允许从另一个 egg 继承设置。这对于减少重复很有用（例如，不同的 Minecraft 变体，如 Vanilla、Spigot 等）。
 
-![Copy Settings From](/community/config/eggs/Pterodactyl_Create_New_Egg_Copy_Settings_From.png)
+![复制设置来源](/community/config/eggs/Pterodactyl_Create_New_Egg_Copy_Settings_From.png)
 
-If you select another egg as a parent in "Copy Settings From," any field in the current egg that you leave blank will be inherited from the parent egg. This is very useful when you have multiple eggs that share most of their configuration (for example, different versions or mods of the same game).
+如果你在「复制设置来源」中选择另一个 egg 作为父级，当前 egg 中任何留空的字段都将从父级 egg 继承。当你拥有多个共享大部分配置的 egg 时（例如同一游戏的不同版本或模组），这非常有用。
 
-Please note that Copy Settings From does not support nested copies — you can only copy from a single parent, and that parent **must not be copying from another option**.
+请注意，「复制设置来源」不支持嵌套复制——你只能从单个父级复制，并且该父级**不得再从另一个选项复制**。

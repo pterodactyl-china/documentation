@@ -4,7 +4,7 @@ import { NavSearch } from '@/components/nav-search';
 import { SiteNav } from '@/kit/react/SiteNav';
 
 export const metadata: Metadata = {
-  title: 'Page not found',
+  title: '页面未找到',
 };
 
 // Every unknown path is answered with this one page, built ahead of time.
@@ -17,9 +17,9 @@ export default function NotFound() {
       <SiteNav current="docs" search={<NavSearch />} />
       <main className="wrapper flex flex-1 flex-col items-center justify-center px-gutter py-20 text-center sm:px-gutter-lg">
         <p className="font-mono text-mono-sm text-fg-subtle">404</p>
-        <h1 className="mt-4 font-display text-title">This page could not be found.</h1>
+        <h1 className="mt-4 font-display text-title">无法找到此页面。</h1>
         <Link href="/" className="btn btn-ghost mt-8">
-          Documentation home
+          文档首页
         </Link>
       </main>
     </div>

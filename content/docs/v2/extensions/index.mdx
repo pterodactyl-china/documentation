@@ -1,92 +1,92 @@
 ---
-title: Extensions
-description: Install, configure, and manage extensions that add features to your Panel.
+title: 扩展
+description: 安装、配置和管理为面板添加功能的扩展。
 ---
 
-## Introduction
+## 简介
 
-Extensions add features to the Panel without changing its code. They can add pages, detail tabs, table columns, and API endpoints, place content on existing pages, and store their own data.
+扩展无需更改面板的代码即可为其添加功能。它们可以添加页面、详情选项卡、表格列和 API 端点，在现有页面上放置内容，并存储自己的数据。
 
-Each extension is a package described by an `extension.json` file and installed in the Panel's `extensions` directory.
+每个扩展都是一个由 `extension.json` 文件描述的软件包，安装在面板的 `extensions` 目录中。
 
-<Callout type="warn" title="Only install extensions you trust">
-Extensions run with the same access as the Panel and can read your database, settings, and users' data. Only install extensions from developers you trust.
+<Callout type="warn" title="只安装你信任的扩展">
+扩展以与面板相同的权限运行，可以读取你的数据库、设置和用户数据。请只安装来自你信任的开发者的扩展。
 </Callout>
 
-To build your own extension, see [Building Extensions](./building.mdx).
+要构建你自己的扩展，请参见[构建扩展](./building.mdx)。
 
-## Installing Extensions
+## 安装扩展 [#installing-extensions]
 
-Extensions are distributed as `.pteroext` files, which are zip archives of the extension's directory.
+扩展以 `.pteroext` 文件的形式分发，这些文件是扩展目录的 zip 压缩包。
 
-### From the Admin Area
+### 从管理区域
 
-Open **Admin → Extensions**, click **Install**, and choose a `.pteroext` or `.zip` file of up to 50 MB. Select **Enable after install** to enable it right away.
+打开 **管理 → 扩展**，点击 **安装**，并选择一个不超过 50 MB 的 `.pteroext` 或 `.zip` 文件。选择 **安装后启用** 可立即启用它。
 
-### From the Command Line
+### 从命令行
 
-Pass `p:extension:install` a `.pteroext` file, a `.zip` file, or an unpacked extension directory:
+向 `p:extension:install` 传入 `.pteroext` 文件、`.zip` 文件或已解压的扩展目录：
 
 ```bash
 php artisan p:extension:install /path/to/server-notes.pteroext --enable
 ```
 
-`--enable` enables it after install. Then give the web server user ownership of the new files:
+`--enable` 会在安装后启用它。然后请把新文件的所有权交给 Web 服务器用户：
 
 ```bash
 chown -R www-data:www-data /var/www/pterodactyl/extensions /var/www/pterodactyl/public/assets/extensions
 ```
 
-Installing an unpacked directory copies all of it, including development files such as `node_modules`. Install a packaged `.pteroext` file to avoid this.
+安装已解压的目录会复制其中所有内容，包括 `node_modules` 等开发文件。请安装打包好的 `.pteroext` 文件以避免这种情况。
 
-## Enabling and Disabling Extensions
+## 启用和禁用扩展
 
-An installed extension does nothing until you enable it. Enable and disable extensions from **Admin → Extensions**, or with Artisan:
+已安装的扩展在启用之前不会执行任何操作。可从 **管理 → 扩展** 或使用 Artisan 启用和禁用扩展：
 
 ```bash
 php artisan p:extension:enable server-notes
 php artisan p:extension:disable server-notes
 ```
 
-Before enabling an extension, the Panel checks its version requirements, required extensions, and built frontend files. It then runs the migrations in `database/migrations` and publishes the assets before marking the extension enabled. If activation fails, the extension keeps its previous state and asset version.
+启用扩展之前，面板会检查其版本要求、必需扩展以及已构建的前端文件。然后它会运行 `database/migrations` 中的迁移并发布资源文件，之后才将扩展标记为已启用。如果激活失败，扩展会保持之前的状态和资源版本。
 
-An extension can replace supported parts of the Panel's presentation. Enabling it activates those replacements; disabling it restores the native views after a reload. Each component can be replaced by only one enabled extension. A conflicting enable or update fails and names the component and its existing owner.
+扩展可以替换面板中受支持的展示部分。启用它会激活这些替换；禁用后重新加载页面会恢复原生视图。每个组件只能被一个已启用的扩展替换。发生冲突的启用或更新会失败，并指出该组件及其现有所有者。
 
-Required extensions must be enabled and meet the declared version constraints. Before disabling or removing an extension, disable the extensions that depend on it.
+必需扩展必须已启用并满足声明的版本约束。在禁用或移除某个扩展之前，请先禁用依赖于它的扩展。
 
-Disabling an extension turns off its pages, API endpoints, and frontend code, but keeps its files, data, and settings.
+禁用扩展会关闭其页面、API 端点和前端代码，但会保留其文件、数据和设置。
 
-Installing, enabling, disabling, or removing an extension refreshes cached routes and signals queue workers to restart. Users must reload the Panel to get the current frontend code.
+安装、启用、禁用或移除扩展都会刷新缓存的路由，并通知队列工作进程重启。用户必须重新加载面板才能获取当前的前端代码。
 
-## Configuring Extensions
+## 配置扩展
 
-To change an extension's settings, open **Admin → Extensions** and click the extension's settings button. Settings only appear for enabled extensions.
+要更改扩展的设置，请打开 **管理 → 扩展** 并点击该扩展的设置按钮。设置只会对已启用的扩展显示。
 
-Settings are stored in the Panel's database. Secret settings are encrypted and appear blank in the form; leave a secret field blank to keep its saved value. A password field is only encrypted if the extension declares it as a secret.
+设置存储在面板的数据库中。机密设置会被加密，并在表单中显示为空；将机密字段留空可保留其已保存的值。只有扩展将其声明为机密时，密码字段才会被加密。
 
-Changes to frontend settings take effect after a page reload.
+对前端设置的更改会在页面重新加载后生效。
 
-## Updating Extensions
+## 更新扩展
 
-To update an extension, install the new package the same way. The extension keeps its enabled or disabled state. If it is enabled, the Panel checks compatibility and runs the package's migrations before activating it.
+要更新扩展，请以相同方式安装新的软件包。扩展会保持其启用或禁用状态。如果它已启用，面板会在激活前检查兼容性并运行该软件包的迁移。
 
-If installation or activation fails, the Panel restores the previous package, version, enabled state, and asset version. It cannot undo database schema changes made by migrations. Keep a database backup, and check for partially applied migrations before trying again.
+如果安装或激活失败，面板会恢复之前的软件包、版本、启用状态和资源版本。它无法撤销迁移所做的数据库架构更改。请保留数据库备份，并在重试之前检查是否有部分执行的迁移。
 
-Published assets use versioned directories. The Panel keeps earlier builds so open browser sessions can still load their screen files during an update. Reload the page to use the installed version.
+发布的资源文件使用带版本的目录。面板会保留早期构建，以便已打开的浏览器会话在更新期间仍能加载其页面文件。重新加载页面即可使用已安装的版本。
 
-## Removing Extensions
+## 移除扩展
 
-Remove an extension from **Admin → Extensions**, or with Artisan:
+从 **管理 → 扩展** 或使用 Artisan 移除扩展：
 
 ```bash
 php artisan p:extension:remove server-notes
 ```
 
-Removing an extension deletes its files and published assets. **Its database tables and settings are kept**, so its data is still there if you install it again. To remove the data, drop the extension's tables by hand. By convention, their names start with `ext_` followed by the extension's ID.
+移除扩展会删除其文件及已发布的资源文件。**其数据库表和设置会被保留**，因此如果你再次安装它，数据仍然存在。要删除数据，请手动删除该扩展的表。按照惯例，其名称以 `ext_` 开头，后接扩展的 ID。
 
-## Listing Extensions
+## 列出扩展
 
-To list every installed extension and its state, run:
+要列出所有已安装的扩展及其状态，请运行：
 
 ```bash
 php artisan p:extension:list
@@ -100,35 +100,35 @@ php artisan p:extension:list
 +--------------+--------------+---------+-----+---------+-------+
 ```
 
-## Configuration
+## 配置
 
-Set these environment variables in your `.env` file:
+请在 `.env` 文件中设置以下环境变量：
 
-| Variable | Default | Description |
+| 变量 | 默认值 | 描述 |
 | --- | --- | --- |
-| `PTERODACTYL_EXTENSIONS_ENABLED` | `true` | Set to `false` to stop loading all extensions without uninstalling them. |
-| `PTERODACTYL_EXTENSIONS_DIRECTORY` | `extensions` in the Panel directory | Where extensions are installed. |
+| `PTERODACTYL_EXTENSIONS_ENABLED` | `true` | 设为 `false` 可停止加载所有扩展而不卸载它们。 |
+| `PTERODACTYL_EXTENSIONS_DIRECTORY` | 面板目录中的 `extensions` | 扩展的安装位置。 |
 
-If an extension breaks your Panel, set `PTERODACTYL_EXTENSIONS_ENABLED=false` to turn off all extensions, then find and disable the broken one.
+如果某个扩展导致面板无法正常工作，请设置 `PTERODACTYL_EXTENSIONS_ENABLED=false` 关闭所有扩展，然后找出并禁用出问题的扩展。
 
-The web server user must be able to write to the extensions directory and to `public/assets/extensions`, or you cannot install or remove extensions from the admin area.
+Web 服务器用户必须能够写入扩展目录和 `public/assets/extensions`，否则你无法从管理区域安装或移除扩展。
 
 ### Docker
 
-If you run the [Docker image](../panel/docker.mdx), keep `/app/extensions` and `/app/public/assets/extensions` on volumes, or your extensions are lost when the container is recreated. The example Compose file already does this.
+如果你运行 [Docker 镜像](../panel/docker.mdx)，请把 `/app/extensions` 和 `/app/public/assets/extensions` 保留在卷中，否则容器重建时扩展会丢失。示例 Compose 文件已经这样做了。
 
-## Troubleshooting
+## 故障排查 [#troubleshooting]
 
-### An Extension Shows an Error
+### 某个扩展显示错误
 
-If an extension fails while the Panel starts, the Panel skips it and keeps running. The error appears on the extension's card in **Admin → Extensions** and in the `Error` column of `p:extension:list`. The Panel retries the extension on every request, so the error clears once the problem is fixed.
+如果某个扩展在面板启动时失败，面板会跳过它并继续运行。错误会显示在 **管理 → 扩展** 中该扩展的卡片上，以及 `p:extension:list` 的 `Error` 列中。面板会在每次请求时重试该扩展，因此问题修复后错误就会消失。
 
-An extension marked **invalid** has a broken `extension.json` file and cannot be enabled until the file is fixed.
+标记为 **invalid** 的扩展其 `extension.json` 文件有误，在修复该文件之前无法启用。
 
-### An Extension's Page or Content Does Not Appear
+### 某个扩展的页面或内容不显示
 
-When an extension's content fails to load, users see a recovery action: a retry for render failures, or a page reload for failed screen files. **Admin → Extensions** also shows frontend failures seen by the current browser. The browser's developer console has the full error.
+当扩展的内容加载失败时，用户会看到一个恢复操作：渲染失败时可重试，页面文件加载失败时可重新加载页面。**管理 → 扩展** 还会显示当前浏览器所看到的前端故障。浏览器的开发者控制台中有完整错误信息。
 
-Check that the extension is enabled, and reload the page. The Panel only loads extension changes on reload.
+请确认该扩展已启用，并重新加载页面。面板只会在重新加载时加载扩展的更改。
 
-Fields that an extension adds to an admin form, such as the server or user forms, are hidden on an edit page when the extension's stored values cannot be loaded. This stops a save from overwriting them. The cause is recorded on the extension's card in **Admin → Extensions**.
+当扩展存储的值无法加载时，它在管理表单（例如服务器或用户表单）中添加的字段会在编辑页面上隐藏。这可以防止保存时覆盖这些值。原因会记录在 **管理 → 扩展** 中该扩展的卡片上。

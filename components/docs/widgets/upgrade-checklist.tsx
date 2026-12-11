@@ -103,30 +103,30 @@ export function UpgradeChecklist() {
   return (
     <div ref={frame} id="upgrade-checklist" className="scroll-mt-24">
       <Widget
-        title="Upgrade checklist"
+        title="升级清单"
         actions={
           <Button onClick={() => checklist.write(NO_STEPS)} disabled={done.size === 0}>
-            Reset
+            重置
           </Button>
         }
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-note text-fg-subtle" aria-live="polite">
-            <span className="font-mono text-mono-lg text-white">{done.size}</span> of {STEPS.length} steps done
+            <span className="font-mono text-mono-lg text-white">{done.size}</span> / {STEPS.length} 步已完成
           </p>
           {next ? (
             <p className="min-w-0 truncate text-note text-fg-subtle">
-              Next:{' '}
+              下一步：{' '}
               <a href={`#${next.anchor}`} className={linkClass}>
                 {next.title}
               </a>
             </p>
           ) : (
-            <Status tone="green">All steps done</Status>
+            <Status tone="green">全部步骤已完成</Status>
           )}
         </div>
         <div className="mt-3">
-          <ProgressBar value={done.size} max={STEPS.length} label="Upgrade progress" />
+          <ProgressBar value={done.size} max={STEPS.length} label="升级进度" />
         </div>
 
         <div className="mt-5 space-y-4">
@@ -144,7 +144,7 @@ export function UpgradeChecklist() {
                           className="peer sr-only"
                           checked={checked}
                           onChange={(event) => setStep(step.id, event.target.checked)}
-                          aria-label={`${step.title}: done`}
+                          aria-label={`${step.title}：已完成`}
                         />
                         <Box checked={checked} />
                       </label>
@@ -156,7 +156,7 @@ export function UpgradeChecklist() {
                       >
                         {step.title}
                       </a>
-                      {step === next && <span className="shrink-0 font-mono text-mono-xs uppercase tracking-wider text-accent">Next</span>}
+                      {step === next && <span className="shrink-0 font-mono text-mono-xs uppercase tracking-wider text-accent">下一步</span>}
                       <span className="hidden max-w-[45%] shrink-0 truncate font-mono text-mono-sm text-fg-faint sm:block">
                         {applySetup(step.hint, setup)}
                       </span>
@@ -172,16 +172,16 @@ export function UpgradeChecklist() {
       {scrolledPast && next && done.size > 0 && (
         <div className="not-prose pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center px-4">
           <div className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full border border-hairline-strong bg-surface-raised-flat py-2 pr-4 pl-3 shadow-lg">
-            <a href="#upgrade-checklist" className="flex shrink-0 items-center gap-2" aria-label="Back to the upgrade checklist">
+            <a href="#upgrade-checklist" className="flex shrink-0 items-center gap-2" aria-label="返回升级清单">
               <span className="font-mono text-mono-md text-fg-strong">
                 {done.size}/{STEPS.length}
               </span>
               <span className="block w-12">
-                <ProgressBar value={done.size} max={STEPS.length} label="Upgrade progress" />
+                <ProgressBar value={done.size} max={STEPS.length} label="升级进度" />
               </span>
             </a>
             <span className="min-w-0 truncate text-ui-sm text-fg-subtle">
-              Next:{' '}
+              下一步：{' '}
               <a href={`#${next.anchor}`} className="text-white hover:underline">
                 {next.title}
               </a>
@@ -214,20 +214,20 @@ export function StepDone({ step }: { step: string }) {
       >
         <input type="checkbox" className="peer sr-only" checked={checked} onChange={(event) => setStep(item.id, event.target.checked)} />
         <Box checked={checked} />
-        {checked ? 'Step done' : 'Mark this step done'}
+        {checked ? '步骤已完成' : '标记此步骤为已完成'}
       </label>
       <span className="font-mono text-mono-sm text-fg-faint" aria-live="polite">
-        {completed.length} of {STEPS.length} steps done
+        {completed.length} / {STEPS.length} 步已完成
       </span>
       {checked && next && (
         <span className="text-ui-sm text-fg-subtle">
-          Next:{' '}
+          下一步：{' '}
           <a href={`#${next.anchor}`} className={linkClass}>
             {next.title}
           </a>
         </span>
       )}
-      {checked && !next && <Status tone="green">All steps done</Status>}
+      {checked && !next && <Status tone="green">全部步骤已完成</Status>}
     </div>
   );
 }
@@ -250,10 +250,10 @@ interface Answers {
 }
 
 const FACTORS: ReadonlyArray<{ id: Factor; label: string }> = [
-  { id: 'api', label: 'I use a billing module or the Application API' },
-  { id: 'eggs', label: 'I have custom eggs or nests' },
-  { id: 'modified', label: 'I changed Panel files, such as a theme, an addon, or code' },
-  { id: 'database', label: 'My database is older than MariaDB 10.11 or MySQL 8' },
+  { id: 'api', label: '我使用计费模块或 Application API' },
+  { id: 'eggs', label: '我有自定义 egg 或 nest' },
+  { id: 'modified', label: '我修改过 Panel 文件，例如主题、插件或代码' },
+  { id: 'database', label: '我的数据库版本低于 MariaDB 10.11 或 MySQL 8' },
 ];
 
 const FACTOR_IDS = FACTORS.map((factor) => factor.id);
@@ -274,79 +274,79 @@ const CHANGES: readonly Change[] = [
   {
     anchor: 'php-83-and-the-intl-extension',
     impact: 'high',
-    title: 'PHP 8.3 and the intl extension',
-    action: 'Install php8.3-intl before you upgrade.',
+    title: 'PHP 8.3 与 intl 扩展',
+    action: '升级前先安装 php8.3-intl。',
     applies: native,
   },
   {
     anchor: 'upgrading-with-pupgrade',
     impact: 'high',
-    title: 'Upgrading with p:upgrade',
-    action: 'Install 2.0 in a new directory instead.',
+    title: '使用 p:upgrade 升级',
+    action: '改为在新目录中安装 2.0。',
     applies: native,
   },
   {
     anchor: 'nest-endpoints-removed-from-the-application-api',
     impact: 'high',
-    title: 'Nest endpoints removed from the Application API',
-    action: 'Update your billing module before you upgrade.',
+    title: 'Application API 中移除了 nest 端点',
+    action: '升级前先更新你的计费模块。',
     applies: has('api'),
   },
   {
     anchor: 'the-assets-web-server-block',
     impact: 'medium',
-    title: 'The /assets/ web server block',
-    action: 'Add the block to your web server configuration.',
+    title: '/assets/ Web 服务器配置块',
+    action: '将配置块添加到你的 Web 服务器配置中。',
     applies: native,
   },
   {
     anchor: 'nests-are-replaced-by-tags',
     impact: 'medium',
-    title: 'Nests are replaced by tags',
-    action: 'Check the tags on your eggs after the upgrade.',
+    title: 'Nest 被标签取代',
+    action: '升级后检查你的 egg 上的标签。',
     applies: has('eggs'),
   },
   {
     anchor: 'changes-to-1x-panel-files',
     impact: 'medium',
-    title: 'Changes to 1.x Panel files',
-    action: 'Rebuild them as a theme or an extension.',
+    title: '1.x 面板文件的变更',
+    action: '将它们重构为主题或扩展。',
     applies: has('modified'),
   },
   {
     anchor: 'database-versions',
     impact: 'medium',
-    title: 'Database versions',
-    action: 'Upgrade your database server first.',
+    title: '数据库版本',
+    action: '先升级你的数据库服务器。',
     applies: has('database'),
   },
   {
     anchor: 'admin-api',
     impact: 'low',
-    title: 'Admin API',
-    action: 'Nothing to change. The Client and Application API paths stay the same.',
+    title: '管理 API',
+    action: '无需更改。Client API 和 Application API 路径保持不变。',
     applies: has('api'),
   },
   {
     anchor: 'building-the-frontend',
     impact: 'low',
-    title: 'Building the frontend',
-    action: 'Only if you build from source: use npm and Node.js 22.12 or newer.',
+    title: '构建前端',
+    action: '仅当你从源码构建时：使用 npm 和 Node.js 22.12 或更高版本。',
     applies: has('modified'),
   },
   {
     anchor: 'docker-image',
     impact: 'low',
-    title: 'Docker image',
-    action: 'Run migrations yourself as part of each deployment.',
+    title: 'Docker 镜像',
+    action: '在每次部署时自行运行数据库迁移。',
     applies: (answers) => answers.install === 'docker',
   },
 ];
 
 const IMPACTS: ReadonlyArray<{ id: Impact; label: string; tone: 'red' | 'yellow' | 'blue' }> = [
-  { id: 'high', label: 'High', tone: 'red' },
-  { id: 'medium', label: 'Medium', tone: 'yellow' },
-  { id: 'low', label: 'Low', tone: 'blue' },
+  { id: 'high', label: '高', tone: 'red' },
+  { id: 'medium', label: '中', tone: 'yellow' },
+  { id: 'low', label: '低', tone: 'blue' },
 ];
 
 const DEFAULT_ANSWERS: Answers = { install: 'native', factors: [] };
@@ -385,29 +385,29 @@ export function ImpactIndex({ page = '' }: { page?: string }) {
 
   return (
     <Widget
-      title="Does this affect you?"
+      title="这是否影响你？"
       actions={
         <Button onClick={() => answersStore.write(DEFAULT_ANSWERS)} disabled={answers.install === 'native' && answers.factors.length === 0}>
-          Reset
+          重置
         </Button>
       }
     >
       <div className="space-y-5">
         <div>
-          <Label>How you run the Panel</Label>
+          <Label>你如何运行 Panel</Label>
           <Segmented<Install>
-            label="How you run the Panel"
+            label="你如何运行 Panel"
             value={answers.install}
             onChange={(install) => answersStore.write({ ...answers, install })}
             options={[
-              { value: 'native', label: 'Native installation' },
-              { value: 'docker', label: 'Docker image' },
+              { value: 'native', label: '原生安装' },
+              { value: 'docker', label: 'Docker 镜像' },
             ]}
           />
         </div>
 
         <div>
-          <Label>About your Panel</Label>
+          <Label>关于你的 Panel</Label>
           <div className="grid gap-2 sm:grid-cols-2">
             {FACTORS.map((factor) => {
               const checked = answers.factors.includes(factor.id);
@@ -437,16 +437,16 @@ export function ImpactIndex({ page = '' }: { page?: string }) {
 
       <div className="mt-6 border-t border-hairline pt-5">
         <p className="text-note text-fg-subtle" aria-live="polite">
-          <span className="text-title text-white">{applying.length}</span> of {CHANGES.length} changes apply to you
+          <span className="text-title text-white">{applying.length}</span> / {CHANGES.length} 项变更适用于你
         </p>
 
         {answers.install === 'docker' && (
           <p className="mt-2 text-note text-fg-subtle">
-            Moving a 1.x database into the 2.0 Docker image has not been tested yet. See{' '}
+            将 1.x 数据库迁移到 2.0 Docker 镜像尚未经过测试。请参阅{' '}
             <a href="/v2/panel/docker" className={linkClass}>
-              Docker Deployment
+              Docker 部署
             </a>
-            .
+            。
           </p>
         )}
 
@@ -460,7 +460,7 @@ export function ImpactIndex({ page = '' }: { page?: string }) {
                 <div className="mb-1.5 flex items-center gap-2">
                   <Status tone={impact.tone}>{impact.label}</Status>
                   <span className="text-ui-sm text-fg-faint">
-                    {count} of {changes.length} apply
+                    {count} / {changes.length} 项适用
                   </span>
                 </div>
                 <ul className="-mx-3">
@@ -481,9 +481,9 @@ export function ImpactIndex({ page = '' }: { page?: string }) {
                             {applies && <span className="block text-ui-sm text-fg-subtle">{applySetup(change.action, setup)}</span>}
                           </span>
                           {applies ? (
-                            <span className="shrink-0 font-mono text-mono-sm text-accent">Applies</span>
+                            <span className="shrink-0 font-mono text-mono-sm text-accent">适用</span>
                           ) : (
-                            <span className="sr-only">Does not apply</span>
+                            <span className="sr-only">不适用</span>
                           )}
                         </a>
                       </li>
@@ -496,12 +496,11 @@ export function ImpactIndex({ page = '' }: { page?: string }) {
         </div>
 
         <p className="mt-5 border-t border-hairline pt-4 text-note text-fg-subtle">
-          On our test installation, the database migration took less than ten seconds. To see how long your own upgrade takes, time a run on a copy of
-          your Panel first. See{' '}
+          在我们的测试安装中，数据库迁移耗时不到十秒。要了解你自己的升级需要多久，请先在 Panel 的副本上计时试运行一次。请参阅{' '}
           <a href="/v2/upgrading/testing-the-upgrade" className={linkClass}>
-            Testing the Upgrade
+            测试升级
           </a>
-          .
+          。
         </p>
       </div>
     </Widget>

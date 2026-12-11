@@ -1,23 +1,23 @@
 ---
-title: Building Panel Assets
-description: Learn how to build and customize Pterodactyl Panel assets
+title: 构建面板资源
+description: 了解如何构建并自定义 Pterodactyl Panel 资源
 ---
 
 
 
 <Callout type="warn">
-Do **not** run the following steps on your production nodes.
+**不要**在生产节点上运行以下步骤。
 </Callout>
 
-Instructions on how to build the panel are also available in the [BUILDING.md](https://github.com/pterodactyl/panel/blob/develop/BUILDING.md) file.
+有关如何构建面板的说明也可在 [BUILDING.md](https://github.com/pterodactyl/panel/blob/develop/BUILDING.md) 文件中找到。
 
-The frontend of the Panel is built with React. Any changes to the source files require to recompile it. This also applies to style sheets. The following sections explain how to do so.
+面板的前端使用 React 构建。对源文件的任何更改都需要重新编译。这同样适用于样式表。以下各节将说明如何操作。
 
-## Install Dependencies
+## 安装依赖
 
-The following commands will install the necessary dependencies for building the Panel assets.
+以下命令将安装构建面板资源所需的依赖。
 
-The build tools require NodeJS, yarn is used as the package manager.
+构建工具需要 NodeJS，并使用 yarn 作为包管理器。
 
 ```bash
 # Ubuntu/Debian
@@ -30,7 +30,7 @@ sudo yum install -y nodejs yarn # CentOS 7
 sudo dnf install -y nodejs yarn # CentOS 8, Rocky Linux 8, AlmaLinux 8
 ```
 
-Install required javascript packages.
+安装所需的 javascript 包。
 
 ```bash
 npm i -g yarn # Install Yarn
@@ -39,9 +39,9 @@ cd /var/www/pterodactyl
 yarn # Installs panel build dependencies
 ```
 
-## Build Panel Assets
+## 构建面板资源
 
-The following command will rebuild the Panel frontend. For NodeJS version 17 and above, you must enable the `--openssl-legacy-provider` option before building.
+以下命令将重新构建面板前端。对于 NodeJS 17 及更高版本，你必须在构建前启用 `--openssl-legacy-provider` 选项。
 
 ```bash
 cd /var/www/pterodactyl
@@ -49,4 +49,4 @@ export NODE_OPTIONS=--openssl-legacy-provider # for NodeJS v17+
 yarn build:production # Build panel
 ```
 
-You can use command `yarn run watch` to view the progress of your changes in almost real-time for easier development. Once you're satisfied with your changes build the panel using the previously mentioned `yarn build:production` command.
+你可以使用命令 `yarn run watch` 几乎实时地查看更改进度，以便更轻松地开发。对更改满意后，使用前面提到的 `yarn build:production` 命令构建面板。

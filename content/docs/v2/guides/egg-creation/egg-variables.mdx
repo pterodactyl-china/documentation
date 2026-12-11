@@ -1,102 +1,102 @@
 ---
-title: Egg Variables
-description: Let users and administrators change a server's settings without editing its startup command.
+title: Egg 变量
+description: 让用户和管理员无需编辑启动命令即可更改服务器设置。
 ---
 
-## Introduction
+## 简介
 
-Variables are per-server settings, such as the game version or the maximum number of players. Each becomes an environment variable in the server's container, usable in the startup command, install script, and configuration files.
+变量是每服务器设置，例如游戏版本或最大玩家数。每个变量都会成为服务器容器中的环境变量，可用于启动命令、安装脚本和配置文件。
 
-Manage them on the egg's **Variables** tab. The Panel also sets some variables for every server; see [Built-In Variables](#built-in-variables).
+请在 egg 的 **变量** 选项卡中管理它们。面板还会为每个服务器设置一些变量；参见[内置变量](#built-in-variables)。
 
-## Creating a Variable
+## 创建变量
 
-Click **Create Variable** and fill in:
+点击 **创建变量** 并填写：
 
-- **Name:** A friendly name users see, such as `Max Players`.
-- **Description:** Tells users what the variable does.
-- **Environment Variable:** The name inside the container, such as `MAX_PLAYERS`. Letters, numbers, and underscores only. Wings passes the name in uppercase, so use uppercase names to avoid confusion.
-- **Default Value:** The value new servers start with.
-- **Users Can View:** Whether users see the variable on their server's **Startup** page.
-- **Users Can Edit:** Whether users may change the value.
-- **Input Rules:** [Laravel validation rules](https://laravel.com/docs/validation#available-validation-rules) that every value must pass.
+- **名称：** 用户看到的友好名称，例如 `Max Players`。
+- **描述：** 告诉用户该变量的作用。
+- **环境变量：** 容器内的名称，例如 `MAX_PLAYERS`。只能包含字母、数字和下划线。Wings 会以大写形式传递该名称，因此请使用大写名称以避免混淆。
+- **默认值：** 新服务器启动时使用的值。
+- **用户可查看：** 用户是否能在其服务器的 **启动** 页面上看到该变量。
+- **用户可编辑：** 用户是否可以更改该值。
+- **输入规则：** 每个值都必须通过的 [Laravel 验证规则](https://laravel.com/docs/validation#available-validation-rules)。
 
-Click **Create Variable** to save it.
+点击 **创建变量** 以保存它。
 
 <Callout type="warn">
-Hiding a variable from users does not make it secret. Its value is still in the server's environment, where the server's processes can read it. Do not use variables for secrets users must not see.
+对用户隐藏变量并不会使它成为机密。其值仍然存在于服务器的环境中，服务器的进程可以读取它。不要用变量存放用户不可见的机密信息。
 </Callout>
 
-## Using a Variable
+## 使用变量
 
-Refer to a variable by its environment variable name. The syntax depends on where you use it:
+通过变量的环境变量名称引用它。语法取决于使用位置：
 
-| Where | How | Example |
+| 位置 | 写法 | 示例 |
 | --- | --- | --- |
-| Startup command | `{{NAME}}` | `--max-players {{MAX_PLAYERS}}` |
-| Install script | `$NAME` or `${NAME}` | `echo "players=${MAX_PLAYERS}"` |
-| Configuration files | `{{env.NAME}}` | `"max-players": "{{env.MAX_PLAYERS}}"` |
+| 启动命令 | `{{NAME}}` | `--max-players {{MAX_PLAYERS}}` |
+| 安装脚本 | `$NAME` 或 `${NAME}` | `echo "players=${MAX_PLAYERS}"` |
+| 配置文件 | `{{env.NAME}}` | `"max-players": "{{env.MAX_PLAYERS}}"` |
 
-Users see the startup command with values filled in for `{{SERVER_MEMORY}}`, `{{SERVER_IP}}`, `{{SERVER_PORT}}`, and the egg's own variables, and `[hidden]` for variables they cannot view. Placeholders are case-sensitive; any other placeholder stays as written.
+用户看到的启动命令会为 `{{SERVER_MEMORY}}`、`{{SERVER_IP}}`、`{{SERVER_PORT}}` 以及 egg 自身的变量填入值，而对用户不可查看的变量显示 `[hidden]`。占位符区分大小写；任何其他占位符都会按原样保留。
 
-## Input Rules
+## 输入规则
 
-Separate rules with `|`. The most common:
+用 `|` 分隔规则。最常用的规则：
 
-| Rule | Meaning |
+| 规则 | 含义 |
 | --- | --- |
-| `required` | A value must be given. |
-| `nullable` | The value may be empty. |
-| `string` | The value is text. |
-| `numeric` | The value is a number. |
-| `integer` | The value is a whole number. |
-| `boolean` | The value is `1` or `0`. Values arrive as text, so `true` fails. |
-| `between:1,64` | A number from 1 to 64, or text of 1 to 64 characters. |
-| `max:20` | A number up to 20, or text of up to 20 characters. |
-| `in:survival,creative` | One of the listed values. |
-| `regex:/^[\w.-]+\.jar$/` | Matches a regular expression. |
+| `required` | 必须提供值。 |
+| `nullable` | 值可以为空。 |
+| `string` | 值是文本。 |
+| `numeric` | 值是数字。 |
+| `integer` | 值是整数。 |
+| `boolean` | 值为 `1` 或 `0`。值以文本形式传入，因此 `true` 会失败。 |
+| `between:1,64` | 1 到 64 之间的数字，或长度为 1 到 64 个字符的文本。 |
+| `max:20` | 最大为 20 的数字，或最多 20 个字符的文本。 |
+| `in:survival,creative` | 所列值之一。 |
+| `regex:/^[\w.-]+\.jar$/` | 匹配正则表达式。 |
 
-For example, `required|string|max:20` requires text of at most 20 characters. New variables start with these rules.
+例如，`required|string|max:20` 要求文本不超过 20 个字符。新变量默认使用这些规则。
 
-Details that decide whether a value passes:
+决定值是否通过的细节：
 
-- `between`, `max`, and `min` compare the number only when the rules also include `integer` or `numeric`. Otherwise they count characters, so `required|max:128` accepts `500`.
-- Values are trimmed at both ends, and an empty value reaches the rules as null. Without `nullable`, rules such as `string` fail on it.
-- Rules are split at every `|`, so a `|` inside a regular expression cuts it in two. Leave `|` out of patterns.
+- 只有当规则还包含 `integer` 或 `numeric` 时，`between`、`max` 和 `min` 才会比较数字。否则它们会按字符计数，因此 `required|max:128` 会接受 `500`。
+- 值会在两端去除空白，空值会以 null 形式传递给规则。如果没有 `nullable`，诸如 `string` 的规则会因它而失败。
+- 规则会在每个 `|` 处分割，因此正则表达式内的 `|` 会把它切成两半。请在模式中避免使用 `|`。
 
-The rules also set how the variable appears on the **Startup** page:
+这些规则还会决定变量在 **启动** 页面上的显示方式：
 
-- `boolean`, `in:0,1`, or `in:true,false` shows a switch. If its rules also include `string`, the switch saves `true` or `false`; otherwise it saves `1` or `0`. The `boolean` rule rejects `true` and `false`, so pair `string` with `in:true,false` instead.
-- Any other `in:` rule shows a list of the allowed values.
-- Everything else shows a text field.
+- `boolean`、`in:0,1` 或 `in:true,false` 会显示一个开关。如果其规则还包含 `string`，开关会保存 `true` 或 `false`；否则保存 `1` 或 `0`。`boolean` 规则会拒绝 `true` 和 `false`，因此请改用 `string` 搭配 `in:true,false`。
+- 任何其他 `in:` 规则会显示允许值的列表。
+- 其他所有情况会显示文本字段。
 
 <EggVariablePlayground />
 
-## Reserved Names
+## 保留名称
 
-These environment variable names are reserved in any letter case:
+以下环境变量名称在任何大小写形式下都是保留的：
 
-`SERVER_MEMORY`, `SERVER_IP`, `SERVER_PORT`, `ENV`, `HOME`, `USER`, `STARTUP`, `SERVER_UUID`, and `UUID`.
+`SERVER_MEMORY`、`SERVER_IP`、`SERVER_PORT`、`ENV`、`HOME`、`USER`、`STARTUP`、`SERVER_UUID` 和 `UUID`。
 
-## Built-In Variables
+## 内置变量 [#built-in-variables]
 
-Every server's container gets these variables, whatever its egg:
+无论使用哪个 egg，每个服务器的容器都会获得以下变量：
 
-| Variable | Value | Example |
+| 变量 | 值 | 示例 |
 | --- | --- | --- |
-| `STARTUP` | The startup command, with variables not yet filled in. | `java -jar {{SERVER_JARFILE}}` |
-| `SERVER_MEMORY` | The server's memory limit, in MiB. | `1024` |
-| `SERVER_IP` | The primary allocation's IP address. Wings replaces `127.0.0.1` with the Docker network interface. | `192.168.1.10` |
-| `SERVER_PORT` | The primary allocation's port. | `25565` |
-| `TZ` | The node's time zone. Wings detects it, or you can set `system.timezone` in Wings' configuration. | `Europe/London` |
-| `P_SERVER_UUID` | The server's UUID. | `6d1f7929-5c2e-4cd4-99af-924dacb15537` |
-| `P_SERVER_LOCATION` | The node location's short code. | `us1` |
-| `P_SERVER_ALLOCATION_LIMIT` | How many allocations the server may have. Written with decimals, and empty when there is no limit. | `1.000000` |
+| `STARTUP` | 启动命令，其中变量尚未填入。 | `java -jar {{SERVER_JARFILE}}` |
+| `SERVER_MEMORY` | 服务器的内存限制，单位为 MiB。 | `1024` |
+| `SERVER_IP` | 主分配的 IP 地址。Wings 会把 `127.0.0.1` 替换为 Docker 网络接口。 | `192.168.1.10` |
+| `SERVER_PORT` | 主分配的端口。 | `25565` |
+| `TZ` | 节点的时区。Wings 会自动检测，你也可以在 Wings 配置中设置 `system.timezone`。 | `Europe/London` |
+| `P_SERVER_UUID` | 服务器的 UUID。 | `6d1f7929-5c2e-4cd4-99af-924dacb15537` |
+| `P_SERVER_LOCATION` | 节点位置的短代码。 | `us1` |
+| `P_SERVER_ALLOCATION_LIMIT` | 服务器可以拥有的分配数量。以小数形式写入，无限制时为空。 | `1.000000` |
 
-Wings sets `TZ`, `STARTUP`, `SERVER_MEMORY`, `SERVER_IP`, and `SERVER_PORT` first and skips an egg variable with any of those names.
+Wings 会先设置 `TZ`、`STARTUP`、`SERVER_MEMORY`、`SERVER_IP` 和 `SERVER_PORT`，并跳过使用这些名称的 egg 变量。
 
-The official Docker images also set `USER=container` and `HOME=/home/container`.
+官方 Docker 镜像还会设置 `USER=container` 和 `HOME=/home/container`。
 
-## Changing a Server's Variables
+## 更改服务器的变量
 
-Users change the variables they may edit on their server's **Startup** page. Administrators can change all of a server's variables on its **Startup** tab in the admin area. New values apply on the next start.
+用户可在其服务器的 **启动** 页面上更改他们有权编辑的变量。管理员可以在管理区域中服务器的 **启动** 选项卡上更改服务器的所有变量。新值会在下次启动时生效。

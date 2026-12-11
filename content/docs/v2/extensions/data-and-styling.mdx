@@ -1,13 +1,13 @@
 ---
-title: Data and Styling
-description: Read Panel data, call your extension's API, style components, and translate text.
+title: 数据与样式
+description: 读取面板数据、调用扩展的 API、为组件设置样式以及翻译文本。
 ---
 
-These tools work in any frontend component: slots, screens, columns, and replacements.
+这些工具可用于任何前端组件：插槽、页面、列和替换。
 
-## Using Panel Data
+## 使用面板数据
 
-The SDK has hooks for the data your pages need. Server Notes uses two:
+SDK 为你的页面所需的数据提供了钩子。Server Notes 使用其中两个：
 
 ```tsx
 import { useCurrentServerRequired, useServerPermission } from '@pterodactyl/sdk';
@@ -16,9 +16,9 @@ const server = useCurrentServerRequired();
 const canEdit = useServerPermission('file.update');
 ```
 
-`useCurrentServerRequired` returns the current server on server pages. `useServerPermission` returns whether the current user has a permission on that server. Other hooks return the current user, the site settings, and live server events. See the [SDK reference](./reference.mdx#hooks).
+`useCurrentServerRequired` 在服务器页面上返回当前服务器。`useServerPermission` 返回当前用户是否在该服务器上拥有某项权限。其他钩子可返回当前用户、站点设置以及实时的服务器事件。参见 [SDK 参考](./reference.mdx#hooks)。
 
-The SDK also exposes the Panel's queries and mutations for files, startup configuration, and backups:
+SDK 还暴露了面板用于文件、启动配置和备份的查询与变更操作：
 
 ```tsx
 import { useCurrentServerRequired, useServerFiles } from '@pterodactyl/sdk';
@@ -27,13 +27,13 @@ const server = useCurrentServerRequired();
 const files = useServerFiles(server.attributes.uuid, '/', (response) => response.data);
 ```
 
-Pass the server UUID to these hooks so they share the native page's cache entries. Query option factories are available for `useQuery`, prefetching, or direct cache access. File writes, startup changes, and backup creation have mutation hooks that update or invalidate the same cache. Startup writes are serialized per server.
+请向这些钩子传入服务器 UUID，以便它们共享原生页面的缓存条目。还提供了查询选项工厂，可用于 `useQuery`、预取或直接访问缓存。文件写入、启动更改和备份创建都有变更钩子，它们会更新或使同一缓存失效。启动写入按服务器串行执行。
 
-If your own endpoint changes native data, await `invalidateServerData(uuid, domains)` after it succeeds. Supported domains are `server`, `files`, `fileContent`, `startup`, and `backups`. See [Server Data](./reference.mdx#server-data) for queries and [Mutations](./reference.mdx#mutations) for writes.
+如果你自己的端点更改了原生数据，请在其成功后等待 `invalidateServerData(uuid, domains)`。支持的域包括 `server`、`files`、`fileContent`、`startup` 和 `backups`。查询请参见[服务器数据](./reference.mdx#server-data)，写入请参见[变更](./reference.mdx#mutations)。
 
-## Calling Your API
+## 调用你的 API
 
-Call your backend with the SDK's `http` client. It is the client the Panel uses, so requests are already signed in. Server Notes keeps its API calls in `src/client/api.ts`:
+使用 SDK 的 `http` 客户端调用你的后端。它正是面板所使用的客户端，因此请求已经处于登录状态。Server Notes 把其 API 调用放在 `src/client/api.ts` 中：
 
 ```ts
 import { http } from '@pterodactyl/sdk';
@@ -60,7 +60,7 @@ export async function saveNote(server: string, body: string): Promise<Note> {
 }
 ```
 
-The Panel shares its copy of TanStack Query with extensions, so you can use `useQuery` and `useMutation` directly. The Notes screen loads and saves the note like this:
+面板会与扩展共享其 TanStack Query 副本，因此你可以直接使用 `useQuery` 和 `useMutation`。Notes 页面如下加载和保存笔记：
 
 ```tsx
 import { useEffect, useState } from 'react';
@@ -132,26 +132,26 @@ export default function NotesScreen() {
 }
 ```
 
-`httpErrorToHuman` turns an API error into a message you can show the user.
+`httpErrorToHuman` 会把 API 错误转换为可以向用户显示的消息。
 
-## Generated API Clients
+## 生成的 API 客户端
 
-The scaffold includes an OpenAPI generator and a script that connects its generated client to the Panel's shared transport. Enable your extension so its routes are loaded, and document the controller parameters and responses for Scribe. Then generate the specification and extension client from the Panel root:
+脚手架包含一个 OpenAPI 生成器以及一个将其生成的客户端连接到面板共享传输层的脚本。请启用你的扩展以加载其路由，并为 Scribe 记录控制器参数和响应。然后在面板根目录生成规范和扩展客户端：
 
 ```bash
 composer docs:openapi
 npm run extension:api:generate -- server-notes
 ```
 
-This extracts routes from the client, server, admin, and application API areas, writes `extensions/server-notes/openapi.yaml`, and generates code in `src/client/generated`. The generated functions and query options use `@pterodactyl/sdk/api`, so they keep the Panel's authentication and query client.
+这会从 Client、Server、Admin 和 Application API 区域提取路由，写入 `extensions/server-notes/openapi.yaml`，并在 `src/client/generated` 中生成代码。生成的函数和查询选项使用 `@pterodactyl/sdk/api`，因此它们会保留面板的身份验证和查询客户端。
 
-If you already have the extension's `openapi.yaml`, run `npm run api:generate` inside the extension package. This requires the scaffold's OpenAPI configuration and externalization script.
+如果你已有扩展的 `openapi.yaml`，请在扩展软件包内运行 `npm run api:generate`。这需要脚手架的 OpenAPI 配置和外部化脚本。
 
-## Components and Styling
+## 组件与样式 [#components-and-styling]
 
-The SDK includes the Panel's own components, such as `Button`, `Input`, `TextArea`, `Select`, `Switch`, `Dialog`, `Alert`, `TitledGreyBox`, and `ServerContentBlock`, so your pages match the Panel. `toast` shows notifications. See the [SDK reference](./reference.mdx#components) for the full list.
+SDK 包含面板自身的组件，例如 `Button`、`Input`、`TextArea`、`Select`、`Switch`、`Dialog`、`Alert`、`TitledGreyBox` 和 `ServerContentBlock`，因此你的页面与面板保持一致。`toast` 用于显示通知。完整列表请参见 [SDK 参考](./reference.mdx#components)。
 
-The scaffold's entry file imports `src/client/styles.css`, which includes Tailwind's theme and utilities plus the SDK's mapping to the Panel's design tokens:
+脚手架的入口文件导入 `src/client/styles.css`，其中包含 Tailwind 的主题和工具类，以及 SDK 到面板设计 token 的映射：
 
 ```css title="src/client/styles.css"
 @import 'tailwindcss/theme.css' layer(theme);
@@ -160,13 +160,13 @@ The scaffold's entry file imports `src/client/styles.css`, which includes Tailwi
 @source './**/*.{ts,tsx}';
 ```
 
-Use classes such as `bg-card`, `text-foreground`, and `border-border` to follow the active theme. Keep Tailwind preflight out of extension styles so it does not reset the Panel's elements. Use an extension-specific prefix for any custom CSS selectors.
+请使用 `bg-card`、`text-foreground` 和 `border-border` 等类名来跟随当前主题。请不要把 Tailwind preflight 包含到扩展样式中，以免它重置面板的元素。对于任何自定义 CSS 选择器，请使用扩展专用的前缀。
 
-The Panel loads the entry stylesheet before calling `setup`, and loads styles for screen chunks when they are imported. The [theme guide](../guides/customization/themes.mdx#tokens) lists the shared tokens.
+面板会在调用 `setup` 之前加载入口样式表，并在导入页面分块时加载其样式。[主题指南](../guides/customization/themes.mdx#tokens)列出了共享的 token。
 
-## Frontend Translations
+## 前端翻译
 
-Call `loadExtensionTranslations()` in your provider and add a translation group, such as `resources/lang/en/messages.php`. Read it in screens and slots with `useExtensionTranslation('messages')`:
+请在提供者中调用 `loadExtensionTranslations()` 并添加翻译组，例如 `resources/lang/en/messages.php`。在页面和插槽中使用 `useExtensionTranslation('messages')` 读取它：
 
 ```tsx
 import { useExtensionTranslation } from '@pterodactyl/sdk';
@@ -174,26 +174,26 @@ import { useExtensionTranslation } from '@pterodactyl/sdk';
 const { t, ready } = useExtensionTranslation('messages');
 ```
 
-The hook uses the current Panel locale and the `ext-server-notes::messages` namespace. Use `ready` to handle loading and `t('title')` to read the group's `title` key.
+该钩子使用当前面板的语言区域和 `ext-server-notes::messages` 命名空间。使用 `ready` 处理加载状态，使用 `t('title')` 读取该组的 `title` 键。
 
-## Shared Packages
+## 共享软件包
 
-The Panel provides React, React DOM, TanStack Query, and the SDK to your bundle at runtime. They are left out of your build, so every extension uses the Panel's copy. Any other package you import is bundled into your extension.
+面板会在运行时向你的打包文件提供 React、React DOM、TanStack Query 和 SDK。它们不会包含在你的构建中，因此每个扩展都使用面板的副本。你导入的任何其他软件包都会打包到你的扩展中。
 
-Import `toast` from the SDK, not from `sonner` directly, or your notifications will not appear.
+请从 SDK 导入 `toast`，而不要直接从 `sonner` 导入，否则你的通知不会显示。
 
 
-## Configuration Types
+## 配置类型
 
-Mark public settings with `frontend()` and their value type with `frontendType(...)`. Enable the extension so its definitions are loaded, then generate its TypeScript types from the Panel root:
+请使用 `frontend()` 标记公开设置，并使用 `frontendType(...)` 标记其值类型。启用扩展以加载其定义，然后在面板根目录生成其 TypeScript 类型：
 
 ```bash
 php artisan p:extension:types extensions/server-notes
 ```
 
-This writes `src/client/extension-types.ts` with the extension ID, literal screen IDs, registered permissions, and declared public configuration keys. Secret settings are excluded.
+这会写入 `src/client/extension-types.ts`，其中包含扩展 ID、字面量页面 ID、已注册权限以及声明的公开配置键。机密设置会被排除。
 
-Use these types with `defineConfiguredExtension`, whose parser checks runtime values before your `setup` function uses them:
+请把这些类型与 `defineConfiguredExtension` 一起使用，其解析器会在你的 `setup` 函数使用运行时值之前对其进行校验：
 
 ```tsx
 import { defineConfiguredExtension } from '@pterodactyl/sdk';
@@ -218,4 +218,4 @@ export default defineConfiguredExtension<ExtensionConfig, ExtensionScreenId>(
 );
 ```
 
-If your bundle also renders on pages before sign-in, handle the empty public configuration in your parser. Server Notes can fall back to the setting's default value there.
+如果你的打包文件也会在登录前的页面上渲染，请在解析器中处理空的公开配置。Server Notes 在那里可以回退到该设置的默认值。

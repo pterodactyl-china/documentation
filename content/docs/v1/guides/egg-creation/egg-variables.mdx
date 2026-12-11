@@ -1,85 +1,85 @@
 ---
-title: Egg Variables
-description: Define and manage custom and default variables for Pterodactyl eggs
+title: Egg 变量
+description: 为 Pterodactyl egg 定义并管理自定义和默认变量
 ---
 
-One powerful feature of eggs is the ability to define **variables** that can be used to customize the server's startup and configuration without editing the startup command directly. Egg variables are exposed as environment variables to the server and can be referenced in the install script or config files.
+egg 的一项强大功能是能够定义**变量**，这些变量可用于自定义服务器的启动和配置，而无需直接编辑启动命令。Egg 变量以环境变量的形式暴露给服务器，并可在安装脚本或配置文件中引用。
 
-To manage an egg's variables, create the egg (or edit an existing one) and navigate to the **Variables** tab on the egg configuration page.
+要管理 egg 的变量，请创建 egg（或编辑现有 egg）并导航到 egg 配置页面上的 **变量** 标签。
 
-![Egg Variables](/community/config/eggs/Pterodactyl_Create_New_Egg_Variables.png)
+![Egg 变量](/community/config/eggs/Pterodactyl_Create_New_Egg_Variables.png)
 
-## Types of Egg Variables
+## Egg 变量类型
 
-- **Default Variables:** These are provided by the Panel/Wings automatically for every server. You do **not** need to create these; they always exist.
+- **默认变量：** 这些由面板/Wings 自动为每个服务器提供。你**不**需要创建它们；它们始终存在。
 
-- **Custom Variables:** These are defined by you on the egg's Variables tab.
+- **自定义变量：** 这些由你在 egg 的 Variables 标签上定义。
 
-## Default Variables
+## 默认变量
 
-These are injected into every server environment by default and can be referenced using the following syntaxes:
+这些默认注入到每个服务器环境中，可使用以下语法引用：
 
-- In the startup command: `{{VARIABLE}}`
-- In scripts: `$VARIABLE_NAME`
-- In configuration parser entries: `{{env.VARIABLE}}`
+- 在启动命令中：`{{VARIABLE}}`
+- 在脚本中：`$VARIABLE_NAME`
+- 在配置解析器条目中：`{{env.VARIABLE}}`
 
-| Variable Name | Description | Example |
+| 变量名 | 描述 | 示例 |
 |---|---|---|
-| `TZ` | Time Zone set in the panel's `.env` file | `Etc/UTC` |
-| `STARTUP` | The actual resolved startup command for the server | `./run.sh -arg1` |
-| `SERVER_MEMORY` | Allocated memory for the server in megabytes | `1024` |
-| `SERVER_IP` | The IP address assigned to the primary allocation | `192.168.1.2` |
-| `SERVER_PORT` | The main port assigned to the server | `27015` |
-| `P_SERVER_LOCATION` | The name of the location (set by the admin in the panel) | `Amsterdam-01` |
-| `P_SERVER_UUID` | UUID of the server instance (used for tracking within Wings) | `ab12cd34-5678-90ef-ghij-klmn12345678` |
-| `P_SERVER_ALLOCATION_LIMIT` | The maximum number of allocations available to this server (if set) | `3` |
-| `USER` | The user executing processes inside the container | `container` |
-| `HOME` | The home directory inside the container | `/home/container` |
+| `TZ` | 在面板的 `.env` 文件中设置的时区 | `Etc/UTC` |
+| `STARTUP` | 服务器实际解析后的启动命令 | `./run.sh -arg1` |
+| `SERVER_MEMORY` | 为服务器分配的内存（以兆字节为单位） | `1024` |
+| `SERVER_IP` | 分配给主分配的 IP 地址 | `192.168.1.2` |
+| `SERVER_PORT` | 分配给服务器的主端口 | `27015` |
+| `P_SERVER_LOCATION` | 位置的名称（由管理员在面板中设置） | `Amsterdam-01` |
+| `P_SERVER_UUID` | 服务器实例的 UUID（用于在 Wings 内追踪） | `ab12cd34-5678-90ef-ghij-klmn12345678` |
+| `P_SERVER_ALLOCATION_LIMIT` | 此服务器可用的最大分配数量（如果设置） | `3` |
+| `USER` | 在容器内执行进程的用户 | `container` |
+| `HOME` | 容器内的主目录 | `/home/container` |
 
-## Custom Variables
+## 自定义变量
 
-Each variable allows you to define:
-- The Environment Variable, for example: `MAX_PLAYERS`
-- A default value
-- Description (shown to the user in the panel)
-- Validation Rules
-- Whether it is viewable or editable by the user
+每个变量允许你定义：
+- 环境变量，例如：`MAX_PLAYERS`
+- 默认值
+- 描述（在面板中向用户显示）
+- 验证规则
+- 用户是否可以查看或编辑
 
-## Creating a New Variable
+## 创建新变量
 
-When creating a new custom variable, you will provide:
+创建新的自定义变量时，你需要提供：
 
-- **Name:** A friendly name for the variable (e.g. "Max Players").
+- **名称：** 变量的友好名称（例如 "Max Players"）。
 
-- **Description:** A description shown to the user (explain what the variable does).
+- **描述：** 向用户显示的描述（解释变量的作用）。
 
-- **Environment Variable:** The actual environment variable name used in code (use **UPPERCASE** letters, numbers, and underscores only). For example, `MAX_PLAYERS`. This is the name that will be referenced in the startup command or configuration files.
+- **环境变量：** 代码中使用的实际环境变量名（仅使用**大写**字母、数字和下划线）。例如 `MAX_PLAYERS`。这是将在启动命令或配置文件中引用的名称。
 
-- **Default Value:** (Optional) A default value for this variable. This will be used if the user doesn't input anything else.
+- **默认值：** （可选）此变量的默认值。如果用户不输入其他内容，将使用此值。
 
-- **User Permissions:** Whether the user can view and/or edit this variable on their server:
-  - *Users Can View* — If set, the user can see this variable (and its value) in their server's settings.
-  - *Users Can Edit* — If set, the user can change the value of this variable from the default.
-  (If neither option is enabled, the variable is essentially hidden from the user's front-end view, though it still exists in the server's environment.)
+- **用户权限：** 用户是否可以在其服务器上查看和/或编辑此变量：
+  - *用户可以查看* — 如果设置，用户可以在服务器设置中看到此变量（及其值）。
+  - *用户可以编辑* — 如果设置，用户可以修改此变量的值（不同于默认值）。
+  （如果两个选项都未启用，该变量基本上对用户的前端视图隐藏，尽管它仍存在于服务器环境中。）
 
-### Validation Rules
+### 验证规则
 
-**Rules:** Validation rules for the user's input. This uses Laravel's validation rule format. Common rules include:
+**规则：** 用户输入的验证规则。这使用 Laravel 的验证规则格式。常见规则包括：
 
-- `required` — value must be provided
-- `nullable` — value can be left empty
-- `string` — must be a string
-- `numeric` — must be a number
-- `boolean` — must be true or false
-- `between:1,10` — string length or numeric value between 1 and 10
-- `max:64` — maximum string length or numeric value
-- `in:value1,value2` — must be one of the listed values (e.g., `in:true,false`)
-- `regex:/pattern/` — must match a regex pattern
+- `required` — 必须提供值
+- `nullable` — 值可以留空
+- `string` — 必须是字符串
+- `numeric` — 必须是数字
+- `boolean` — 必须为 true 或 false
+- `between:1,10` — 字符串长度或数值在 1 到 10 之间
+- `max:64` — 最大字符串长度或数值
+- `in:value1,value2` — 必须是所列值之一（例如 `in:true,false`）
+- `regex:/pattern/` — 必须匹配正则表达式模式
 
-Rules are combined with `|`. For example, `required|string|between:1,10` means the value is required, must be a string, and 1 to 10 characters in length. To require a value ending in ".jar", you could use `required|regex:/^([\w\d._-]+)(\.jar)$/`.
+规则使用 `|` 组合。例如，`required|string|between:1,10` 表示该值为必填、必须是字符串，且长度为 1 到 10 个字符。要要求值以 ".jar" 结尾，你可以使用 `required|regex:/^([\w\d._-]+)(\.jar)$/`。
 
 <Callout type="warn">
-Even if you choose not to allow users to view or edit a variable, **be aware that it's not truly secret from the user**. Advanced users could still find the variable's value (since it exists in the server environment). Typically, hiding a variable is just to prevent casual users from changing or seeing it when it's not necessary for them to interact with (for example, a variable that is used internally by the egg).
+即使你选择不允许用户查看或编辑变量，**也要注意它对用户并非真正保密**。高级用户仍可能找到变量的值（因为它存在于服务器环境中）。通常，隐藏变量只是为了阻止普通用户在无需与其交互时更改或看到它（例如 egg 内部使用的变量）。
 </Callout>
 
-After creating custom variables, both the custom and default variables can be seen when viewing the server's startup in the Panel (in both Admin and client views). The startup command preview will show these variables substituted with their actual values.
+创建自定义变量后，在面板中查看服务器的启动项时（管理视图和客户端视图中），自定义变量和默认变量都会显示。启动命令预览将显示这些变量被替换为其实际值后的内容。

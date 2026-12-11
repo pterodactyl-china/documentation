@@ -1,39 +1,39 @@
 ---
-title: API Overview
-description: The Pterodactyl 1.x APIs and how to authenticate with them.
+title: API 概览
+description: Pterodactyl 1.x 的 API 以及如何进行认证。
 ---
 
-## Introduction
+## 简介
 
-The Panel has two APIs. Choose the one that matches what you want to do:
+面板提供两套 API。请根据你的用途选择：
 
-| API | Path | Use it to |
+| API | 路径 | 用途 |
 | --- | --- | --- |
-| Client | `/api/client` | Manage your account and the servers you have access to. |
-| Application | `/api/application` | Manage users, nodes, locations, and servers, for example from a billing system. |
+| Client | `/api/client` | 管理你的账户以及你可以访问的服务器。 |
+| Application | `/api/application` | 管理用户、节点、位置和服务器，例如供计费系统调用。 |
 
-The `v1` in this documentation's address is not part of the API path.
+本文档地址中的 `v1` 并不属于 API 路径。
 
-## Authentication
+## 认证
 
-Send your API key in the `Authorization` header of every request:
+在每个请求的 `Authorization` 请求头中携带你的 API 密钥：
 
 ```http
 Authorization: Bearer YOUR_API_KEY
 ```
 
-Each API uses its own keys:
+两套 API 各自使用独立的密钥：
 
-| API | Key | Created in |
+| API | 密钥 | 创建位置 |
 | --- | --- | --- |
-| Client | A Client API key. It can only do what its user can do. | **Account → API Credentials** (`/account/api`) |
-| Application | An Application API key. | **Admin → Application API** (`/admin/api`) |
+| Client | Client API 密钥。它只能执行其所属用户有权执行的操作。 | **账户 → API 凭据** (`/account/api`) |
+| Application | Application API 密钥。 | **管理 → Application API** (`/admin/api`) |
 
-Responses are JSON.
+响应格式为 JSON。
 
-## Where to Start
+## 从哪里开始
 
-- [List your servers](./client-general/get-list-servers.mdx) with the Client API.
-- [List users](./application-users/get-list-users.mdx) with the Application API.
+- 使用 Client API [列出你的服务器](./client-general/get-list-servers.mdx)。
+- 使用 Application API [列出用户](./application-users/get-list-users.mdx)。
 
-If you are upgrading to Pterodactyl 2.0, read [Changes From 1.x](../../v2/upgrading/changes-from-v1.mdx). The nest endpoints have been removed.
+如果你正在升级到 Pterodactyl 2.0，请阅读 [1.x 的变更](../../v2/upgrading/changes-from-v1.mdx)。nest 端点已被移除。

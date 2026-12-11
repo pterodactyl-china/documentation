@@ -1,56 +1,56 @@
 ---
-title: Using Mounts
-description: Share a directory from a node with the servers on it.
+title: 使用挂载
+description: 与节点上的服务器共享该节点的一个目录。
 ---
 
-## Introduction
+## 简介
 
-A mount makes a directory on the node available inside a server's container, for example to share a large map, a mod pack, or plugins between servers without copying them into each one.
+挂载使节点上的某个目录在服务器的容器内可用，例如在多个服务器之间共享大型地图、整合包或插件，而无需将它们逐个复制到每个服务器中。
 
-A mount has a **source**, the directory on the node, and a **target**, the path where it appears inside the container.
+挂载有一个**源（source）**，即节点上的目录，以及一个**目标（target）**，即它在容器内显示的路径。
 
 <Callout type="warn">
-Servers only share a mount's files when they run on the same node. Mounts are not copied between nodes.
+服务器只有在运行于同一节点上时才会共享挂载的文件。挂载不会在节点之间复制。
 </Callout>
 
-## Allowing the Directory in Wings
+## 在 Wings 中允许该目录
 
-For security, Wings only mounts directories listed under `allowed_mounts` in `/etc/pterodactyl/config.yml`:
+出于安全原因，Wings 只会挂载 `/etc/pterodactyl/config.yml` 中 `allowed_mounts` 下列出的目录：
 
 ```yaml
 allowed_mounts:
   - /var/lib/pterodactyl/mounts
 ```
 
-Add each mount's source directory to this list yourself, then restart Wings:
+请自行把每个挂载的源目录添加到此列表中，然后重启 Wings：
 
 ```bash
 systemctl restart wings
 ```
 
-A directory in `allowed_mounts` also allows every directory inside it.
+`allowed_mounts` 中的某个目录也会允许其内部的所有目录。
 
-## Creating a Mount
+## 创建挂载
 
-Open **Admin → Mounts**, click **New Mount**, and fill in:
+打开 **管理 → 挂载**，点击 **新建挂载**，然后填写：
 
-- **Name:** A unique name.
-- **Description:** Optional notes.
-- **Source:** The absolute path of the directory on the node, such as `/var/lib/pterodactyl/mounts/maps`. Create the directory on each node you attach the mount to.
-- **Target:** The absolute path inside the container, such as `/home/container/maps`. It cannot be `/home/container` itself.
-- **Read Only:** Whether servers can only read the mount's files.
-- **User Mountable:** Not used yet. Users cannot add mounts to their own servers; only administrators can attach mounts.
+- **名称：** 唯一的名称。
+- **描述：** 可选的备注。
+- **来源：** 节点上目录的绝对路径，例如 `/var/lib/pterodactyl/mounts/maps`。请在你挂载该挂载点的每个节点上创建该目录。
+- **目标：** 容器内的绝对路径，例如 `/home/container/maps`。它不能是 `/home/container` 本身。
+- **只读：** 服务器是否只能读取挂载的文件。
+- **用户可挂载：** 暂未使用。用户无法向自己的服务器添加挂载；只有管理员可以附加挂载。
 
-Click **Create Mount**. On the mount's page, use **Attach Eggs** and **Attach Nodes** to choose where it may be used. A server can only use a mount attached to both its egg and its node.
+点击 **创建挂载**。在挂载的页面上，使用 **附加 Egg** 和 **附加节点** 选择它可以使用的位置。服务器只能使用同时附加到其 egg 和节点的挂载。
 
-## Attaching a Mount to a Server
+## 将挂载附加到服务器
 
-1. Open the server in **Admin → Servers** and select its **Mounts** tab. The tab appears once the server is installed.
-2. Click **Mount** next to the mount.
-3. Restart the server.
+1. 在 **管理 → 服务器** 中打开该服务器，并选择其 **挂载** 选项卡。服务器安装完成后该选项卡才会出现。
+2. 在挂载旁点击 **挂载**。
+3. 重启服务器。
 
-The mount's files appear at the target path when the server starts. To remove the mount, click **Unmount** and restart the server.
+服务器启动时，挂载的文件会出现在目标路径。要移除挂载，请点击 **卸载挂载** 并重启服务器。
 
 <Callout type="info">
-Mounted files do not appear in the Panel's file manager or over SFTP, even when the target is inside `/home/container`. Only the server's own processes can see them.
+即使目标位于 `/home/container` 内，挂载的文件也不会出现在面板的文件管理器或 SFTP 中。只有服务器自身的进程能看到它们。
 </Callout>

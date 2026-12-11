@@ -1,23 +1,23 @@
 ---
-title: Egg Install Script
-description: Write install scripts that set up server files for Pterodactyl eggs
+title: Egg 安装脚本
+description: 为 Pterodactyl egg 编写设置服务器文件的安装脚本
 ---
 
-## What is the Install Script?
+## 什么是安装脚本？
 
-The install script is where the **egg magic** happens.
+安装脚本是 **egg 魔法**发生的地方。
 
-When you click on the **Install Script** tab for the egg, you will see four main parts:
+当你点击 egg 的 **安装脚本** 标签时，你会看到四个主要部分：
 
-- A large text area to write the script. (Install Script)
+- 一个用于编写脚本的大文本区域。（安装脚本）
 
-- A field where you can select a different egg's script, default set to 'None' (Copy Script From)
+- 一个字段，你可以在其中选择另一个 egg 的脚本，默认设置为 'None'（复制脚本来源）
 
-- A field to select the **Docker image** in which the install script will run (Script Container).
+- 一个用于选择安装脚本将在其中运行的 **Docker 镜像**的字段（脚本容器）。
 
-- A field used to specify the entrypoint command used for the script, usually 'bash' (Script Entrypoint Command)
+- 一个用于指定脚本所使用的 入口命令的字段，通常为 “bash”（脚本入口命令）
 
-You can choose a special Docker image for the installation process (separate from the server's runtime image). Pterodactyl provides some "installer" images (Alpine or Debian based) that include common utilities like `curl`, `wget`, `unzip`, `git`, etc., to help with installation tasks. If you're not sure, use one of the official installer images:
+你可以为安装过程选择一个特殊的 Docker 镜像（与服务器的运行时镜像分开）。Pterodactyl 提供了一些 "installer" 镜像（基于 Alpine 或 Debian），包含 `curl`、`wget`、`unzip`、`git` 等常用工具，以帮助完成安装任务。如果不确定，请使用官方 installer 镜像之一：
 
 - `ghcr.io/ptero-eggs/installers:alpine`
 
@@ -25,35 +25,35 @@ You can choose a special Docker image for the installation process (separate fro
 
 - `ghcr.io/ptero-eggs/installers:ubuntu`
 
-You are not limited to these images — any Docker image compatible with Pterodactyl can be used as the install container. For example, some eggs use `eclipse-temurin:8-jdk-jammy` when the install process requires Java.
+你并不局限于这些镜像——任何与 Pterodactyl 兼容的 Docker 镜像都可以用作安装容器。例如，当安装过程需要 Java 时，一些 egg 使用 `eclipse-temurin:8-jdk-jammy`。
 
-Then, in the script text area, write the shell commands needed to set up the server.
+然后，在脚本文本区域中，编写设置服务器所需的 shell 命令。
 
 <Callout type="warn">
-Anything you install or change **outside of `/mnt/server`** in the install container will **not persist** to the runtime server. The install script runs in a temporary environment. Only the `/mnt/server` directory (which corresponds to the server's file directory) is transferred to the actual server container. If your server needs specific system packages or libraries, those must be installed in the **runtime Docker image**, not just in the install script.
+在安装容器中，你在 **`/mnt/server` 之外**安装或更改的任何内容都**不会持久化**到运行时服务器。安装脚本在临时环境中运行。只有 `/mnt/server` 目录（对应服务器的文件目录）会被传输到实际的服务器容器。如果你的服务器需要特定的系统软件包或库，这些必须安装在**运行时 Docker 镜像**中，而不仅仅是在安装脚本中。
 </Callout>
 
-**How the install process works:**
+**安装过程的工作方式：**
 
-1. **Create the server directory:** The script typically starts by making sure the `/mnt/server` directory exists and is the current working directory.
-   - For example, you might use:
+1. **创建服务器目录：** 脚本通常首先确保 `/mnt/server` 目录存在并且是当前工作目录。
+   - 例如，你可以使用：
      ```bash
      mkdir -p /mnt/server
      cd /mnt/server
      ```
-   - (In many official scripts, the container's working directory is already set to `/mnt/server`, but it's good practice to ensure it.)
+   - （在许多官方脚本中，容器的工作目录已设置为 `/mnt/server`，但确保它是良好的做法。）
 
-2. **Download and prepare files:** Fetch any necessary files (server binaries, mods, configs, etc.) from the internet or local sources.
-   - Common tools for this are `curl`, `wget`, `git clone`, or using a command pipeline like `curl ... | tar ...`.
-   - For example, you might download a ZIP of the server software and then unzip it.
+2. **下载并准备文件：** 从互联网或本地源获取任何必要的文件（服务器二进制文件、模组、配置文件等）。
+   - 常用的工具是 `curl`、`wget`、`git clone`，或使用像 `curl ... | tar ...` 这样的命令管道。
+   - 例如，你可以下载服务器软件的 ZIP，然后解压它。
 
-3. **Set up configurations:** If your server requires an initial configuration file or certain directory structure, you can create those here.
-   - For instance, you might generate a default config file, or rename files, etc.
-   - You can also use the values of variables by referencing environment variables (e.g. `${MAX_PLAYERS}` in the script will use the value from a custom egg variable if one exists).
+3. **设置配置：** 如果你的服务器需要初始配置文件或特定的目录结构，你可以在此处创建它们。
+   - 例如，你可以生成默认配置文件，或重命名文件等。
+   - 你也可以通过引用环境变量来使用变量的值（例如，脚本中的 `${MAX_PLAYERS}` 将使用自定义 egg 变量的值，如果存在的话）。
 
-4. **Install any additional dependencies (if needed for installation):** In some cases, the install process itself might require extra tools or packages. Since the official installer images come with common tools, this is rarely needed, but you could install others (e.g., `apk add ...` or `apt install ...`) in the install container. Remember, these tools won't be present in the runtime container, so this step is only for things needed *during installation* (not for actually running the server).
+4. **安装任何额外的依赖（如果安装需要）：** 在某些情况下，安装过程本身可能需要额外的工具或软件包。由于官方 installer 镜像自带常用工具，这很少需要，但你可以在安装容器中安装其他工具（例如 `apk add ...` 或 `apt install ...`）。请记住，这些工具不会出现在运行时容器中，因此此步骤仅适用于*安装期间*所需的内容（而非实际运行服务器）。
 
-## Example Install Script
+## 安装脚本示例
 
 ```bash
 #!/bin/bash
@@ -73,12 +73,12 @@ rm game-server.zip
 echo "max_players=32" > config.cfg
 ```
 
-## What Happens After Installation?
+## 安装后会发生什么？
 
-When the install script finishes running:
+当安装脚本完成运行时：
 
-- All files and folders **inside** `/mnt/server` (the server's directory) are retained and moved to the server's persistent storage.
+- `/mnt/server` **内部**的所有文件和文件夹（服务器的目录）都会被保留并移动到服务器的持久存储中。
 
-- The install container is destroyed. Then the server's normal runtime container (using the Docker image specified in the egg's configuration) will start up, and it will have all the files that were in `/mnt/server` available.
+- 安装容器会被销毁。然后服务器的常规运行时容器（使用 egg 配置中指定的 Docker 镜像）将启动，并且它将可以使用 `/mnt/server` 中的所有文件。
 
-In summary, the install script's job is to populate `/mnt/server` with everything the server needs. Once that's done, those files persist, and then the server can be launched in the proper environment.
+总之，安装脚本的工作是用服务器所需的一切填充 `/mnt/server`。完成后，这些文件会持久化，然后服务器就可以在适当的环境中启动。

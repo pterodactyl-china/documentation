@@ -150,12 +150,12 @@ export function normalize(input: string, fullVersionInput?: string): string {
 
   let extra = '';
   if (new RegExp(` +as +${pregQuote(version)}(?:@(?:${STABILITIES}))?$`).test(fullVersion)) {
-    extra = ` in "${fullVersion}", the alias must be an exact version`;
+    extra = `（位于 "${fullVersion}"：别名必须是精确版本）`;
   } else if (new RegExp(`^${pregQuote(version)}(?:@(?:${STABILITIES}))? +as +`).test(fullVersion)) {
-    extra = ` in "${fullVersion}", the alias source must be an exact version, if it is a branch name you should prefix it with dev-`;
+    extra = `（位于 "${fullVersion}"：别名源必须是精确版本；如果它是分支名，应加上 dev- 前缀）`;
   }
 
-  throw new VersionError(`Invalid version string "${origVersion}"${extra}`);
+  throw new VersionError(`无效的版本字符串 "${origVersion}"${extra}`);
 }
 
 export type ConstraintNode =
@@ -213,7 +213,7 @@ function parseConstraint(input: string): ConstraintNode[] {
   if (matches) {
     if (constraint.startsWith('~>')) {
       throw new VersionError(
-        `Could not parse version constraint ${constraint}: Invalid operator "~>", you probably meant to use the "~" operator`
+        `无法解析版本约束 ${constraint}：无效的运算符 "~>"，你可能想使用 "~" 运算符`
       );
     }
     let position = !blank(matches[4]) ? 4 : !blank(matches[3]) ? 3 : !blank(matches[2]) ? 2 : 1;
@@ -301,7 +301,7 @@ function parseConstraint(input: string): ConstraintNode[] {
     }
   }
 
-  throw new VersionError(`Could not parse version constraint ${constraint}${failure ? `: ${failure.message}` : ''}`);
+  throw new VersionError(`无法解析版本约束 ${constraint}${failure ? `：${failure.message}` : ''}`);
 }
 
 /** VersionParser::parseConstraints, line 258. Throws a VersionError with Composer's message. */

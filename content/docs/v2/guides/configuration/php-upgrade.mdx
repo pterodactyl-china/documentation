@@ -1,51 +1,51 @@
 ---
-title: Upgrading PHP
-description: Move the Panel to a newer version of PHP.
+title: 升级 PHP
+description: 将面板迁移到更新的 PHP 版本。
 ---
 
-## Introduction
+## 简介
 
-Pterodactyl 2.0 needs PHP 8.3 or 8.4. If you run an older version, such as PHP 8.1 or 8.2 from Pterodactyl 1.x, upgrade PHP before you upgrade the Panel.
+Pterodactyl 2.0 需要 PHP 8.3 或 8.4。如果你运行的是较旧的版本，例如 Pterodactyl 1.x 的 PHP 8.1 或 8.2，请在升级面板之前先升级 PHP。
 
-| Panel Version | PHP Versions |
+| 面板版本 | PHP 版本 |
 | --- | --- |
 | 2.x | 8.3, 8.4 |
-| 1.11.10 to 1.x | 8.2, 8.3 |
+| 1.11.10 至 1.x | 8.2, 8.3 |
 
-This guide upgrades Ubuntu or Debian to PHP 8.4. For PHP 8.3, replace `8.4` with `8.3` in every command.
+本指南将 Ubuntu 或 Debian 升级到 PHP 8.4。对于 PHP 8.3，请把每条命令中的 `8.4` 替换为 `8.3`。
 
-## Installing the New Version
+## 安装新版本
 
-Add the `ondrej/php` repository, which provides newer PHP versions for Ubuntu:
+添加 `ondrej/php` 软件源，它为 Ubuntu 提供较新的 PHP 版本：
 
 ```bash
 apt -y install software-properties-common
 LC_ALL=C.UTF-8 add-apt-repository -y ppa:ondrej/php
 ```
 
-On Debian, skip this step. Sury's repository, added in [Getting Started](../../panel/getting-started.mdx#installing-dependencies), already provides newer PHP versions.
+在 Debian 上请跳过此步骤。[快速开始](../../panel/getting-started.mdx#installing-dependencies)中添加的 Sury 软件源已经提供较新的 PHP 版本。
 
-Install the new version with the extensions the Panel needs:
+安装新版本以及面板所需的扩展：
 
 ```bash
 apt update
 apt -y install php8.4 php8.4-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,zip,intl}
 ```
 
-The new version becomes the default `php` command. Check it with:
+新版本会成为默认的 `php` 命令。使用以下命令检查：
 
 ```bash
 php -v
 ```
 
-## Updating the Web Server
+## 更新 Web 服务器 [#updating-the-web-server]
 
-The web server still sends requests to the old version's PHP-FPM, so point it at the new one.
+Web 服务器仍会把请求发送到旧版本的 PHP-FPM，因此请将其指向新版本。
 
 <Tabs items={['NGINX', 'Apache', 'Caddy']}>
 <Tab value="NGINX">
 
-Change the PHP-FPM socket in your Panel's configuration, then reload NGINX:
+更改面板配置中的 PHP-FPM 套接字，然后重新加载 NGINX：
 
 ```bash
 sed -i -e 's/php8\.[0-9]-fpm\.sock/php8.4-fpm.sock/' /etc/nginx/sites-available/pterodactyl.conf
@@ -55,7 +55,7 @@ systemctl reload nginx
 </Tab>
 <Tab value="Apache">
 
-Disable the old PHP module, enable the new one, and restart Apache:
+禁用旧的 PHP 模块，启用新模块，然后重启 Apache：
 
 ```bash
 apt -y install libapache2-mod-php8.4
@@ -64,12 +64,12 @@ a2enmod php8.4
 systemctl restart apache2
 ```
 
-Replace `php8.3` with the version you are upgrading from.
+请把 `php8.3` 替换为你正在升级的版本。
 
 </Tab>
 <Tab value="Caddy">
 
-Change the PHP-FPM socket in `/etc/caddy/Caddyfile`, then reload Caddy:
+更改 `/etc/caddy/Caddyfile` 中的 PHP-FPM 套接字，然后重新加载 Caddy：
 
 ```bash
 sed -i -e 's/php8\.[0-9]-fpm\.sock/php8.4-fpm.sock/' /etc/caddy/Caddyfile
@@ -79,21 +79,21 @@ systemctl reload caddy
 </Tab>
 </Tabs>
 
-## Restarting the Queue Worker
+## 重启队列工作进程
 
-The queue worker runs the old version until you restart it:
+在你重启它之前，队列工作进程会一直运行旧版本：
 
 ```bash
 systemctl restart pteroq
 ```
 
-## Checking the Panel
+## 检查面板
 
-To confirm the new version has everything the Panel needs, run:
+要确认新版本具备面板所需的一切，请运行：
 
 ```bash
 cd /var/www/pterodactyl
 composer check-platform-reqs --no-dev
 ```
 
-Then open the Panel in your browser. Once everything works, you can remove the old version, for example with `apt -y purge 'php8.3*'`.
+然后在浏览器中打开面板。一切正常后，你可以移除旧版本，例如使用 `apt -y purge 'php8.3*'`。

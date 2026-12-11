@@ -1,47 +1,47 @@
 ---
-title: Docker Images
-description: Choose the Docker images an egg's servers run in.
+title: Docker 镜像
+description: 选择 egg 的服务器运行的 Docker 镜像。
 ---
 
-## Introduction
+## 简介
 
-Every server runs in a Docker container, and the egg's image decides what it has installed, such as Java for a Minecraft server or Python for a bot. Choose an image with everything the server needs to **run**; tools needed only for installing belong in the [install script's container](./egg-install-script.mdx).
+每个服务器都在 Docker 容器中运行，egg 的镜像决定其安装了哪些内容，例如 Minecraft 服务器所需的 Java 或机器人所需的 Python。请选择包含服务器**运行**所需全部内容的镜像；仅在安装时需要的工具应放在[安装脚本的容器](./egg-install-script.mdx)中。
 
-## Official Images
+## 官方镜像
 
-Pterodactyl publishes images, called yolks, at `ghcr.io/pterodactyl/yolks`. The source is in the [pterodactyl/yolks](https://github.com/pterodactyl/yolks) repository.
+Pterodactyl 在 `ghcr.io/pterodactyl/yolks` 发布名为 yolk 的镜像。源代码位于 [pterodactyl/yolks](https://github.com/pterodactyl/yolks) 仓库。
 
-| Tag | Contents |
+| 标签 | 内容 |
 | --- | --- |
-| `debian`, `alpine` | A general-purpose Debian or Alpine system. |
-| `java_8` to `java_25` | Java, for Minecraft and other Java programs. Tags ending in `j9`, such as `java_17j9`, use the OpenJ9 runtime. |
-| `nodejs_12` to `nodejs_20` | Node.js. |
-| `python_3.7` to `python_3.11` | Python. |
-| `go_1.14` to `go_1.26`, `go_latest` | Go. |
+| `debian`, `alpine` | 通用的 Debian 或 Alpine 系统。 |
+| `java_8` 至 `java_25` | Java，用于 Minecraft 和其他 Java 程序。以 `j9` 结尾的标签（例如 `java_17j9`）使用 OpenJ9 运行时。 |
+| `nodejs_12` 至 `nodejs_20` | Node.js。 |
+| `python_3.7` 至 `python_3.11` | Python。 |
+| `go_1.14` 至 `go_1.26`、`go_latest` | Go。 |
 
-For example, this image runs Java 21:
+例如，此镜像运行 Java 21：
 
 ```text
 ghcr.io/pterodactyl/yolks:java_21
 ```
 
-The community maintains more images at `ghcr.io/ptero-eggs/yolks` ([Ptero-Eggs/yolks](https://github.com/Ptero-Eggs/yolks)), including newer language versions, .NET, Wine, and databases. The eggs in the [catalog](./creating-custom-egg.mdx#from-the-catalog) often use them.
+社区在 `ghcr.io/ptero-eggs/yolks`（[Ptero-Eggs/yolks](https://github.com/Ptero-Eggs/yolks)）维护了更多镜像，包括更新的语言版本、.NET、Wine 和数据库。[目录](./creating-custom-egg.mdx#from-the-catalog)中的 egg 经常使用它们。
 
-To build your own image, see [Creating a Custom Image](./creating-custom-image.mdx).
+要构建你自己的镜像，请参见[创建自定义镜像](./creating-custom-image.mdx)。
 
-## Offering Several Images
+## 提供多个镜像
 
-To offer several images, enter one per line in the egg's **Docker Images** field. To name an image, put the name and a `|` before it:
+要提供多个镜像，请在 egg 的 **Docker 镜像** 字段中每行输入一个。要为镜像命名，请在其前面加上名称和 `|`：
 
 ```text
 Java 17|ghcr.io/pterodactyl/yolks:java_17
 Java 21|ghcr.io/pterodactyl/yolks:java_21
 ```
 
-A line without a name shows the image itself.
+没有名称的行会显示镜像本身。
 
-When you create a server, you pick one of the egg's images or enter another. Users can switch between the egg's images on their server's **Startup** page; the change applies on the next start. If the server's image is not one of the egg's, users cannot change it.
+创建服务器时，你可以选择 egg 的某个镜像，也可以输入其他镜像。用户可以在其服务器的 **启动** 页面上切换 egg 的镜像；更改会在下次启动时生效。如果服务器使用的镜像不属于该 egg，用户将无法更改它。
 
-## Local Images
+## 本地镜像 [#local-images]
 
-Wings downloads an egg's image the first time a server needs it. For an image you built on the node that is not in any registry, put a `~` before its name, such as `~my-game-server:latest`. Wings then uses the local image and does not try to download it.
+Wings 会在服务器首次需要时下载 egg 的镜像。对于你在节点上构建且不在任何镜像仓库中的镜像，请在其名称前加上 `~`，例如 `~my-game-server:latest`。这样 Wings 会使用本地镜像，而不会尝试下载它。

@@ -1,49 +1,49 @@
 ---
-title: Getting Started
-description: Install Pterodactyl Panel 2.0 on your own server.
+title: 快速开始
+description: 在你自己的服务器上安装 Pterodactyl 面板 2.0。
 ---
 
-## Introduction
+## 简介
 
-This guide installs the Panel on a Linux server where you have root access. You should be comfortable installing packages, editing files, and managing services.
+本指南将面板安装在你拥有 root 权限的 Linux 服务器上。你应该能够熟练地安装软件包、编辑文件和管理服务。
 
-<Callout title="Prefer Docker?">
-The Panel's Docker image includes the web server, queue worker, and scheduler. See [Docker Deployment](./docker.mdx).
+<Callout title="更倾向于 Docker？">
+面板的 Docker 镜像已包含 Web 服务器、队列工作进程和调度器。参见 [Docker 部署](./docker.mdx)。
 </Callout>
 
-To upgrade a 1.x Panel, follow [Upgrading From 1.x](../upgrading/upgrading-from-v1.mdx).
+要升级 1.x 面板，请遵循[从 1.x 升级](../upgrading/upgrading-from-v1.mdx)。
 
-## Choosing an Operating System
+## 选择操作系统
 
-Supported operating systems:
+支持的操作系统：
 
-| Operating System | Versions | Notes |
+| 操作系统 | 版本 | 说明 |
 | --- | --- | --- |
-| Ubuntu | 26.04 | Needs an extra repository for PHP 8.3. |
-| | 24.04 | Recommended. Includes PHP 8.3. |
-| | 22.04 | Needs an extra repository for PHP 8.3. |
-| Debian | 13 | Needs an extra repository for PHP. |
-| | 12 | Needs extra repositories for PHP, MariaDB, and Redis. |
+| Ubuntu | 26.04 | 需要为 PHP 8.3 添加额外的软件源。 |
+| | 24.04 | 推荐。已包含 PHP 8.3。 |
+| | 22.04 | 需要为 PHP 8.3 添加额外的软件源。 |
+| Debian | 13 | 需要为 PHP 添加额外的软件源。 |
+| | 12 | 需要为 PHP、MariaDB 和 Redis 添加额外的软件源。 |
 
-Pterodactyl officially supports Ubuntu, Debian, and the Panel's [Docker image](./docker.mdx). Other Linux distributions may work, but often need changes to these steps, and we cannot help with them.
+Pterodactyl 正式支持 Ubuntu、Debian 以及面板的 [Docker 镜像](./docker.mdx)。其他 Linux 发行版可能也能使用，但通常需要修改这些步骤，我们无法为其提供帮助。
 
-Pick your operating system, PHP version, and web server. The commands on this page follow your choices.
+请选择你的操作系统、PHP 版本和 Web 服务器。本页中的命令会随你的选择而变化。
 
 <SetupPanel fields={['os', 'php', 'webserver', 'path']} />
 
-## Installing Dependencies
+## 安装依赖 [#installing-dependencies]
 
-The Panel needs:
+面板需要：
 
-- PHP 8.3 or 8.4, with the `cli`, `gd`, `mysql`, `mbstring`, `bcmath`, `xml`, `curl`, `zip`, and `intl` extensions. NGINX and Caddy also need PHP-FPM.
-- MariaDB 10.11 or 11, or MySQL 8 or 9.
-- Redis.
-- A web server, such as NGINX, Apache, or Caddy.
-- `curl`, `tar`, and `unzip`.
-- Composer 2.
+- PHP 8.3 或 8.4，以及 `cli`、`gd`、`mysql`、`mbstring`、`bcmath`、`xml`、`curl`、`zip` 和 `intl` 扩展。NGINX 和 Caddy 还需要 PHP-FPM。
+- MariaDB 10.11 或 11，或 MySQL 8 或 9。
+- Redis。
+- 一个 Web 服务器，例如 NGINX、Apache 或 Caddy。
+- `curl`、`tar` 和 `unzip`。
+- Composer 2。
 
 <ShowFor ppa={true}>
-Ubuntu 24.04 includes PHP 8.3. Other PHP versions, and PHP on Ubuntu 22.04, need the PHP repository. Add it:
+Ubuntu 24.04 已包含 PHP 8.3。其他 PHP 版本以及 Ubuntu 22.04 上的 PHP 需要 PHP 软件源。添加它：
 
 ```bash
 apt -y install software-properties-common
@@ -52,7 +52,7 @@ LC_ALL=C.UTF-8 add-apt-repository -y ppa:ondrej/php
 </ShowFor>
 
 <ShowFor os={['debian-13', 'debian-12', 'ubuntu-26.04']}>
-Debian and Ubuntu 26.04 need Sury's repository for PHP. Add it:
+Debian 和 Ubuntu 26.04 上的 PHP 需要 Sury 软件源。添加它：
 
 ```bash
 apt -y install curl ca-certificates gnupg2 lsb-release
@@ -62,7 +62,7 @@ curl -fsSL https://packages.sury.org/php/apt.gpg | gpg --dearmor -o /etc/apt/tru
 </ShowFor>
 
 <ShowFor os={['debian-12']}>
-Debian 12 also needs the Redis and MariaDB repositories:
+Debian 12 还需要 Redis 和 MariaDB 软件源：
 
 ```bash
 curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
@@ -72,7 +72,7 @@ curl -LsS https://r.mariadb.com/downloads/mariadb_repo_setup | bash
 </ShowFor>
 
 <ShowFor os={['debian-13']}>
-Debian 13 does not install `crontab` by default. Install the `cron` package:
+Debian 13 默认不安装 `crontab`。请安装 `cron` 软件包：
 
 ```bash
 apt update
@@ -81,7 +81,7 @@ apt -y install cron
 </ShowFor>
 
 <ShowFor webserver="nginx">
-Install everything:
+安装所有内容：
 
 ```bash
 apt update
@@ -90,7 +90,7 @@ apt -y install php8.3 php8.3-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,z
 </ShowFor>
 
 <ShowFor webserver="apache">
-Install everything, including Apache's PHP module:
+安装所有内容，包括 Apache 的 PHP 模块：
 
 ```bash
 apt update
@@ -99,7 +99,7 @@ apt -y install php8.3 php8.3-{common,cli,gd,mysql,mbstring,bcmath,xml,curl,zip,i
 </ShowFor>
 
 <ShowFor webserver="caddy">
-Caddy is not in Ubuntu's default repositories. Add Caddy's repository:
+Caddy 不在 Ubuntu 的默认软件源中。请添加 Caddy 的软件源：
 
 ```bash
 apt -y install debian-keyring debian-archive-keyring apt-transport-https curl gnupg
@@ -107,7 +107,7 @@ curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmo
 curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | tee /etc/apt/sources.list.d/caddy-stable.list
 ```
 
-Then install everything:
+然后安装所有内容：
 
 ```bash
 apt update
@@ -115,24 +115,30 @@ apt -y install php8.3 php8.3-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,z
 ```
 </ShowFor>
 
-### Installing Composer
+### 安装 Composer
 
-Install Composer, the PHP dependency manager:
+安装 Composer，即 PHP 的依赖管理工具：
 
 ```bash
 curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 ```
 
-## Downloading the Panel
+在中国大陆的服务器上，Composer 官方源通常较慢。可以在安装依赖前切换为阿里云镜像：
 
-Create the Panel's directory and move into it:
+```bash
+composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
+```
+
+## 下载面板
+
+创建面板目录并进入其中：
 
 ```bash
 mkdir -p /var/www/pterodactyl
 cd /var/www/pterodactyl
 ```
 
-Download 2.0.0, unpack it, and make `storage` and `bootstrap/cache` writable:
+下载 2.0.0，解压它，并使 `storage` 和 `bootstrap/cache` 可写：
 
 ```bash
 curl -Lo panel.tar.gz https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz
@@ -140,15 +146,19 @@ tar -xzvf panel.tar.gz
 chmod -R 755 storage/* bootstrap/cache/
 ```
 
-## Creating the Database
+<Callout title="在国内下载">
+GitHub Releases 在中国大陆可能很慢，甚至无法连接。这种情况下，可以先在其他网络下载 `panel.tar.gz`，再通过 SFTP 上传到 `/var/www/pterodactyl`，然后从 `tar -xzvf` 这一步继续。压缩包内容相同，后续步骤不受影响。
+</Callout>
 
-The Panel needs its own database and a user with access to it. Open the MariaDB console:
+## 创建数据库 [#creating-the-database]
+
+面板需要自己的数据库以及一个能访问它的用户。打开 MariaDB 控制台：
 
 ```bash
 mariadb -u root
 ```
 
-Create the user and database. Replace `yourPassword` with a strong, unique password:
+创建用户和数据库。请把 `yourPassword` 替换为一个强度高且唯一的密码：
 
 ```sql
 CREATE USER 'pterodactyl'@'127.0.0.1' IDENTIFIED BY 'yourPassword';
@@ -157,11 +167,11 @@ GRANT ALL PRIVILEGES ON panel.* TO 'pterodactyl'@'127.0.0.1' WITH GRANT OPTION;
 exit
 ```
 
-## Installation
+## 安装
 
-### Installing PHP Dependencies
+### 安装 PHP 依赖
 
-Copy the example environment file, install PHP dependencies, and generate the application key:
+复制示例环境文件，安装 PHP 依赖，并生成应用密钥：
 
 ```bash
 cp .env.example .env
@@ -169,21 +179,21 @@ COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader
 php artisan key:generate --force
 ```
 
-Only run `php artisan key:generate` on a new installation. On an existing Panel, it makes encrypted data unreadable.
+只应在全新安装时运行 `php artisan key:generate`。在现有面板上运行会导致加密数据无法读取。
 
-<Callout type="error" title="Back up your application key">
-`APP_KEY` in `.env` encrypts sensitive data, such as API keys, node tokens, and two-factor secrets. **If you lose it, that data cannot be recovered, even from a database backup.**
+<Callout type="error" title="备份你的应用密钥">
+`.env` 中的 `APP_KEY` 用于加密敏感数据，例如 API 密钥、节点令牌和两步验证密钥。**如果你丢失了它，即使有数据库备份也无法恢复这些数据。**
 
-Save a copy off the server, such as in a password manager. To print it, run:
+请在服务器之外保存一份副本，例如保存在密码管理器中。要打印它，请运行：
 
 ```bash
 grep APP_KEY /var/www/pterodactyl/.env
 ```
 </Callout>
 
-### Configuring the Environment
+### 配置环境
 
-These commands set up the environment. They ask about your Panel's address, sessions, caching, the database, and email:
+以下命令会配置环境。它们会询问面板地址、会话、缓存、数据库和电子邮件：
 
 ```bash
 php artisan p:environment:setup
@@ -191,55 +201,57 @@ php artisan p:environment:database
 php artisan p:environment:mail
 ```
 
-In `p:environment:setup`, choose Redis for the cache, session, and queue drivers. For email, choose `smtp` to use your own mail server. The `mail` option uses PHP's built-in mail sending, which is not recommended.
+在 `p:environment:setup` 中，请为缓存、会话和队列驱动选择 Redis。对于电子邮件，选择 `smtp` 以使用你自己的邮件服务器。`mail` 选项使用 PHP 内置的邮件发送功能，不推荐使用。
 
-### Setting Up the Database
+如果你的服务器在中国大陆，请把 `.env` 中的 `APP_TIMEZONE` 设置为 `Asia/Shanghai`。否则面板记录的时间和计划任务都会比北京时间晚 8 小时。
 
-Create the database tables and add the default eggs:
+### 设置数据库
+
+创建数据库表并添加默认 egg：
 
 ```bash
 php artisan migrate --seed --force
 ```
 
-This may take a while. Do not stop it before it finishes.
+这可能需要一段时间。在它完成之前请不要中断。
 
-### Creating the First User
+### 创建第一个用户
 
-Create an administrator account to sign in with:
+创建一个用于登录的管理员账户：
 
 ```bash
 php artisan p:user:make
 ```
 
-### Setting Permissions
+### 设置权限
 
-Give the web server user ownership of the Panel's files:
+把面板文件的所有权交给 Web 服务器用户：
 
 ```bash
 chown -R www-data:www-data /var/www/pterodactyl/*
 ```
 
-## Queue and Scheduler
+## 队列与调度器 [#queue-and-scheduler]
 
-The Panel sends email, runs server schedules, and does other background work through a scheduler and a queue worker.
+面板通过调度器和队列工作进程发送电子邮件、运行服务器计划任务以及执行其他后台工作。
 
-### Scheduler
+### 调度器 [#scheduler]
 
-Open root's crontab:
+打开 root 用户的 crontab：
 
 ```bash
 crontab -e
 ```
 
-Add this line to run the scheduler every minute:
+添加以下行以每分钟运行一次调度器：
 
 ```text
 * * * * * php /var/www/pterodactyl/artisan schedule:run >> /dev/null 2>&1
 ```
 
-### Queue Worker
+### 队列工作进程
 
-Create `pteroq.service` in `/etc/systemd/system`:
+在 `/etc/systemd/system` 中创建 `pteroq.service`：
 
 ```text
 [Unit]
@@ -259,17 +271,17 @@ RestartSec=5s
 WantedBy=multi-user.target
 ```
 
-Enable Redis and the queue worker so they start on boot:
+启用 Redis 和队列工作进程，使其在开机时启动：
 
 ```bash
 systemctl enable --now redis-server
 systemctl enable --now pteroq.service
 ```
 
-## Next Steps
+## 后续步骤
 
-Next, [configure your web server](./webserver-configuration.mdx) to open the Panel in your browser. Then [install Wings](../wings/installing.mdx) on each node.
+接下来，[配置你的 Web 服务器](./webserver-configuration.mdx)以便在浏览器中打开面板。然后在每个节点上[安装 Wings](../wings/installing.mdx)。
 
-### Telemetry
+### 遥测
 
-The Panel sends anonymous usage statistics to help improve Pterodactyl. `p:environment:setup` asks whether to enable it. See [Telemetry](./additional-configuration.mdx#telemetry) for what is collected and how to turn it off.
+面板会发送匿名使用统计以帮助改进 Pterodactyl。`p:environment:setup` 会询问是否启用它。有关收集的内容以及如何关闭，请参见[遥测](./additional-configuration.mdx#telemetry)。

@@ -1,35 +1,35 @@
 ---
-title: Additional Configuration
-description: Additional configuration options for Pterodactyl Panel
+title: 附加配置
+description: Pterodactyl Panel 的附加配置选项
 ---
 
 
 
-## Backups
+## 备份
 
-Pterodactyl Panel allows users to create backups of their servers. In order to create backups, a backup storage method has to be configured.
+Pterodactyl Panel 允许用户创建其服务器的备份。为了创建备份，必须配置一种备份存储方式。
 
-When changing Pterodactyl Panel's backup storage method, users may still download or delete existing backups from the prior storage driver. In the instance of migrating from S3 to local backups, S3 credentials must remain configured after switching to the local backup storage method.
+更改 Pterodactyl Panel 的备份存储方式时，用户仍可以从先前的存储驱动下载或删除现有备份。例如，在从 S3 迁移到本地备份的情况下，切换到本地备份存储方式后，必须保留 S3 凭据的配置。
 
-### Using Local Backups
+### 使用本地备份
 
-By default, Pterodactyl Panel uses local storage via Wings for backups. That said, this method of backup storage can be explicitly set with the following configuration in the `.env` file:
+默认情况下，Pterodactyl Panel 通过 Wings 使用本地存储进行备份。也就是说，可以通过在 `.env` 文件中使用以下配置来显式设置此备份存储方式：
 
 ```bash
 # Sets your panel to use local storage via Wings for backups
 APP_BACKUP_DRIVER=wings
 ```
 
-Do note that, when using local storage via Wings, the destination for backups is set in Wings' `config.yml` with the following setting key:
+请注意，通过 Wings 使用本地存储时，备份的目标位置在 Wings 的 `config.yml` 中使用以下设置键进行设置：
 
 ```yml
 system:
   backup_directory: /path/to/backup/storage
 ```
 
-### Using S3 Backups
+### 使用 S3 备份
 
-AWS S3 (or compatible storage) can be used to store remote or cloud-based backups. The following configuration options have to be set in the `.env` file or as environment variables in order to enable it:
+AWS S3（或兼容存储）可用于存储远程或基于云的备份。必须在 `.env` 文件中设置以下配置选项，或将其作为环境变量设置，才能启用它：
 
 ```bash
 # Sets your panel to use s3 for backups
@@ -43,46 +43,46 @@ AWS_BACKUPS_BUCKET=
 AWS_ENDPOINT=
 ```
 
-For some configurations, you might have to change your S3 URL from `bucket.domain.com` to `domain.com/bucket`. To accomplish this, add `AWS_USE_PATH_STYLE_ENDPOINT=true` to your `.env` file.
+对于某些配置，你可能需要将 S3 URL 从 `bucket.domain.com` 更改为 `domain.com/bucket`。为此，请将 `AWS_USE_PATH_STYLE_ENDPOINT=true` 添加到你的 `.env` 文件。
 
-#### Multipart Upload
+#### 分片上传
 
-The S3 backup is using the S3 multipart upload capabilities. In rare situations, you might want to adjust the size of a single part or the lifespan of the generated pre-signed URLs. The default part size is 5GB, and the default pre-signed URL lifespan is 60 minutes.
+S3 备份使用 S3 分片上传功能。在极少数情况下，你可能需要调整单个分片的大小或生成的预签名 URL 的有效期。默认分片大小为 5GB，默认预签名 URL 有效期为 60 分钟。
 
-You can configure the maximal part size using the `BACKUP_MAX_PART_SIZE` environment variable. You must specify the size in bytes. To define the pre-signed URL lifespan, use the `BACKUP_PRESIGNED_URL_LIFESPAN` variable. The expected unit is minutes.
+你可以使用 `BACKUP_MAX_PART_SIZE` 环境变量配置最大分片大小。你必须以字节为单位指定大小。要定义预签名 URL 的有效期，请使用 `BACKUP_PRESIGNED_URL_LIFESPAN` 变量。预期单位为分钟。
 
-The following `.env` snippet configures 1GB parts and uses 120 minutes as the pre-signed URL lifespan:
+以下 `.env` 片段配置 1GB 分片，并使用 120 分钟作为预签名 URL 的有效期：
 
 ```bash
 BACKUP_MAX_PART_SIZE=1073741824
 BACKUP_PRESIGNED_URL_LIFESPAN=120
 ```
 
-#### Storage Class
+#### 存储类别
 
-Should you need to specify a storage class, use the `AWS_BACKUPS_STORAGE_CLASS` environment variable. Default option is `STANDARD` (S3 Standard).
+如果你需要指定存储类别，请使用 `AWS_BACKUPS_STORAGE_CLASS` 环境变量。默认选项为 `STANDARD`（S3 Standard）。
 
-The following `.env` snippet sets the class to `STANDARD_IA` (this is an example).
+以下 `.env` 片段将类别设置为 `STANDARD_IA`（这只是一个示例）。
 
 ```bash
 # STANDARD_IA is an example.
 AWS_BACKUPS_STORAGE_CLASS=STANDARD_IA
 ```
 
-## Reverse Proxy Setup
+## 反向代理设置
 
-When running Pterodactyl behind a reverse proxy, such as [Cloudflare's Flexible SSL](https://support.cloudflare.com/hc/en-us/articles/200170416-What-do-the-SSL-options-mean-)
-or Nginx/Apache/Caddy, etc., you will need to make a quick modification to the Panel to ensure things continue to work as expected. By default, when using these reverse proxies,
-your Panel will not correctly handle requests. You'll most likely be unable to login or see security warnings in your browser console as it attempts to load insecure assets.
-This is because the internal logic the Panel uses to determine how links should be generated thinks it is running over HTTP and not over HTTPS.
+当在反向代理（例如 [Cloudflare 的 Flexible SSL](https://support.cloudflare.com/hc/en-us/articles/200170416-What-do-the-SSL-options-mean-)
+或 Nginx/Apache/Caddy 等）后面运行 Pterodactyl 时，你需要对面板做一处快速修改，以确保一切继续按预期工作。默认情况下，使用这些反向代理时，
+你的面板将无法正确处理请求。你很可能无法登录，或在浏览器控制台中看到安全警告，因为它尝试加载不安全的资源。
+这是因为面板用于确定链接应如何生成的内部逻辑认为它运行在 HTTP 而非 HTTPS 上。
 
-You will need to edit the `.env` file in the Panel's root directory to contain `TRUSTED_PROXIES=*` at minimum. We highly suggest providing a specific IP address
-(or comma-separated list of IPs) rather than allowing `*`. For example, if your proxy is running on the same machine as the server,
-the chances are that something like `TRUSTED_PROXIES=127.0.0.1` will work for you.
+你需要编辑面板根目录中的 `.env` 文件，至少包含 `TRUSTED_PROXIES=*`。我们强烈建议提供具体的 IP 地址
+（或逗号分隔的 IP 列表），而不是允许 `*`。例如，如果你的代理与服务器运行在同一台机器上，
+那么类似 `TRUSTED_PROXIES=127.0.0.1` 的设置很可能适用于你。
 
-### NGINX Specific Configuration
+### NGINX 特定配置
 
-For Pterodactyl to properly respond to an NGINX reverse proxy, the NGINX `location` config must contain the following lines:
+为了让 Pterodactyl 正确响应 NGINX 反向代理，NGINX 的 `location` 配置必须包含以下行：
 
 ```nginx
 proxy_set_header X-Real-IP $remote_addr;
@@ -94,10 +94,10 @@ proxy_buffering off;
 proxy_request_buffering off;
 ```
 
-### Cloudflare Specific Configuration
+### Cloudflare 特定配置
 
-If you're using Cloudflare's Flexible SSL you should set `TRUSTED_PROXIES` to contain [their IP addresses](https://www.cloudflare.com/ips/).
-Below is an example of how to set this.
+如果你使用 Cloudflare 的 Flexible SSL，应将 `TRUSTED_PROXIES` 设置为包含[他们的 IP 地址](https://www.cloudflare.com/ips/)。
+下面是设置方法的示例。
 
 ```text
 TRUSTED_PROXIES=173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,141.101.64.0/18,108.162.192.0/18,190.93.240.0/20,188.114.96.0/20,197.234.240.0/22,198.41.128.0/17,162.158.0.0/15,104.16.0.0/13,104.24.0.0/14,172.64.0.0/13,131.0.72.0/22
@@ -105,29 +105,29 @@ TRUSTED_PROXIES=173.245.48.0/20,103.21.244.0/22,103.22.200.0/22,103.31.4.0/22,14
 
 ## reCAPTCHA
 
-The Panel uses invisible reCAPTCHA to secure the login page from brute-force attacks. If the login attempt is considered suspicious, users may be required to perform a reCAPTCHA challenge.
+面板使用不可见的 reCAPTCHA 来保护登录页面免受暴力破解攻击。如果登录尝试被认为是可疑的，用户可能会被要求完成 reCAPTCHA 验证。
 
-### Configuring reCAPTCHA
+### 配置 reCAPTCHA
 
-While we provide a global Site Key and Secret Key by default, we highly recommend changing it for your own setup.
+虽然我们默认提供了一个全局「站点密钥」和「密钥」，但我们强烈建议你为自己的设置更改它。
 
-You can generate your own keys in the [reCAPTCHA Admin Console](https://www.google.com/recaptcha/admin).
+你可以在 [reCAPTCHA 管理控制台](https://www.google.com/recaptcha/admin)中生成你自己的密钥。
 
-The keys can then be applied using the Settings in the admin panel. The reCAPTCHA settings can be found on the **Advanced** tab.
+然后可以使用管理面板中的设置应用这些密钥。reCAPTCHA 设置可在 **高级** 标签中找到。
 
-### Disabling reCAPTCHA
+### 禁用 reCAPTCHA
 
 <Callout type="warn">
-We do not recommend disabling reCAPTCHA. It is a security mechanism that makes it harder to perform brute-force attacks on user accounts.
+我们不建议禁用 reCAPTCHA。它是一种安全机制，可增加对用户账户执行暴力破解攻击的难度。
 </Callout>
 
-If users have trouble logging in, or your Panel isn't exposed to the internet, it can make sense to disable reCAPTCHA.
+如果用户登录遇到问题，或者你的面板未暴露于互联网，那么禁用 reCAPTCHA 可能是有意义的。
 
-reCAPTCHA can easily be disabled using the admin panel. In the Settings, select the **Advanced** tab and set the **Status** of reCAPTCHA to **disabled**.
+使用管理面板可以轻松禁用 reCAPTCHA。在设置中，选择 **高级** 标签，并将 reCAPTCHA 的 **状态** 设置为 **disabled**。
 
-#### Editing your database
+#### 编辑你的数据库
 
-If you cannot access your panel, you can modify the database directly using the following commands.
+如果你无法访问面板，可以使用以下命令直接修改数据库。
 
 ```sql
 # If using MariaDB (v11.0.0+)
@@ -144,9 +144,9 @@ INSERT INTO panel.settings (`key`, value) VALUES ('settings::recaptcha:enabled',
 
 ## 2FA
 
-If possible you should use the panel to update your 2FA settings. If you can't access your panel for what ever reason you can use the following steps.
+如有可能，你应该使用面板来更新你的 2FA 设置。如果你因任何原因无法访问面板，可以使用以下步骤。
 
-### Disable 2FA requirement
+### 禁用 2FA 要求
 
 ```sql
 # If using MariaDB (v11.0.0+)
@@ -161,150 +161,146 @@ INSERT INTO panel.settings (`key`, value) VALUES ('settings::pterodactyl:auth:2f
     ON DUPLICATE KEY UPDATE value = 0;
 ```
 
-### Disable 2FA for a specific user
+### 为特定用户禁用 2FA
 
-Run the following command in your `/var/www/pterodactyl` directory.
+在你的 `/var/www/pterodactyl` 目录中运行以下命令。
 
 ```bash
 php artisan p:user:disable2fa
 ```
 
-## Telemetry
+## 遥测 [#telemetry]
 
-Since 1.11, the Panel collects anonymous metrics about the Panel and all connected nodes.
-This feature is enabled by default, but can be disabled.
+自 1.11 起，面板会收集关于面板和所有连接节点的匿名指标。
+此功能默认启用，但可以禁用。
 
-The data collected by this feature is not sold or used for advertising purposes. Aggregate statistics
-may be made public or shared with third-parties for the purposes of improving the software.
+此功能收集的数据不会出售或用于广告目的。汇总统计数据
+可能会公开或与第三方共享，以改进软件。
 
-### How does it work?
+### 它是如何工作的？
 
-The Telemetry system works by first generating a random UUIDv4 identifier for the Panel installation.
-This identifier is stored in the database so people load-balancing multiple Panel instances can still
-have a unique identifier. This identifier is then sent to a remote server, along the associated
-telemetry data. The telemetry data is collected every 24 hours, there is no ongoing collection
-or local storage of the telemetry data, we collect the data right before we send it to the remote
-server.
+遥测系统首先为面板安装生成一个随机 UUIDv4 标识符。
+此标识符存储在数据库中，因此对多个面板实例进行负载均衡的人仍能
+拥有唯一标识符。然后将此标识符连同相关的
+遥测数据发送到远程服务器。遥测数据每 24 小时收集一次，不会持续收集
+或在本地存储遥测数据，我们在将数据发送到远程
+服务器之前才收集数据。
 
-Currently, all telemetry collection logic is handled by the [TelemetryCollectionService](https://github.com/pterodactyl/panel/blob/develop/app/Services/Telemetry/TelemetryCollectionService.php#L53)
-on the panel. This service is responsible for collecting all the data that is sent to the remote
-server.
+目前，所有遥测收集逻辑都由面板上的 [TelemetryCollectionService](https://github.com/pterodactyl/panel/blob/develop/app/Services/Telemetry/TelemetryCollectionService.php#L53)
+处理。此服务负责收集发送到远程服务器的所有数据。
 
-### What data is collected?
+### 收集哪些数据？
 
-If you wish to see the full data that is collected, please look at the TelemetryCollectionService
-(as linked above), or use the `php artisan p:telemetry` command to view the exact data that will
-be sent to the remote server.
+如果你希望查看收集的完整数据，请查看 TelemetryCollectionService
+（如上链接），或使用 `php artisan p:telemetry` 命令查看将发送到远程服务器的确切数据。
 
-As of 2022-12-12, the data collected consists of:
+截至 2022-12-12，收集的数据包括：
 
-* Unique identifier for the Panel
-* Version of the Panel
-* PHP version
-* Backup storage driver (S3, Local, etc.)
-* Cache driver (Redis, Memcached, etc.)
-* Database driver and version (MySQL, MariaDB, PostgreSQL, etc.)
-* Resources
-  * Allocations
-    * Total number
-    * Total number of used allocations (assigned to a server)
-  * Backups
-    * Total number
-    * Sum of the total amount of bytes stored by backups
+* 面板的唯一标识符
+* 面板版本
+* PHP 版本
+* 备份存储驱动（S3、Local 等）
+* 缓存驱动（Redis、Memcached 等）
+* 数据库驱动和版本（MySQL、MariaDB、PostgreSQL 等）
+* 资源
+  * 分配
+    * 总数
+    * 已使用分配的总数（分配给服务器）
+  * 备份
+    * 总数
+    * 备份存储的总字节数
   * Eggs
-    * Total number
-    * ~~Map of egg UUIDs to the number of servers using that egg~~ (removed in 1.11.2)
-  * Locations
-    * Total number
-  * Mounts
-    * Total number
+    * 总数
+    * ~~egg UUID 到使用该 egg 的服务器数量的映射~~（在 1.11.2 中移除）
+  * 位置
+    * 总数
+  * 挂载
+    * 总数
   * Nests
-    * Total number
-    * ~~Map of nest UUIDs to the number of servers using eggs in that nest~~ (removed in 1.11.2)
-  * Nodes
-    * Total number
-  * Servers
-    * Total number
-    * Number of servers that are suspended
-  * Users
-    * Total number
-    * Number of users that are admins
-* Nodes
-  * Node UUID
-  * Version of Wings on the node
+    * 总数
+    * ~~nest UUID 到使用该 nest 中 egg 的服务器数量的映射~~（在 1.11.2 中移除）
+  * 节点
+    * 总数
+  * 服务器
+    * 总数
+    * 被暂停的服务器数量
+  * 用户
+    * 总数
+    * 管理员用户数量
+* 节点
+  * 节点 UUID
+  * 节点上 Wings 的版本
   * Docker
-    * Version
+    * 版本
     * Cgroups
-      * Driver
-      * Version
-    * Containers
-      * Total
-      * Running
-      * Paused
-      * Stopped
-    * Storage
-      * Driver
-      * Filesystem
+      * 驱动
+      * 版本
+    * 容器
+      * 总数
+      * 运行中
+      * 已暂停
+      * 已停止
+    * 存储
+      * 驱动
+      * 文件系统
     * runc
-      * Version
-  * System
-    * Architecture (`amd64`, `arm64`, etc.)
-    * CPU Threads
-    * Memory Bytes
-    * Kernel Version
-    * Operating System (Debian, Fedora, RHEL, Ubuntu, etc.)
-    * Operating System Type (bsd, linux, windows, etc.)
+      * 版本
+  * 系统
+    * 架构（`amd64`、`arm64` 等）
+    * CPU 线程数
+    * 内存字节数
+    * 内核版本
+    * 操作系统（Debian、Fedora、RHEL、Ubuntu 等）
+    * 操作系统类型（bsd、linux、windows 等）
 
-### How is the data stored?
+### 数据如何存储？
 
-Currently, the data is stored with Cloudflare, we ingest all telemetry data with a Worker which does
-basic processing such as validation and then inserts it into Cloudflare D1. Right now, there is not
-an API or visualization for any of the data collected, and it can only be manually queried. Only
-Matthew is able to query the data at this time, but we are working on alternatives to make this data
-more accessible.
+目前，数据存储在 Cloudflare，我们通过一个 Worker 摄取所有遥测数据，该 Worker 会进行
+基本处理（例如验证），然后将其插入 Cloudflare D1。目前，对于收集的任何数据都没有
+API 或可视化界面，只能手动查询。目前只有
+Matthew 能够查询这些数据，但我们正在研究替代方案，以使这些数据
+更易于访问。
 
-### Why?
+### 为什么？
 
-The primary reason for collecting this data is to help us make better decisions about the future of
-this software. With the release of 1.11, the minimum PHP version requirement jumped from 7.4 to 8.0,
-however, we wanted to add a feature that required PHP 8.1 which would've made the version requirement
-jump larger and potentially cause issues for some users. By collecting this data, we can hopefully
-have more insight to how changes like this will affect the community and make better decisions in the
-future. This is especially important for information like the architecture, kernel version, and
-operating system nodes are using. For example, we want to utilize a feature that is only present in
-some filesystems, but we have no idea how many people are using those filesystems, so we cannot
-determine if it's worth the effort to implement.
+收集这些数据的主要原因是帮助我们对此软件的未来做出更好的决策。随着 1.11 的发布，最低 PHP 版本要求从 7.4 跃升至 8.0，
+然而，我们想添加一个需要 PHP 8.1 的功能，这会使版本要求
+跃升更大，并可能给一些用户带来问题。通过收集这些数据，我们有望
+更深入地了解此类更改将如何影响社区，并在未来做出更好的决策。这对于架构、内核版本和
+节点所使用的操作系统等信息尤为重要。例如，我们想利用一项仅存在于
+某些文件系统中的功能，但我们不知道有多少人在使用这些文件系统，因此我们无法
+确定实现它是否值得付出努力。
 
-Some of the data is not as useful for making decisions, but is still useful for us to know.
-For example, have you ever wondered how many Panel instances there are? How many servers are being
-ran across all of those instances? How many users are using the Panel? How many of those users are
-admins? How many servers are using a specific egg? How many servers are using a specific nest?
-All of these questions can be answered by the data we collect, and can help us and the community
-better understand how the software is being used.
+有些数据对于决策不那么有用，但对我们了解仍然有用。
+例如，你有没有想过有多少个面板实例？在所有这些实例中运行着多少台服务器？
+有多少用户在使用面板？其中有多少用户是
+管理员？有多少服务器使用特定的 egg？有多少服务器使用特定的 nest？
+所有这些问题都可以通过我们收集的数据来回答，并能帮助我们和社区
+更好地了解软件的使用方式。
 
-If you have any questions about the data we collect, please feel free to reach out to us on Discord.
-Our goal is to be as transparent as possible, and we want to make sure that the community understands
-what we are doing and why.
+如果你对我们收集的数据有任何疑问，请随时在 Discord 上联系我们。
+我们的目标是尽可能透明，我们希望确保社区了解
+我们在做什么以及为什么。
 
-### Enabling Telemetry
+### 启用遥测
 
-Telemetry is enabled by default, if you want to enable it after disabling it, edit your `.env` file
-and either remove the `PTERODACTYL_TELEMETRY_ENABLED` line, or set it to `true`.
+遥测默认启用，如果你想在禁用后重新启用它，请编辑你的 `.env` 文件，
+删除 `PTERODACTYL_TELEMETRY_ENABLED` 行，或将其设置为 `true`。
 
 ```text
 PTERODACTYL_TELEMETRY_ENABLED=true
 ```
 
-You may also use the `php artisan p:environment:setup` command to enable telemetry, optionally with
-the `--telemetry` flag for a non-interactive setup.
+你也可以使用 `php artisan p:environment:setup` 命令启用遥测，可选地使用
+`--telemetry` 标志进行非交互式设置。
 
-### Disabling Telemetry
+### 禁用遥测
 
-To disable telemetry, edit your `.env` file and set `PTERODACTYL_TELEMETRY_ENABLED` to `false`.
+要禁用遥测，请编辑你的 `.env` 文件并将 `PTERODACTYL_TELEMETRY_ENABLED` 设置为 `false`。
 
 ```text
 PTERODACTYL_TELEMETRY_ENABLED=false
 ```
 
-You may also use the `php artisan p:environment:setup` command to disable telemetry, optionally with
-the `--telemetry=false` flag for a non-interactive setup.
+你也可以使用 `php artisan p:environment:setup` 命令禁用遥测，可选地使用
+`--telemetry=false` 标志进行非交互式设置。

@@ -1,67 +1,67 @@
 ---
-title: Building Wings
-description: Compile and customize Pterodactyl Wings from source
+title: 构建 Wings
+description: 从源码编译并自定义 Pterodactyl Wings
 ---
 
 
 
 <Callout type="warn">
-Do **not** run the following steps on your production nodes.
+**不要**在生产节点上运行以下步骤。
 </Callout>
 
-Wings is written in Go. This makes it very easy to modify and compile it on your own, and distribute your own binaries. This guide will cover the steps necessary to build it yourself.
+Wings 使用 Go 编写。这使得你自己修改和编译它，并分发你自己的二进制文件变得非常容易。本指南将涵盖自行构建它所需的步骤。
 
-It will not, however, explain where to look for certain aspects of Wings and which changes are necessary to achieve specific results. Knowledge of the Go language is required if you want to modify it.
+不过，它不会解释在哪里查找 Wings 的某些方面，以及为实现特定结果需要进行哪些更改。如果你想修改它，需要具备 Go 语言知识。
 
-Building Go programs is very easy, and the same also applies to Wings. Go is cross-platform, but Wings only supports Linux at the moment. The easiest way to compile it for Linux is to run the commands on a Linux machine.
+构建 Go 程序非常简单，Wings 也是如此。Go 是跨平台的，但 Wings 目前仅支持 Linux。为 Linux 编译它的最简单方法是在 Linux 机器上运行命令。
 
-## Build Requirements
+## 构建要求
 
-An up to date version of Go is required to compile Wings. The minimum version can be found at the top of the [go.mod](https://github.com/pterodactyl/wings/blob/develop/go.mod) file. See the [official instructions](https://golang.org/doc/install) for help with installing Go.
+编译 Wings 需要最新版本的 Go。最低版本可在 [go.mod](https://github.com/pterodactyl/wings/blob/develop/go.mod) 文件顶部找到。有关安装 Go 的帮助，请参阅[官方说明](https://golang.org/doc/install)。
 
-## Building
+## 构建
 
-Execute the following command in your local clone of the repository to compile Wings into a binary.
+在你本地克隆的仓库中执行以下命令，将 Wings 编译为二进制文件。
 
 ```bash
 go build
 ```
 
-You should now have a `wings` binary file in your wings directory.
+现在你的 wings 目录中应该有一个 `wings` 二进制文件。
 
-## Install the new binary
+## 安装新的二进制文件
 
-<Callout type="info" title="Root required">
-Some the following commands require root permissions. Prepend them with `sudo` if you are not logged in as root.
+<Callout type="info" title="需要 root 权限">
+以下部分命令需要 root 权限。如果你不是以 root 身份登录，请在命令前加上 `sudo`。
 </Callout>
 
-1. Backup the current installation of wings
+1. 备份当前的 wings 安装
 
 ```bash
 mv /usr/local/bin/wings /usr/local/bin/wings-backup
 ```
 
-2. Place the new binary in `/usr/local/bin`
+2. 将新的二进制文件放到 `/usr/local/bin`
 
 ```bash
 cp ./wings /usr/local/bin
 ```
 
-3. Restart wings
+3. 重启 wings
 
 ```bash
 systemctl restart wings
 ```
 
-## Troubleshooting
+## 故障排除
 
-If the wings service does not start properly, you can try to start Wings in a console window.
+如果 wings 服务无法正常启动，你可以尝试在控制台窗口中启动 Wings。
 
 ```bash
 wings --debug
 ```
 
-Remember to stop the system service before, and re-enable it afterwards.
+请记住在此之前停止系统服务，之后再重新启用它。
 
 ```bash
 systemctl stop wings

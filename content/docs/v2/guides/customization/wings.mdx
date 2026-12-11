@@ -1,25 +1,25 @@
 ---
-title: Building Wings
-description: Compile Wings from its source code.
+title: 构建 Wings
+description: 从源代码编译 Wings。
 ---
 
-## Introduction
+## 简介
 
-Wings is written in Go, so you can change its source and compile your own binary. This guide covers building only; changing the code requires knowing Go.
+Wings 使用 Go 编写，因此你可以修改其源代码并编译自己的二进制文件。本指南只介绍构建；修改代码需要了解 Go。
 
 <Callout type="warn">
-Build and test your binary on a development machine before using it on a node that runs servers for other people.
+在用于为他人运行服务器的节点上使用之前，请先在开发机器上构建并测试你的二进制文件。
 </Callout>
 
-## Requirements
+## 环境要求
 
-You need Git, and Go at the version shown on the `go` line of Wings' [`go.mod`](https://github.com/pterodactyl/wings/blob/develop/go.mod) file, or newer. Follow Go's [installation instructions](https://go.dev/doc/install).
+你需要 Git，以及不低于 Wings [`go.mod`](https://github.com/pterodactyl/wings/blob/develop/go.mod) 文件中 `go` 行所示版本的 Go。请遵循 Go 的[安装说明](https://go.dev/doc/install)。
 
-Wings runs only on Linux, so building on Linux is the simplest way to get a working binary.
+Wings 只能在 Linux 上运行，因此在 Linux 上构建是获得可用二进制文件最简单的方式。
 
-## Building
+## 构建
 
-Clone the source and build Wings:
+克隆源代码并构建 Wings：
 
 ```bash
 git clone https://github.com/pterodactyl/wings.git
@@ -27,11 +27,11 @@ cd wings
 go build -o wings wings.go
 ```
 
-This creates a `wings` binary in the current directory, built for the current machine. To build for a node with a different CPU, set `GOARCH`, for example `GOOS=linux GOARCH=arm64 go build -o wings wings.go`.
+这会在当前目录中生成一个针对当前机器构建的 `wings` 二进制文件。若要为 CPU 不同的节点构建，请设置 `GOARCH`，例如 `GOOS=linux GOARCH=arm64 go build -o wings wings.go`。
 
-## Installing Your Binary
+## 安装你的二进制文件
 
-Back up the current binary, then install yours:
+备份当前的二进制文件，然后安装你的版本：
 
 ```bash
 systemctl stop wings
@@ -41,11 +41,11 @@ chmod u+x /usr/local/bin/wings
 systemctl start wings
 ```
 
-If Wings does not start, stop the service and run it in the foreground to see its errors:
+如果 Wings 无法启动，请停止服务并以在前台运行的方式查看错误：
 
 ```bash
 systemctl stop wings
 wings --debug
 ```
 
-To roll back, move `wings-backup` back to `/usr/local/bin/wings` and start the service again.
+要回滚，请把 `wings-backup` 移回 `/usr/local/bin/wings`，然后再次启动服务。

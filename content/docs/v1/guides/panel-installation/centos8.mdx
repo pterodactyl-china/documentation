@@ -1,25 +1,25 @@
 ---
-title: Enterprise Linux 8 and Fedora Server 40
-description: Install Pterodactyl Panel on CentOS 8, Rocky Linux 8, AlmaLinux 8, and Fedora Server 40
+title: Enterprise Linux 8 与 Fedora Server 40
+description: 在 CentOS 8、Rocky Linux 8、AlmaLinux 8 和 Fedora Server 40 上安装 Pterodactyl Panel
 ---
 
 
 
-This guide provides comprehensive instructions for installing Pterodactyl v1.X on CentOS 8, Rocky Linux 8, AlmaLinux 8, and Fedora Server 40, including all dependencies.
+本指南提供了在 CentOS 8、Rocky Linux 8、AlmaLinux 8 和 Fedora Server 40 上安装 Pterodactyl v1.X 的完整说明，包括所有依赖。
 
-## Install Dependencies
+## 安装依赖
 
-### SELinux Configuration
+### SELinux 配置
 
-If SELinux is enabled (check with `sestatus`), install the following packages:
+如果启用了 SELinux（使用 `sestatus` 检查），请安装以下软件包：
 
 ```bash
 sudo dnf install -y policycoreutils selinux-policy selinux-policy-targeted setroubleshoot-server setools setools-console mcstrans
 ```
 
-### Installing Dependencies
+### 安装依赖
 
-Run the following commands to install all necessary dependencies:
+运行以下命令安装所有必要的依赖：
 
 ```bash
 # Update system
@@ -51,9 +51,9 @@ sudo firewall-cmd --reload
 curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
 ```
 
-## PHP Configuration
+## PHP 配置
 
-Create a new PHP-FPM configuration file in /etc/php-fpm.d/www-pterodactyl.conf:
+在 /etc/php-fpm.d/www-pterodactyl.conf 中创建一个新的 PHP-FPM 配置文件：
 
 ```shell
 [pterodactyl]
@@ -72,16 +72,16 @@ pm.process_idle_timeout = 10s
 pm.max_requests = 200
 ```
 
-Start and enable PHP-FPM:
+启动并启用 PHP-FPM：
 
 ```bash
 sudo systemctl enable --now php-fpm
 ```
 
-## Installing the Panel
+## 安装面板
 
-Excellent, we now have all of the required dependencies installed and configured. From here, follow the [official Panel installation documentation](/v1/panel/getting-started#download-files).
+太好了，我们现在已安装并配置好所有必需的依赖。接下来，遵循[官方面板安装文档](/v1/panel/getting-started#download-files)。
 
 <Callout type="info">
-You will need to change the fastcgi_pass path in the Nginx configuration to `/var/run/php-fpm/pterodactyl.sock`
+你需要将 Nginx 配置中的 fastcgi_pass 路径更改为 `/var/run/php-fpm/pterodactyl.sock`
 </Callout>

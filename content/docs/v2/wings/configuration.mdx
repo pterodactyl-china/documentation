@@ -1,93 +1,93 @@
 ---
-title: Configuration
-description: What each setting in Wings' config.yml does, and when to change it.
+title: 配置
+description: Wings 的 config.yml 中每个设置的作用，以及何时需要更改。
 ---
 
-## Introduction
+## 简介
 
-Wings reads `/etc/pterodactyl/config.yml` at startup. The Panel creates it, through the auto-deploy command or as a copy from the node's **Configuration** tab. See [Configuring Wings](./installing.mdx#configuring-wings).
+Wings 在启动时读取 `/etc/pterodactyl/config.yml`。该文件由面板创建，方式是通过自动部署命令，或从节点的 **配置** 选项卡复制。参见[配置 Wings](./installing.mdx#configuring-wings)。
 
-The Panel's file only has the keys the Panel knows about. At startup, Wings fills in every other key with its default and writes the complete file back, so the file on a running node is much longer.
+面板生成的文件只包含面板已知的键。启动时，Wings 会用默认值填充其他所有键，并把完整的文件写回，因此运行中节点上的文件要长得多。
 
-After you edit the file, restart Wings:
+编辑该文件后，请重启 Wings：
 
 ```bash
 systemctl restart wings
 ```
 
-Container settings, such as DNS servers and limits, apply the next time each server starts, because Wings creates a new container on every start.
+容器设置（例如 DNS 服务器和限制）会在每个服务器下次启动时生效，因为 Wings 在每次启动时都会创建新的容器。
 
 <WingsConfigExplorer />
 
 <Callout type="warn">
-Back up the file before you edit it. If the YAML is invalid, Wings stops with `error while reading configuration file`. Indent with spaces, not tabs, and keep indentation consistent.
+编辑前请备份该文件。如果 YAML 无效，Wings 会以 `error while reading configuration file` 停止。请使用空格而不是制表符缩进，并保持缩进一致。
 </Callout>
 
-## How the Panel and Wings Share the File
+## 面板与 Wings 如何共享该文件
 
-When you save a node's settings, the Panel sends Wings an updated configuration with the tokens, ports, SSL settings, and upload limit, and Wings writes it to `config.yml`. Some parts behave differently:
+当你保存节点设置时，面板会把更新后的配置（包括令牌、端口、SSL 设置和上传限制）发送给 Wings，Wings 将其写入 `config.yml`。某些部分的行为有所不同：
 
-- Wings listens on a new port only after it restarts.
-- Wings keeps its certificate and key paths when you change the node's FQDN. Update `api.ssl.cert` and `api.ssl.key` yourself.
-- `wings configure` and these updates do not copy `system.data` or `allowed_mounts`. If you changed the Daemon Base Path or use mounts, set these two keys by hand. Copying the whole file from the **Configuration** tab does include them.
-- If the Panel cannot reach Wings, it saves your changes anyway and tells you to update `config.yml` yourself.
-- With `ignore_panel_config_updates: true`, Wings ignores these updates, and the file only changes when you edit it.
+- Wings 只有在重启后才会监听新端口。
+- 当你更改节点的 FQDN 时，Wings 会保留其证书和密钥路径。请自行更新 `api.ssl.cert` 和 `api.ssl.key`。
+- `wings configure` 和这些更新不会复制 `system.data` 或 `allowed_mounts`。如果你更改了守护进程基础路径 或使用挂载，请手动设置这两个键。从 **配置** 选项卡复制整个文件则包含它们。
+- 如果面板无法访问 Wings，它仍会保存你的更改，并提示你自行更新 `config.yml`。
+- 使用 `ignore_panel_config_updates: true` 时，Wings 会忽略这些更新，只有在你编辑文件时文件才会改变。
 
-## Panel Connection
+## 面板连接 [#panel-connection]
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `remote` | Set by the Panel | The Panel's address, such as `https://panel.example.com`. Wings calls the Panel's API here. |
-| `token_id` | Set by the Panel | Identifies the node to the Panel. Secret. |
-| `token` | Set by the Panel | The secret Wings and the Panel share. Secret. |
-| `remote_query.timeout` | `30` | Seconds Wings waits for each request to the Panel. |
-| `remote_query.boot_servers_per_page` | `50` | Servers Wings requests per page at startup. Larger pages can make the Panel run out of memory. |
-| `allowed_origins` | `[]` | Extra browser origins Wings accepts, besides `remote`. |
-| `allow_cors_private_network` | `false` | Only for Wings without SSL on an internal IP address. |
+| `remote` | 由面板设置 | 面板的地址，例如 `https://panel.example.com`。Wings 通过它调用面板的 API。 |
+| `token_id` | 由面板设置 | 向面板标识该节点。机密信息。 |
+| `token` | 由面板设置 | Wings 与面板共享的机密。机密信息。 |
+| `remote_query.timeout` | `30` | Wings 等待每个发往面板的请求的秒数。 |
+| `remote_query.boot_servers_per_page` | `50` | Wings 在启动时每页请求的服务器数量。页面过大可能导致面板内存不足。 |
+| `allowed_origins` | `[]` | 除 `remote` 外，Wings 接受的额外浏览器来源。 |
+| `allow_cors_private_network` | `false` | 仅用于在内部 IP 地址上未使用 SSL 的 Wings。 |
 
-`remote` must match the address in your browser exactly, including `https://` and with no trailing slash. Wings only accepts console connections from that origin or from one in `allowed_origins`. If you open the Panel from more than one address, list the others:
+`remote` 必须与浏览器中的地址完全一致，包括 `https://`，且末尾不带斜杠。Wings 只接受来自该来源或 `allowed_origins` 中来源的控制台连接。如果你从多个地址打开面板，请列出其他地址：
 
 ```yml
 allowed_origins:
 - https://panel.example.net
 ```
 
-At startup, Wings fetches its servers from `remote`. If it cannot reach the Panel, it stops with `failed to load server configurations`.
+启动时，Wings 从 `remote` 获取其服务器。如果无法访问面板，它会以 `failed to load server configurations` 停止。
 
-### Keeping the Token Out of the File
+### 不把令牌写入文件
 
-`token_id` and `token` are secrets that the auto-deploy command fills in. Never share them, and remove them before you post your configuration anywhere.
+`token_id` 和 `token` 是由自动部署命令填入的机密信息。绝不要分享它们，在把配置发布到任何地方之前请先删除它们。
 
-To keep them out of `config.yml`, set either value to `file://` followed by a path to read it from a file, or to `${NAME}` to read an environment variable:
+要不把它们写入 `config.yml`，请将任一值设置为 `file://` 后跟读取该值的文件路径，或设置为 `${NAME}` 以读取环境变量：
 
 ```yml
 token: file:///etc/pterodactyl/token
 ```
 
-The environment variables `WINGS_TOKEN_ID` and `WINGS_TOKEN` override both values.
+环境变量 `WINGS_TOKEN_ID` 和 `WINGS_TOKEN` 会覆盖这两个值。
 
-## API and SSL
+## API 与 SSL
 
-The Panel calls Wings' API to manage servers. Browsers also connect to it directly, for the console and for file uploads and downloads.
+面板调用 Wings 的 API 来管理服务器。浏览器也会直接连接它，用于控制台以及文件上传和下载。
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `api.host` | `0.0.0.0` | The address the API listens on. |
-| `api.port` | `8080` | Must match the node's **Daemon Port** in the Panel. |
-| `api.ssl.enabled` | `false` | The Panel writes `true` when the node uses SSL and is not behind a proxy. |
-| `api.ssl.cert` | Set by the Panel | `/etc/letsencrypt/live/<FQDN>/fullchain.pem` |
-| `api.ssl.key` | Set by the Panel | `/etc/letsencrypt/live/<FQDN>/privkey.pem` |
-| `api.upload_limit` | `100` | The largest file manager upload, in MB. Set it with the node's **Upload Size Limit**. |
-| `api.disable_remote_download` | `false` | Turns off downloading files from a URL in the file manager. |
-| `api.trusted_proxies` | `[]` | Proxies allowed to pass on the client's address. |
+| `api.host` | `0.0.0.0` | API 监听的地址。 |
+| `api.port` | `8080` | 必须与面板中节点的 **守护进程端口** 一致。 |
+| `api.ssl.enabled` | `false` | 当节点使用 SSL 且不在代理之后时，面板会写入 `true`。 |
+| `api.ssl.cert` | 由面板设置 | `/etc/letsencrypt/live/<FQDN>/fullchain.pem` |
+| `api.ssl.key` | 由面板设置 | `/etc/letsencrypt/live/<FQDN>/privkey.pem` |
+| `api.upload_limit` | `100` | 文件管理器中单次上传的最大大小，单位为 MB。通过节点的 **上传大小限制** 设置。 |
+| `api.disable_remote_download` | `false` | 关闭在文件管理器中从 URL 下载文件的功能。 |
+| `api.trusted_proxies` | `[]` | 允许传递客户端地址的代理。 |
 
-If the Panel uses HTTPS, Wings must too, because browsers block insecure connections from a secure page. Wings loads its certificate at startup: if the files are missing, it stops with `failed to configure HTTPS server`, and after a renewal it needs a restart. See [Creating SSL Certificates](../guides/tutorials/ssl-certificates.mdx).
+如果面板使用 HTTPS，Wings 也必须如此，因为浏览器会阻止从安全页面发起的不安全连接。Wings 在启动时加载其证书：如果文件缺失，它会以 `failed to configure HTTPS server` 停止，并且在证书续期后需要重启。参见[创建 SSL 证书](../guides/tutorials/ssl-certificates.mdx)。
 
-### Behind a Reverse Proxy
+### 在反向代理之后
 
-If a proxy handles HTTPS for Wings, turn on **Behind Proxy** in the node's settings. The Panel then writes `api.ssl.enabled: false`, and Wings serves plain HTTP. The Panel and browsers still connect to `https://<FQDN>:<Daemon Port>`, so your proxy must accept HTTPS there and forward requests to Wings.
+如果由代理为 Wings 处理 HTTPS，请在节点设置中开启 **位于代理之后**。面板随后会写入 `api.ssl.enabled: false`，Wings 以纯 HTTP 提供服务。面板和浏览器仍会连接到 `https://<FQDN>:<Daemon Port>`，因此你的代理必须在该处接受 HTTPS 并把请求转发给 Wings。
 
-Add your proxy's address to `trusted_proxies` so the activity log records your users' addresses, not the proxy's:
+请把代理的地址添加到 `trusted_proxies`，以便活动日志记录用户地址而不是代理地址：
 
 ```yml
 api:
@@ -95,87 +95,87 @@ api:
   - 192.0.2.10
 ```
 
-Entries may be IP addresses or ranges such as `192.0.2.0/24`. Any other entry stops Wings at startup. SFTP does not use HTTP, so users connect to it directly, not through the proxy.
+条目可以是 IP 地址或诸如 `192.0.2.0/24` 的范围。任何其他条目都会导致 Wings 在启动时停止。SFTP 不使用 HTTP，因此用户直接连接它，而不经过代理。
 
 ## SFTP
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `system.sftp.bind_address` | `0.0.0.0` | The address the SFTP server listens on. |
-| `system.sftp.bind_port` | `2022` | Must match the node's **Daemon SFTP Port** in the Panel. |
-| `system.sftp.read_only` | `false` | Refuses every change over SFTP. |
+| `system.sftp.bind_address` | `0.0.0.0` | SFTP 服务器监听的地址。 |
+| `system.sftp.bind_port` | `2022` | 必须与面板中节点的 **守护进程 SFTP 端口** 一致。 |
+| `system.sftp.read_only` | `false` | 拒绝所有通过 SFTP 进行的更改。 |
 
-Users sign in with their Panel account. The username is their Panel username, a period, and the server's 8-character ID, as shown under **SFTP Details** on the server's **Settings** page. Wings keeps its SFTP host key in the data directory, under `.sftp/`.
+用户使用其面板账户登录。用户名为其面板用户名、一个英文句点，以及服务器的 8 位 ID，如服务器 **设置** 页面 **SFTP 详情** 下所示。Wings 将其 SFTP 主机密钥保存在数据目录下的 `.sftp/` 中。
 
-## Directories
+## 目录
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `system.root_directory` | `/var/lib/pterodactyl` | Wings' own data, such as its database and each server's state. |
-| `system.data` | `/var/lib/pterodactyl/volumes` | Server files, one directory per server. |
-| `system.backup_directory` | `/var/lib/pterodactyl/backups` | Local backups. |
-| `system.archive_directory` | `/var/lib/pterodactyl/archives` | Archives for server transfers. |
-| `system.tmp_directory` | `/tmp/pterodactyl` | Scratch space for installation scripts. |
-| `system.log_directory` | `/var/log/pterodactyl` | `wings.log`, and installation logs under `install/`. |
+| `system.root_directory` | `/var/lib/pterodactyl` | Wings 自身的数据，例如其数据库和每个服务器的状态。 |
+| `system.data` | `/var/lib/pterodactyl/volumes` | 服务器文件，每个服务器一个目录。 |
+| `system.backup_directory` | `/var/lib/pterodactyl/backups` | 本地备份。 |
+| `system.archive_directory` | `/var/lib/pterodactyl/archives` | 用于服务器迁移的归档文件。 |
+| `system.tmp_directory` | `/tmp/pterodactyl` | 安装脚本的临时空间。 |
+| `system.log_directory` | `/var/log/pterodactyl` | `wings.log`，以及 `install/` 下的安装日志。 |
 
-Move existing server directories before you change `system.data`, or servers whose files are still at the old path appear empty.
+更改 `system.data` 之前，请先移动现有的服务器目录，否则文件仍在旧路径的服务器会显示为空。
 
-## System
+## 系统
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `system.username` | `pterodactyl` | The user that owns server files. Wings creates it if it does not exist. |
-| `system.timezone` | Detected | Passed to every container. Must be a name such as `Europe/Berlin`. |
-| `system.check_permissions_on_boot` | `true` | Fixes file ownership before each server starts. |
-| `system.disk_check_interval` | `150` | Seconds Wings reuses a server's measured disk usage. `0` turns disk checking off. |
-| `system.websocket_log_count` | `150` | Lines of earlier output a new console connection receives. |
-| `system.enable_log_rotate` | `true` | Writes `/etc/logrotate.d/wings` if it does not exist. |
-| `debug` | `false` | Debug logging. `wings --debug` does the same for one run. |
-| `app_name` | `Pterodactyl` | The name in Wings' console messages. |
+| `system.username` | `pterodactyl` | 拥有服务器文件的用户。如果不存在，Wings 会创建它。 |
+| `system.timezone` | 自动检测 | 传递给每个容器。必须是诸如 `Europe/Berlin` 的名称。 |
+| `system.check_permissions_on_boot` | `true` | 在每个服务器启动前修复文件所有权。 |
+| `system.disk_check_interval` | `150` | Wings 复用服务器已测量磁盘用量的间隔秒数。`0` 表示关闭磁盘检查。 |
+| `system.websocket_log_count` | `150` | 新的控制台连接会收到多少行较早的输出。 |
+| `system.enable_log_rotate` | `true` | 如果 `/etc/logrotate.d/wings` 不存在则写入它。 |
+| `debug` | `false` | 调试日志。`wings --debug` 可对单次运行实现相同效果。 |
+| `app_name` | `Pterodactyl` | Wings 控制台消息中显示的名称。 |
 
-If servers with many files are slow to start at "Ensuring file permissions are set correctly", set `check_permissions_on_boot` to `false`. Wings then stops fixing files that other tools changed.
+如果文件较多的服务器在 “Ensuring file permissions are set correctly” 阶段启动缓慢，请将 `check_permissions_on_boot` 设置为 `false`。此后 Wings 将不再修复被其他工具更改的文件。
 
-Low values for `disk_check_interval` make Wings measure every server's files often, which costs a lot of disk I/O and CPU.
+`disk_check_interval` 取值过小会导致 Wings 频繁测量每个服务器的文件，从而消耗大量磁盘 I/O 和 CPU。
 
-### Crash Detection
+### 崩溃检测
 
-When a server stops without anyone pressing **Stop**, Wings prints its exit code and whether it ran out of memory, then starts it again.
+当服务器在没有任何人点击 **停止** 的情况下停止时，Wings 会输出其退出码以及是否因内存不足而终止，然后重新启动它。
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `system.crash_detection.enabled` | `true` | Restart servers after a crash. |
-| `system.crash_detection.detect_clean_exit_as_crash` | `true` | Also treat an exit with code 0 as a crash. |
-| `system.crash_detection.timeout` | `60` | If a server crashes again within this many seconds, Wings does not restart it. `0` always restarts it. |
+| `system.crash_detection.enabled` | `true` | 崩溃后重启服务器。 |
+| `system.crash_detection.detect_clean_exit_as_crash` | `true` | 也把退出码为 0 的退出视为崩溃。 |
+| `system.crash_detection.timeout` | `60` | 如果服务器在这秒数内再次崩溃，Wings 不会重启它。`0` 表示总是重启。 |
 
-### Backups and Transfers
+### 备份与迁移
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `system.backups.write_limit` | `0` | Maximum backup write speed, in MiB/s. Also applies to S3 backups, which are written locally first. `0` means no limit. |
-| `system.backups.compression_level` | `best_speed` | `none`, `best_speed`, or `best_compression`. |
-| `system.backups.restore_host_allowlist` | `[]` | Private or internal hosts that backup restores may download from. |
-| `system.transfers.download_limit` | `0` | Maximum speed at which this node downloads a transferred server, in MiB/s. `0` means no limit. |
+| `system.backups.write_limit` | `0` | 备份的最大写入速度，单位为 MiB/s。同样适用于 S3 备份，因为 S3 备份会先写入本地。`0` 表示不限制。 |
+| `system.backups.compression_level` | `best_speed` | `none`、`best_speed` 或 `best_compression`。 |
+| `system.backups.restore_host_allowlist` | `[]` | 备份恢复时允许下载的私有或内部主机。 |
+| `system.transfers.download_limit` | `0` | 该节点下载迁移服务器的最大速度，单位为 MiB/s。`0` 表示不限制。 |
 
 ## Docker
 
-### Network
+### 网络
 
-On first start, Wings creates a Docker network named `pterodactyl_nw`, with the bridge `pterodactyl0`. If the network already exists, Wings uses it as is.
+首次启动时，Wings 会创建一个名为 `pterodactyl_nw` 的 Docker 网络，其网桥为 `pterodactyl0`。如果该网络已存在，Wings 会直接使用它。
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `docker.network.dns` | `1.1.1.1`, `1.0.0.1` | DNS servers for every container. |
-| `docker.network.name` | `pterodactyl_nw` | The network's name. |
-| `docker.network.network_mode` | `pterodactyl_nw` | The network containers join. |
-| `docker.network.interface` | `172.18.0.1` | The network's gateway. Allocations on `127.0.0.1` are mapped to it. |
-| `docker.network.interfaces.v4.subnet` | `172.18.0.0/16` | Only used when Wings creates the network. |
-| `docker.network.interfaces.v6.subnet` | `fdba:17c8:6c94::/64` | Only used when Wings creates the network. |
-| `docker.network.enable_icc` | `true` | Lets containers reach each other. |
-| `docker.network.network_mtu` | `1500` | The bridge's MTU. |
+| `docker.network.dns` | `1.1.1.1`、`1.0.0.1` | 每个容器使用的 DNS 服务器。 |
+| `docker.network.name` | `pterodactyl_nw` | 网络的名称。 |
+| `docker.network.network_mode` | `pterodactyl_nw` | 容器加入的网络。 |
+| `docker.network.interface` | `172.18.0.1` | 网络的网关。`127.0.0.1` 上的分配会映射到它。 |
+| `docker.network.interfaces.v4.subnet` | `172.18.0.0/16` | 仅在 Wings 创建网络时使用。 |
+| `docker.network.interfaces.v6.subnet` | `fdba:17c8:6c94::/64` | 仅在 Wings 创建网络时使用。 |
+| `docker.network.enable_icc` | `true` | 允许容器相互访问。 |
+| `docker.network.network_mtu` | `1500` | 网桥的 MTU。 |
 
-If servers cannot resolve domain names, your host may block the default DNS servers. Replace them with your host's, as described in [Servers Have No Internet Access](../panel/troubleshooting.mdx#servers-have-no-internet-access).
+如果服务器无法解析域名，你的主机可能屏蔽了默认 DNS 服务器。请按[服务器无法访问互联网](../panel/troubleshooting.mdx#servers-have-no-internet-access)中所述把它们替换为你主机的 DNS 服务器。
 
-To change the subnet, stop every server on the node, then remove the network so Wings creates it again. Docker cannot remove a network that running containers still use.
+要更改子网，请停止节点上的所有服务器，然后删除该网络，以便 Wings 重新创建它。Docker 无法删除仍被运行中容器使用的网络。
 
 ```bash
 systemctl stop wings
@@ -183,7 +183,7 @@ docker network rm pterodactyl_nw
 systemctl start wings
 ```
 
-To give containers the host's network directly, set both `name` and `network_mode` to `host`:
+要让容器直接使用主机的网络，请把 `name` 和 `network_mode` 都设置为 `host`：
 
 ```yml
 docker:
@@ -193,12 +193,12 @@ docker:
 ```
 
 <Callout type="warn">
-Host networking removes Docker's network isolation. Every server can then listen on any address and port of the node, not only on its own allocations. Do not use it on nodes that host servers for others.
+主机网络会移除 Docker 的网络隔离。此后每个服务器都可以监听节点的任意地址和端口，而不仅仅是它自己的分配。不要在为他人托管服务器的节点上使用它。
 </Callout>
 
-### Private Registries
+### 私有镜像仓库
 
-To pull images from a registry that needs a login, add it under `docker.registries`, keyed by the registry's address:
+要从需要登录的镜像仓库拉取镜像，请在 `docker.registries` 下添加它，以仓库地址为键：
 
 ```yml
 docker:
@@ -208,19 +208,19 @@ docker:
       password: registrypassword
 ```
 
-Wings uses the entry whose address matches the image's registry.
+Wings 会使用地址与镜像仓库匹配的条目。
 
-### Container Limits
+### 容器限制
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `docker.tmpfs_size` | `100` | The size of `/tmp` in each container, in MB. It uses host memory and does not count toward the server's limit. |
-| `docker.container_pid_limit` | `512` | The most processes a container may run. `0` removes the limit, which we do not recommend. |
-| `docker.installer_limits.memory` | `1024` | Memory for installation containers, in MB, if higher than the server's own limit. |
-| `docker.installer_limits.cpu` | `100` | CPU for installation containers, in percent, if higher than the server's own limit. |
-| `docker.overhead.override` | `false` | Use your own memory overhead instead of the defaults. |
+| `docker.tmpfs_size` | `100` | 每个容器中 `/tmp` 的大小，单位为 MB。它使用主机内存，不计入服务器的限制。 |
+| `docker.container_pid_limit` | `512` | 容器可运行的最大进程数。`0` 会移除限制，我们不建议这样做。 |
+| `docker.installer_limits.memory` | `1024` | 安装容器的内存，单位为 MB，前提是高于服务器自身的限制。 |
+| `docker.installer_limits.cpu` | `100` | 安装容器的 CPU，以百分比表示，前提是高于服务器自身的限制。 |
+| `docker.overhead.override` | `false` | 使用你自己的内存开销值而不是默认值。 |
 
-Programs like Java use more memory than their configured heap, so Docker allows each container some memory above the server's limit. By default, Wings adds 15% for servers with up to 2048 MB, 10% up to 4096 MB, and 5% above that. To use your own steps, set `override: true`:
+Java 等程序使用的内存会多于其配置的堆，因此 Docker 会为每个容器在服务器的限制之上额外允许一些内存。默认情况下，Wings 对不超过 2048 MB 的服务器增加 15%，对不超过 4096 MB 的增加 10%，更高的增加 5%。要使用你自己的档位，请设置 `override: true`：
 
 ```yml
 docker:
@@ -234,26 +234,26 @@ docker:
 
 ### CPU
 
-These settings only affect servers with a CPU limit.
+这些设置仅影响设有 CPU 限制的服务器。
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `docker.cpu_period` | `100000` | The CPU scheduling window, in microseconds. Limits scale with it. |
-| `docker.cpu_burst.enabled` | `true` | Lets a server spend saved CPU time on short spikes. Needs Linux 5.14 or newer. |
-| `docker.cpu_burst.percent` | `100` | How much a server may burst, relative to its limit. |
-| `docker.cpu_shares` | `0` | The server's weight when the CPU is fully busy. `0` uses Docker's default. `1024` restores the behavior of older Wings versions, which favors the host's own services. |
+| `docker.cpu_period` | `100000` | CPU 调度窗口，单位为微秒。限制会随之缩放。 |
+| `docker.cpu_burst.enabled` | `true` | 允许服务器把节省的 CPU 时间用于短时突发。需要 Linux 5.14 或更高版本。 |
+| `docker.cpu_burst.percent` | `100` | 服务器可突发多少，相对于其限制。 |
+| `docker.cpu_shares` | `0` | CPU 完全繁忙时服务器的权重。`0` 使用 Docker 的默认值。`1024` 可恢复旧版 Wings 的行为，即优先考虑主机自身的服务。 |
 
-## Console Throttling
+## 控制台限流
 
-Wings limits how fast a server may print to its console, so a runaway process cannot flood Wings and the browser. When a server prints more than `lines` lines within `line_reset_interval` milliseconds, Wings drops the extra output and prints "Server is outputting console data too quickly -- throttling...".
+Wings 限制服务器向控制台输出的速度，以免失控的进程淹没 Wings 和浏览器。当服务器在 `line_reset_interval` 毫秒内输出超过 `lines` 行时，Wings 会丢弃多余输出并打印“Server is outputting console data too quickly -- throttling...”。
 
-| Key | Default | Notes |
+| 键 | 默认值 | 说明 |
 | --- | --- | --- |
-| `throttles.lines` | `2000` | Lines allowed per interval. |
-| `throttles.line_reset_interval` | `100` | The interval, in milliseconds. |
+| `throttles.lines` | `2000` | 每个间隔允许的行数。 |
+| `throttles.line_reset_interval` | `100` | 间隔，单位为毫秒。 |
 
-Wings writes a `throttles.enabled` key, but does not read it. Throttling is always on; raise `lines` to loosen it.
+Wings 会写入 `throttles.enabled` 键，但不会读取它。限流始终开启；要放宽限制请提高 `lines`。
 
-## Mounts
+## 挂载
 
-`allowed_mounts` lists the host directories that servers may mount. Wings skips a mount whose source is outside these, and logs `skipping custom server mount, not in list of allowed mount points`. See [Using Mounts](../guides/configuration/mounts.mdx).
+`allowed_mounts` 列出了服务器可以挂载的主机目录。如果挂载的源不在这些目录中，Wings 会跳过该挂载，并记录 `skipping custom server mount, not in list of allowed mount points`。参见[使用挂载](../guides/configuration/mounts.mdx)。

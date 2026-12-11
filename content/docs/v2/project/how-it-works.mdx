@@ -1,41 +1,41 @@
 ---
-title: How Pterodactyl Works
-description: The parts of Pterodactyl, the terms these pages use, and the ports between them.
+title: Pterodactyl 的工作原理
+description: Pterodactyl 的各个组成部分、这些页面中使用的术语，以及它们之间的端口。
 ---
 
-Pterodactyl has two parts. The **Panel** is the website where you manage users, nodes, and servers. **Wings** runs on each node and runs your game servers in Docker containers.
+Pterodactyl 由两部分组成。**面板**是你管理用户、节点和服务器的网站。**Wings** 运行在每个节点上，在 Docker 容器中运行你的游戏服务器。
 
 <ArchitectureTour />
 
-## Terms
+## 术语 [#terms]
 
-- **Panel.** The website where you manage users, nodes, and servers. It runs on a web server (NGINX, Apache, or Caddy) with PHP, keeps its data in MariaDB or MySQL, and uses Redis for sessions, caching, and background jobs.
-- **Node.** A machine that runs Wings. One node can host many servers. The Panel and Wings can run on the same machine.
-- **Wings.** The Go service on each node. It runs servers in Docker, streams their consoles to your browser, and serves their files over SFTP.
-- **Server.** A game or application server created in the Panel. Each server runs in its own container on a node, and players connect to it directly on the ports you assign to it.
-- **Container.** The isolated environment Docker creates for each server. It limits the server's CPU, memory, and disk use, and keeps it apart from other servers on the same node.
-- **Docker image.** A package with everything a server needs to run, such as Java for a Minecraft server. Pterodactyl publishes its images as [yolks](../guides/egg-creation/egg-docker-images.mdx).
-- **Egg.** The configuration for one type of server, such as Paper or BungeeCord for Minecraft: its Docker image, startup command, settings, and install script.
-- **Tag.** A label on an egg or a node. Tags group eggs, for example by game, and decide which nodes a server can be deployed to. Tags replace the nests used in 1.x.
-- **Extension.** A package that adds features to the Panel. See [Extensions](../extensions/index.mdx).
+- **面板（Panel）。** 你管理用户、节点和服务器的网站。它运行在带有 PHP 的 Web 服务器（NGINX、Apache 或 Caddy）上，将数据保存在 MariaDB 或 MySQL 中，并使用 Redis 处理会话、缓存和后台任务。
+- **节点（Node）。** 运行 Wings 的机器。一个节点可以托管多个服务器。面板和 Wings 可以运行在同一台机器上。
+- **Wings**。 每个节点上的 Go 服务。它在 Docker 中运行服务器，把它们的控制台流式传输到你的浏览器，并通过 SFTP 提供它们的文件。
+- **服务器（Server）。** 在面板中创建的游戏或应用服务器。每个服务器运行在节点上自己的容器中，玩家通过你为其分配的端口直接连接。
+- **容器（Container）。** Docker 为每个服务器创建的隔离环境。它限制服务器的 CPU、内存和磁盘使用量，并使其与同一节点上的其他服务器相互隔离。
+- **Docker 镜像。** 包含服务器运行所需一切内容的软件包，例如 Minecraft 服务器所需的 Java。Pterodactyl 将其镜像发布为 [yolks](../guides/egg-creation/egg-docker-images.mdx)。
+- **Egg**。 某一类型服务器的配置，例如 Minecraft 的 Paper 或 BungeeCord：包括其 Docker 镜像、启动命令、设置和安装脚本。
+- **标签（Tag）。** 附加在 egg 或节点上的标签。标签可以对 egg 进行分组（例如按游戏分组），并决定服务器可以部署到哪些节点。标签取代了 1.x 中使用的 nest。
+- **扩展（Extension）。** 为面板添加功能的软件包。参见[扩展](../extensions/index.mdx)。
 
-## Ports
+## 端口
 
-| From | To | Default port | Used for |
+| 来源 | 目标 | 默认端口 | 用途 |
 | --- | --- | --- | --- |
-| Browser | Panel | 443 (80 without SSL) | The Panel website |
-| Browser | Wings | 8080 | Consoles, file uploads and downloads |
-| SFTP client | Wings | 2022 | Server files |
-| Panel | Wings | 8080 | Creating servers, managing files, installs and backups |
-| Wings | Panel | 443 (80 without SSL) | Server settings, results, and SFTP logins |
-| Players | Game servers | The server's ports | Playing the game |
+| 浏览器 | 面板 | 443（未启用 SSL 时为 80） | 面板网站 |
+| 浏览器 | Wings | 8080 | 控制台、文件上传与下载 |
+| SFTP 客户端 | Wings | 2022 | 服务器文件 |
+| 面板 | Wings | 8080 | 创建服务器、管理文件、安装和备份 |
+| Wings | 面板 | 443（未启用 SSL 时为 80） | 服务器设置、结果和 SFTP 登录 |
+| 玩家 | 游戏服务器 | 服务器的端口 | 游玩游戏 |
 
-You can change 8080 and 2022 for each node in the Panel.
+你可以在面板中为每个节点更改 8080 和 2022 端口。
 
-## What This Means for Your Setup
+## 这对你的部署意味着什么
 
-- The Panel must reach each node on port 8080, and each node must reach the Panel.
-- Your users' browsers connect to nodes directly, so each node needs a domain name they can reach. If the Panel uses HTTPS, each node needs its own SSL certificate.
-- Game servers keep running when the Panel is down, because Wings runs them.
+- 面板必须能够通过 8080 端口访问每个节点，每个节点也必须能够访问面板。
+- 用户的浏览器会直接连接到节点，因此每个节点都需要一个用户可访问的域名。如果面板使用 HTTPS，每个节点都需要自己的 SSL 证书。
+- 面板宕机时游戏服务器仍在运行，因为它们由 Wings 运行。
 
-To set up a node, see [Installing Wings](../wings/installing.mdx).
+要设置节点，请参见[安装 Wings](../wings/installing.mdx)。

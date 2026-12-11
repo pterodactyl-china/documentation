@@ -8,14 +8,14 @@ type Edge = { id: string; from: string; to: string; label: string; shift?: numbe
 type Task = 'all' | 'panel' | 'console' | 'sftp' | 'jobs';
 
 const BOXES: Box[] = [
-  { id: 'browser', label: 'Browser', x: 20, y: 128, w: 128, h: 52 },
-  { id: 'sftp', label: 'SFTP client', x: 20, y: 248, w: 128, h: 52 },
-  { id: 'panel', label: 'Panel', detail: 'web server + PHP', x: 256, y: 40, w: 150, h: 60 },
-  { id: 'wings', label: 'Wings', detail: 'on each node', x: 256, y: 236, w: 150, h: 60 },
-  { id: 'db', label: 'Database', x: 500, y: 16, w: 124, h: 44 },
+  { id: 'browser', label: '浏览器', x: 20, y: 128, w: 128, h: 52 },
+  { id: 'sftp', label: 'SFTP 客户端', x: 20, y: 248, w: 128, h: 52 },
+  { id: 'panel', label: 'Panel', detail: 'Web 服务器 + PHP', x: 256, y: 40, w: 150, h: 60 },
+  { id: 'wings', label: 'Wings', detail: '每个节点上', x: 256, y: 236, w: 150, h: 60 },
+  { id: 'db', label: '数据库', x: 500, y: 16, w: 124, h: 44 },
   { id: 'redis', label: 'Redis', x: 500, y: 82, w: 124, h: 44 },
-  { id: 'players', label: 'Players', x: 500, y: 140, w: 124, h: 40 },
-  { id: 'docker', label: 'Game servers', detail: 'Docker containers', x: 484, y: 236, w: 140, h: 60 },
+  { id: 'players', label: '玩家', x: 500, y: 140, w: 124, h: 40 },
+  { id: 'docker', label: '游戏服务器', detail: 'Docker 容器', x: 484, y: 236, w: 140, h: 60 },
 ];
 
 // `shift` moves a line sideways, so the two connections between the Panel and Wings sit side by side.
@@ -28,34 +28,34 @@ const EDGES: Edge[] = [
   { id: 'panel-db', from: 'panel', to: 'db', label: '3306' },
   { id: 'panel-redis', from: 'panel', to: 'redis', label: '6379' },
   { id: 'wings-docker', from: 'wings', to: 'docker', label: 'Docker' },
-  { id: 'players-docker', from: 'players', to: 'docker', label: 'game port' },
+  { id: 'players-docker', from: 'players', to: 'docker', label: '游戏端口' },
 ];
 
 const TASKS: Record<Task, { label: string; edges: string[]; text: string }> = {
   all: {
-    label: 'Everything',
+    label: '全部',
     edges: EDGES.map((edge) => edge.id),
-    text: 'The Panel manages everything, and Wings runs it. The Panel never connects to your game servers. Players connect to them directly, on the ports you assign to each server.',
+    text: 'Panel 管理一切，Wings 负责运行。Panel 从不会连接到你的游戏服务器。玩家直接连接游戏服务器，使用你为每台服务器分配的端口。',
   },
   panel: {
-    label: 'Using the Panel',
+    label: '使用 Panel',
     edges: ['browser-panel', 'panel-db', 'panel-redis', 'panel-wings'],
-    text: 'Your browser talks to the Panel. The Panel keeps its data in the database and Redis, and calls Wings when something has to happen on a node, such as creating a server.',
+    text: '你的浏览器与 Panel 通信。Panel 将数据保存在数据库和 Redis 中，并在节点上需要执行操作（例如创建服务器）时调用 Wings。',
   },
   console: {
-    label: 'Console',
+    label: '控制台',
     edges: ['browser-panel', 'browser-wings', 'wings-docker'],
-    text: 'Your browser gets a token from the Panel, then connects to Wings directly. The console and its power buttons use this connection. That is why the node needs a domain name your users can reach, and its own SSL certificate when the Panel uses HTTPS.',
+    text: '你的浏览器从 Panel 获取一个令牌，然后直接连接到 Wings。控制台及其电源按钮使用此连接。因此节点需要一个你的用户能够访问的域名，并且当 Panel 使用 HTTPS 时，节点也需要自己的 SSL 证书。',
   },
   sftp: {
     label: 'SFTP',
     edges: ['sftp-wings', 'wings-panel'],
-    text: 'SFTP clients connect to Wings, not the Panel. Wings asks the Panel to check the password or SSH key.',
+    text: 'SFTP 客户端连接到 Wings，而不是 Panel。Wings 会请求 Panel 验证密码或 SSH 密钥。',
   },
   jobs: {
-    label: 'Installs and backups',
+    label: '安装与备份',
     edges: ['panel-wings', 'wings-docker', 'wings-panel'],
-    text: 'The Panel asks Wings to install or back up a server. Wings does the work and reports back to the Panel when it is done.',
+    text: 'Panel 请求 Wings 安装或备份服务器。Wings 完成工作后向 Panel 报告结果。',
   },
 };
 
@@ -93,16 +93,16 @@ export function ArchitectureTour() {
   const activeBoxes = new Set(EDGES.filter((edge) => active.has(edge.id)).flatMap((edge) => [edge.from, edge.to]));
 
   return (
-    <Widget title="How the parts connect">
+    <Widget title="各部分如何连接">
       <Segmented<Task>
-        label="Task"
+        label="任务"
         value={task}
         onChange={setTask}
         options={(Object.keys(TASKS) as Task[]).map((value) => ({ value, label: TASKS[value].label }))}
       />
 
       <div className="mt-5 overflow-x-auto">
-        <svg viewBox="0 0 644 316" role="img" aria-label="Diagram of the Panel, Wings, and the connections between them" className="w-full min-w-[560px]">
+        <svg viewBox="0 0 644 316" role="img" aria-label="Panel、Wings 及其连接关系示意图" className="w-full min-w-[560px]">
           <defs>
             {(['on', 'off'] as const).map((state) => (
               <marker key={state} id={`arch-arrow-${state}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
