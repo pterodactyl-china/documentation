@@ -13,7 +13,9 @@ import { copyFile, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path';
 
 const OUT = 'out';
-const CNAME = 'docs.pterodactyl.top';
+// Kept in step with the custom domain configured for Pages: a CNAME file that
+// names a different one sends every request to a host that may not exist.
+const CNAME = 'pterodactyl.top';
 const MARKER = join(OUT, '.pages-postbuild');
 
 // The stubs this writes are pages, so a second run would take them for real
