@@ -14,6 +14,15 @@
 # misc
 .DS_Store
 *.pem
+
+# Cloudflare Workers
+/.open-next/
+/.wrangler/
+cloudflare-env.d.ts
+.dev.vars*
+
+# local toolchain
+/.node-portable
 /.pnp
 .pnp.js
 npm-debug.log*
