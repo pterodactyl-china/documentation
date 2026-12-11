@@ -1,0 +1,66 @@
+name: Deploy Docs to GitHub Pages
+
+# GitHub Pages serves files only, so this build exports the site instead of
+# packaging a server. The Docker image is still built by docker-release.yml.
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static export
+        run: npm run build
+        env:
+          PAGES_BUILD: '1'
+          NEXT_TELEMETRY_DISABLED: '1'
+
+      # Redirect stubs, Markdown copies, and the RSC payloads that would push
+      # the site past the 1 GB Pages limit.
+      - name: Finish the export
+        run: node scripts/pages-postbuild.mjs
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
