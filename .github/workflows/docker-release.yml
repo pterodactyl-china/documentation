@@ -17,6 +17,9 @@ permissions:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  # Read here, not in the step: secrets are not available in `if`, env is.
+  DEPLOY_DISPATCH_REPO: ${{ secrets.DEPLOY_DISPATCH_REPO }}
+  DEPLOY_DISPATCH_TOKEN: ${{ secrets.DEPLOY_DISPATCH_TOKEN }}
 
 jobs:
   build-and-push:
@@ -64,12 +67,13 @@ jobs:
           cache-to: type=gha,mode=max
 
       # Tells the deployment repo that a new image exists. Where that is and
-      # what it does with the sha live over there.
+      # what it does with the sha live over there. Forks without the two
+      # secrets (the usual case) simply skip it instead of failing the run.
       - name: Notify deployment
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/master' && env.DEPLOY_DISPATCH_REPO != '' && env.DEPLOY_DISPATCH_TOKEN != ''
         run: |
           curl -sf -X POST \
-            -H "Authorization: Bearer ${{ secrets.DEPLOY_DISPATCH_TOKEN }}" \
+            -H "Authorization: Bearer ${DEPLOY_DISPATCH_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ secrets.DEPLOY_DISPATCH_REPO }}/dispatches" \
-            -d "{\"event_type\":\"deploy-image\",\"client_payload\":{\"app\":\"ptero-docs\",\"image\":\"${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}\",\"tag\":\"sha-${GITHUB_SHA}\"}}"
+            "https://api.github.com/repos/${DEPLOY_DISPATCH_REPO}/dispatches" \
+            -d "{\"event_type\":\"deploy-image\",\"client_payload\":{\"app\":\"ptero-docs\",\"image\":\"${REGISTRY}/${IMAGE_NAME}\",\"tag\":\"sha-${GITHUB_SHA}\"}}"
