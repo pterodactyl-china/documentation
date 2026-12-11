@@ -1,21 +1,19 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import type { Document } from 'fumadocs-openapi';
 import { createOpenAPI } from 'fumadocs-openapi/server';
+import v1Spec from '../openapi.json';
+import v2Spec from '../openapi-v2.json';
 
+// The specs are imported rather than read from disk: a Worker has no filesystem,
+// and bundling them keeps one code path for the Node image and Workers alike.
 // 1.x pages are committed MDX; 2.0 pages are generated from the spec at build time.
 export const openapi = createOpenAPI({
-  input: ['./openapi.json'],
+    input: { openapi: v1Spec as unknown as Document },
 });
 
 export const openapiV2 = createOpenAPI({
-  input: ['./openapi-v2.json'],
+    input: { 'openapi-v2': v2Spec as unknown as Document },
 });
 
-const PLUS_SPECS = './content/docs/plus/_spec';
-
-export const openapiPlus = (existsSync(PLUS_SPECS) ? readdirSync(PLUS_SPECS) : [])
-  .filter((file) => file.endsWith('.json'))
-  .map((file) => ({
-    name: file.slice(0, -'.json'.length),
-    title: (JSON.parse(readFileSync(`${PLUS_SPECS}/${file}`, 'utf8')) as { info: { title: string } }).info.title,
-    openapi: createOpenAPI({ input: [`${PLUS_SPECS}/${file}`] }),
-  }));
+// Pterodactyl+ lives in a private repository. Its specs would be read from
+// content/docs/plus/_spec, which this fork does not carry.
+export const openapiPlus: { name: string; title: string; openapi: ReturnType<typeof createOpenAPI> }[] = [];

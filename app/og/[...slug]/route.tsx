@@ -11,22 +11,31 @@ export const revalidate = false;
 export const dynamicParams = false;
 
 // Every image is rendered once, at build time, so these are read from the
-// checkout and never from a running server.
+// checkout and never from a running server. Read on demand: a Worker has no
+// filesystem, and importing this module must not touch one.
 const file = (path: string) => readFile(join(process.cwd(), path));
 
-const assets = Promise.all([
-  file('app/og/fonts/IBMPlexSans-SemiBold.ttf'),
-  file('app/og/fonts/IBMPlexSans-Regular.ttf'),
-  file('app/og/fonts/JetBrainsMono-Regular.ttf'),
-  file('public/pterodactyl-mark.svg'),
-]);
+function readAssets() {
+  return Promise.all([
+    file('app/og/fonts/IBMPlexSans-SemiBold.ttf'),
+    file('app/og/fonts/IBMPlexSans-Regular.ttf'),
+    file('app/og/fonts/JetBrainsMono-Regular.ttf'),
+    file('public/pterodactyl-mark.svg'),
+  ]);
+}
+
+let assets: ReturnType<typeof readAssets> | undefined;
+
+function load() {
+  return (assets ??= readAssets());
+}
 
 export async function GET(_req: Request, { params }: RouteContext<'/og/[...slug]'>) {
   const { slug } = await params;
   const page = source.getPage(slug.slice(0, -1));
   if (!page) notFound();
 
-  const [semibold, regular, mono, mark] = await assets;
+  const [semibold, regular, mono, mark] = await load();
   const path = page.slugs.join('/');
   const title = page.data.title ?? '';
 
