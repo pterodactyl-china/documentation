@@ -15,7 +15,7 @@ description: 将 Pterodactyl 面板更新到较新的 2.x 版本。
 
 ## 更新步骤
 
-### 进入维护模式
+### 进入维护模式 [step]
 
 进入维护模式，以免用户在更新期间看到错误：
 
@@ -24,7 +24,7 @@ cd /var/www/pterodactyl
 php artisan down
 ```
 
-### 下载更新
+### 下载更新 [step]
 
 下载发行版并解压覆盖当前文件。[发行版页面](https://github.com/pterodactyl/panel/releases)列出了所有 2.0 版本；修改链接中的版本即可更新到其他版本。
 
@@ -33,7 +33,7 @@ curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.
 chmod -R 755 storage/* bootstrap/cache
 ```
 
-### 更新依赖
+### 更新依赖 [step]
 
 安装 PHP 依赖：
 
@@ -41,7 +41,7 @@ chmod -R 755 storage/* bootstrap/cache
 COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader
 ```
 
-### 清除缓存文件
+### 清除缓存文件 [step]
 
 清除编译后的视图和缓存的配置：
 
@@ -50,7 +50,7 @@ php artisan view:clear
 php artisan config:clear
 ```
 
-### 更新数据库
+### 更新数据库 [step]
 
 更新数据库和默认 egg：
 
@@ -60,7 +60,7 @@ php artisan migrate --seed --force
 
 seed 程序会用最新版本替换默认 egg。不要编辑默认 egg，而应复制它们，否则你的修改会被覆盖。
 
-### 设置权限
+### 设置权限 [step]
 
 重新把文件的所有权交给 Web 服务器用户：
 
@@ -68,7 +68,7 @@ seed 程序会用最新版本替换默认 egg。不要编辑默认 egg，而应�
 chown -R www-data:www-data /var/www/pterodactyl/*
 ```
 
-### 重启队列工作进程
+### 重启队列工作进程 [step]
 
 重启队列工作进程，使其运行新的代码：
 
@@ -76,7 +76,7 @@ chown -R www-data:www-data /var/www/pterodactyl/*
 php artisan queue:restart
 ```
 
-### 退出维护模式
+### 退出维护模式 [step]
 
 让面板重新上线：
 
@@ -99,3 +99,8 @@ php artisan p:upgrade
 它会下载最新发布的 2.x 发行版。要安装指定的发行版，请传入 `--release=<version>`。开始前它会要求你确认 Web 服务器的用户和组；传入 `--user` 和 `--group` 可跳过这些提问。
 
 `p:upgrade` 只会安装 2.x 发行版。它会在让面板进入维护模式之前检查压缩包内的版本，如果压缩包不是 2.x 发行版就会停止。要从 1.x 迁移，请遵循[从 1.x 升级](../upgrading/upgrading-from-v1.mdx)。
+
+## 后续步骤
+
+- 如果发行说明要求使用更新的 Wings，请在每个节点上[升级 Wings](../wings/upgrading.mdx)。
+- 如果更新后面板显示错误，请参见[故障排查](./troubleshooting.mdx)。

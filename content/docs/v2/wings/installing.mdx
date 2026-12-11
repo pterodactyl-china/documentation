@@ -34,7 +34,7 @@ systemd-detect-virt
 
 如果结果不是 `openvz` 或 `lxc`，Wings 应该可以正常运行。`none` 表示服务器未启用虚拟化。
 
-## 依赖
+## 依赖 [step]
 
 Wings 需要 `curl` 和 Docker。
 
@@ -74,7 +74,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="swapaccount=1"
 
 然后运行 `sudo update-grub` 和 `sudo reboot`。某些发行版会忽略 `GRUB_CMDLINE_LINUX_DEFAULT`。如果更改没有生效，请改为把该选项添加到 `GRUB_CMDLINE_LINUX`。
 
-## 安装 Wings
+## 安装 Wings [step]
 
 创建配置目录，然后下载适用于你的 CPU 的 Wings 二进制文件：
 
@@ -88,7 +88,7 @@ sudo chmod u+x /usr/local/bin/wings
 中国大陆的服务器访问 GitHub 时，这条命令经常中断。可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。
 </Callout>
 
-## 配置 Wings [#configuring-wings]
+## 配置 Wings [#configuring-wings] [step]
 
 在面板中创建一个节点，然后将其配置提供给 Wings。
 
@@ -116,7 +116,7 @@ cd /etc/pterodactyl && sudo wings configure --panel-url https://panel.example.co
 如果你的面板使用 HTTPS，Wings 也需要为其自身域名准备证书。
 </Callout>
 
-## 启动 Wings
+## 启动 Wings [step]
 
 以调试模式启动 Wings，检查它是否正常工作：
 
@@ -158,7 +158,7 @@ WantedBy=multi-user.target
 sudo systemctl enable --now wings
 ```
 
-## 添加分配
+## 添加分配 [step]
 
 分配是一个你可以指派给服务器的 IP 地址和端口。每个服务器至少需要一个。要添加它们，请在 **管理 → 节点** 中打开该节点并选择 **分配** 选项卡。
 
@@ -169,3 +169,11 @@ hostname -I | awk '{print $1}'
 ```
 
 不要使用 `127.0.0.1` 作为玩家连接的分配。它只用于节点上其他服务器所连接的服务器，例如 [Minecraft 代理网络](../guides/games/minecraft.mdx)的后端服务器。
+
+## 后续步骤
+
+节点已可运行游戏服务器。创建服务器时，为它指派上述分配之一。
+
+- 如果面板无法连接节点，请参见[无法连接到服务器](../panel/troubleshooting.mdx#cannot-connect-to-a-server)。
+- 要更改 Wings 的运行方式，请参见 [Wings 配置](./configuration.mdx)。
+- 要添加更多节点，请在每个节点上重复本指南。

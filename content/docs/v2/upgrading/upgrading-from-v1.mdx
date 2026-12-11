@@ -27,7 +27,7 @@ AI 助手是你可以选择使用的工具，风险自负。如果你使用它�
 
 ## 升级之前
 
-### 更新到最新的 1.x 发行版 [#update-to-the-latest-1x-release]
+### 更新到最新的 1.x 发行版 [#update-to-the-latest-1x-release] [step]
 
 你需要面板 1.12.0 或更高版本。我们建议先使用 [1.x 更新指南](/v1/panel/updating)更新到最新的 1.x 发行版。
 
@@ -35,7 +35,7 @@ AI 助手是你可以选择使用的工具，风险自负。如果你使用它�
 
 <StepDone step="latest-1x" />
 
-### 安装 PHP intl 扩展 [#install-the-intl-php-extension]
+### 安装 PHP intl 扩展 [#install-the-intl-php-extension] [step]
 
 Pterodactyl 2.0 需要 PHP 8.3 或更高版本以及 `intl` 扩展。1.x 安装指南不会安装 `intl`，因此请添加它：
 
@@ -47,7 +47,7 @@ apt install php8.3-intl
 
 <StepDone step="intl" />
 
-### 更新你的计费模块 [#update-your-billing-module]
+### 更新你的计费模块 [#update-your-billing-module] [step]
 
 Pterodactyl 2.0 移除了 Application API 的 nest 端点，因此任何请求 `/api/application/nests/...` 的计费模块在升级后都会停止工作。
 
@@ -63,7 +63,7 @@ Pterodactyl 2.0 移除了 Application API 的 nest 端点，因此任何请求 `
 
 这些命令使用 1.x 安装指南中的 `www-data` 用户和 `pteroq` 服务，以及上方 **你的安装配置** 中的安装目录和 PHP 版本。请根据你的系统更改其他任何不同的内容。
 
-### 进入维护模式 [#enter-maintenance-mode]
+### 进入维护模式 [#enter-maintenance-mode] [step]
 
 让面板进入维护模式并停止队列工作进程：
 
@@ -75,7 +75,7 @@ systemctl stop pteroq
 
 <StepDone step="maintenance" />
 
-### 备份面板 [#back-up-your-panel]
+### 备份面板 [#back-up-your-panel] [step]
 
 备份数据库、你的 `.env` 文件以及面板目录：
 
@@ -89,7 +89,7 @@ tar -czf /root/panel-1.x-files.tar.gz -C /var/www/pterodactyl .
 
 <StepDone step="backup" />
 
-### 下载 2.0 [#download-20]
+### 下载 2.0 [#download-20] [step]
 
 下载 2.0.0 并将其解压到新目录中：
 
@@ -109,7 +109,7 @@ cp /var/www/pterodactyl/.env /var/www/pterodactyl-2.0/.env
 
 <StepDone step="download" />
 
-### 安装依赖 [#install-dependencies]
+### 安装依赖 [#install-dependencies] [step]
 
 使用 Composer 安装 PHP 依赖：
 
@@ -125,7 +125,7 @@ composer check-platform-reqs --no-dev
 
 <StepDone step="dependencies" />
 
-### 迁移数据库 [#migrate-the-database]
+### 迁移数据库 [#migrate-the-database] [step]
 
 让新目录也进入维护模式，然后运行数据库迁移：
 
@@ -144,7 +144,7 @@ php artisan db:seed --force
 
 <StepDone step="migrate" />
 
-### 切换到 2.0 [#switch-to-20]
+### 切换到 2.0 [#switch-to-20] [step]
 
 把新目录的所有权交给 Web 服务器用户，然后交换两个目录：
 
@@ -228,7 +228,7 @@ systemctl start pteroq
 
 <StepDone step="switch" />
 
-### 退出维护模式 [#exit-maintenance-mode]
+### 退出维护模式 [#exit-maintenance-mode] [step]
 
 准备好后，让面板重新上线：
 
@@ -252,7 +252,7 @@ php artisan up
 
 ## 升级之后
 
-### 检查 Egg 标签 [#review-egg-tags]
+### 检查 Egg 标签 [#review-egg-tags] [step]
 
 Pterodactyl 2.0 用标签取代了 nest。升级会按以下方式转换你的 nest：
 
@@ -266,7 +266,7 @@ Pterodactyl 2.0 用标签取代了 nest。升级会按以下方式转换你的 n
 
 <StepDone step="egg-tags" />
 
-### 保留你的 1.x 文件 [#keep-your-1x-files]
+### 保留你的 1.x 文件 [#keep-your-1x-files] [step]
 
 在确认升级成功之前，请保留 `/var/www/pterodactyl-1.x` 和你的备份。回退到 1.x 需要它们。
 
@@ -331,3 +331,9 @@ php artisan up
 - 从原生安装迁移到 [Docker 镜像](../panel/docker.mdx)。
 - HTTPS、多节点、服务器迁移和 S3 备份。
 - 扩展。
+
+## 后续步骤
+
+- 准备好后升级 Wings。Wings 1.13.2 和 1.13.3 可与 2.0 配合使用，参见[升级 Wings](../wings/upgrading.mdx)。
+- 通过[扩展](../extensions/index.mdx)为面板添加功能。
+- 如果升级后出现问题，请参见[故障排查](../panel/troubleshooting.mdx)，或[回滚](#rolling-back)到 1.x。
