@@ -1,7 +1,7 @@
 import { searchMeta } from '@/lib/search';
 
-// Written once at build time, then served as a plain file: the GitHub Pages
-// build has no server to answer for it.
+// The page titles, headings and prebuilt suggestions the browser search needs
+// beside the index. Written at build time and served as a plain file.
 export const dynamic = 'force-static';
 
 export function GET() {

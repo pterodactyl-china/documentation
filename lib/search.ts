@@ -3,20 +3,18 @@ import { createFromSource } from 'fumadocs-core/search/server';
 import { source, type SourcePage } from '@/lib/source';
 import {
     SUGGESTED,
-    createSearch,
     type Operation,
     type PageMeta,
     type SearchCard,
-    type SearchData,
     type Version,
 } from '@/lib/search-core';
 
 export type { SearchCard, SearchResults, SearchRow } from '@/lib/search-core';
 
-function createServer(threshold: number) {
+function createServer() {
     return createFromSource(source, {
         language: 'english',
-        search: { threshold, groupBy: { properties: ['page_id'], maxResult: 8 } },
+        search: { threshold: 0, groupBy: { properties: ['page_id'], maxResult: 8 } },
         buildIndex(page) {
             return {
                 id: page.url,
@@ -42,10 +40,21 @@ async function operationOf(page: SourcePage): Promise<Operation | undefined> {
     return path ? { method, path } : undefined;
 }
 
-async function build(): Promise<ReturnType<typeof createSearch>> {
-    // Every word has to match; when nothing does, any word may.
-    const strict = createServer(0);
-    const loose = createServer(1);
+/** Everything a search needs, in the shape the browser build also receives. */
+export interface SearchMeta {
+    pages: PageMeta[];
+    operations: ({ url: string } & Operation)[];
+    versions: Version[];
+    suggested: Record<string, SearchCard[]>;
+}
+
+interface Built {
+    index: ReturnType<typeof createServer>;
+    meta: SearchMeta;
+}
+
+async function build(): Promise<Built> {
+    const index = createServer();
 
     const pages = new Map<string, PageMeta>(
         source.getPages().map((page) => [
@@ -86,33 +95,33 @@ async function build(): Promise<ReturnType<typeof createSearch>> {
         });
     }
 
-    const data: SearchData = { strict: strict.search, loose: loose.search, pages, operations, versions, suggested };
-
-    return createSearch(data);
+    return {
+        index,
+        meta: {
+            pages: Array.from(pages.values()),
+            operations: Array.from(operations, ([url, operation]) => ({ url, ...operation })),
+            versions,
+            suggested,
+        },
+    };
 }
 
-// Nothing is built while the app boots: two indexes over 400+ pages, plus every
-// page's processed MDX, is more work than a Worker may do at startup. The first
-// search pays for it, and the isolate keeps it until it is recycled.
-let engine: Promise<ReturnType<typeof createSearch>> | null = null;
+// Nothing here runs while the app boots: one index over 400+ pages, plus every
+// page's processed MDX, is more work than a server should do at startup. The
+// routes below are written once at build time, and every query then runs in the
+// browser against the file they produced.
+let built: Promise<Built> | null = null;
 
-function createSearchOnce() {
-    if (engine === null) {
-        const built = build();
-
-        engine = built;
-        built.catch(() => {
-            engine = null;
-        });
-    }
-
-    return engine;
+function once() {
+    return (built ??= build());
 }
 
-export async function search(query: string, tag?: string) {
-    return (await createSearchOnce()).search(query, tag);
+/** The page titles, headings and prebuilt suggestions the browser searches against. */
+export async function searchMeta() {
+    return (await once()).meta;
 }
 
-export async function suggested(tag = 'v2') {
-    return (await createSearchOnce()).suggested(tag);
+/** The index itself, as the search client downloads it. */
+export async function searchIndex() {
+    return (await once()).index.staticGET();
 }

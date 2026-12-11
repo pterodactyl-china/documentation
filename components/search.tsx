@@ -11,7 +11,7 @@ import { ArrowDown, ArrowUp, Braces, CornerDownLeft, FileText, Hash } from 'luci
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { type KeyboardEvent, type MouseEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { SearchCard, SearchResults } from '@/lib/search';
+import type { SearchCard, SearchResults } from '@/lib/search-core';
 
 const VERSIONS: Record<string, string> = {
   v2: 'Pterodactyl 2.0',
@@ -39,6 +39,15 @@ interface Loaded {
   results?: SearchResults;
 }
 
+// Queries run in the browser against the indexes written at build time. A
+// Worker may not spend its request CPU on building them, and this way static
+// and server deployments answer the same.
+async function request(query: string, tag?: string): Promise<SearchResults> {
+  const { search } = await import('@/lib/search-client');
+
+  return await search(query, tag);
+}
+
 function useResults(query: string, tag: string | undefined, enabled: boolean) {
   const key = `${tag}:${query}`;
   const [loaded, setLoaded] = useState<Loaded | null>(null);
@@ -46,26 +55,22 @@ function useResults(query: string, tag: string | undefined, enabled: boolean) {
   useEffect(() => {
     if (!enabled) return;
 
-    const controller = new AbortController();
+    let current = true;
     const timer = window.setTimeout(
       async () => {
-        const params = new URLSearchParams({ query });
-        if (tag) params.set('tag', tag);
-
         try {
-          const response = await fetch(`/api/search?${params}`, { signal: controller.signal });
-
-          setLoaded({ key, query, results: response.ok ? ((await response.json()) as SearchResults) : undefined });
+          const results = await request(query, tag);
+          if (current) setLoaded({ key, query, results });
         } catch {
-          if (!controller.signal.aborted) setLoaded({ key, query });
+          if (current) setLoaded({ key, query });
         }
       },
       query ? 120 : 0,
     );
 
     return () => {
+      current = false;
       window.clearTimeout(timer);
-      controller.abort();
     };
   }, [enabled, key, query, tag]);
 
