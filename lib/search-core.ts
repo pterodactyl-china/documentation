@@ -87,12 +87,17 @@ export const SUGGESTED: Record<string, string[]> = {
     ],
 };
 
+// The words in a piece of text, lowercased. Chinese writes without spaces, so
+// the split goes through Intl's word breaker, the same one the index is built
+// with; the character class is only there for runtimes that lack it.
+const segmenter = typeof Intl === 'object' && typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(undefined, { granularity: 'word' }) : null;
+
 export function wordsOf(text: string): string[] {
-    return text
-        .replace(/<\/?mark>/g, '')
-        .toLowerCase()
-        .split(/[^a-z0-9]+/)
-        .filter(Boolean);
+    const plain = text.replace(/<\/?mark>/g, '').toLowerCase();
+
+    if (!segmenter) return plain.split(/[^a-z0-9]+/).filter(Boolean);
+
+    return Array.from(segmenter.segment(plain), (part) => (part.isWordLike ? [part.segment] : [])).flat();
 }
 
 // Plurals and "-ing" forms are the same word.
@@ -108,9 +113,10 @@ function strength(content: string, terms: string[]): number {
     return terms.filter((term) => words.some((word) => sameWord(term, word))).length;
 }
 
-// Short words and ones with digits have too many near neighbors to guess at.
+// Short words and ones with digits have too many near neighbors to guess at,
+// and an unseen Chinese word is far more likely to be a real one than a typo.
 function correctable(word: string): boolean {
-    return word.length > 3 && !/\d/.test(word);
+    return /^[a-z]{4,}$/.test(word);
 }
 
 // Edits between two words, counting two swapped letters as one.

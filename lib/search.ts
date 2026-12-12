@@ -13,7 +13,10 @@ export type { SearchCard, SearchResults, SearchRow } from '@/lib/search-core';
 
 function createServer() {
     return createFromSource(source, {
-        language: 'english',
+        // Chinese has no spaces, so the English splitter throws every query away
+        // as punctuation. "multilingual" segments through Intl's word breaker,
+        // which is also what the browser picks up from the exported file.
+        language: 'multilingual',
         search: { threshold: 0, groupBy: { properties: ['page_id'], maxResult: 8 } },
         buildIndex(page) {
             return {
