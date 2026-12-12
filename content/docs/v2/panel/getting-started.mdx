@@ -184,14 +184,12 @@ php artisan key:generate --force
 <Callout type="error" title="备份你的应用密钥">
 `.env` 中的 `APP_KEY` 用于加密敏感数据，例如 API 密钥、节点令牌和两步验证密钥。**如果你丢失了它，即使有数据库备份也无法恢复这些数据。**
 
-请在服务器之外保存一份副本，例如保存在密码管理器中。
-</Callout>
-
-要打印它，请运行：
+请在服务器之外保存一份副本，例如保存在密码管理器中。要打印它，请运行：
 
 ```bash
 grep APP_KEY /var/www/pterodactyl/.env
 ```
+</Callout>
 
 ### 配置环境
 
