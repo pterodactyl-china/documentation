@@ -126,8 +126,8 @@ export default function HomePage() {
               </p>
               <p className="mt-3 max-w-measure-sm text-note text-fg-subtle">
                 Pterodactyl-China 是面向中文用户的非官方文档站点，官方项目与文档见{' '}
-                <a href="https://pterodactyl.top" className="underline underline-offset-4 hover:text-white">
-                  pterodactyl.top
+                <a href="https://pterodactyl.io" className="underline underline-offset-4 hover:text-white">
+                  pterodactyl.io
                 </a>
                 。
               </p>
