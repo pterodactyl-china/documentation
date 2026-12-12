@@ -87,7 +87,7 @@ export const PROBLEMS: Problem[] = [
       '如果面板保存了节点设置却无法连接 Wings，面板会保留修改，而 Wings 仍使用旧文件。等 Wings 可访问后，从节点的“配置”标签页重新复制配置。',
     ],
     commands: ['systemctl status wings', 'curl -v https://node.example.com:8080', 'journalctl -u wings -n 50 --no-pager'],
-    link: { href: '/v2/panel/troubleshooting#cannot-connect-to-a-server', label: '无法连接到服务器' },
+    link: { href: '/v2/panel/troubleshooting#无法连接到服务器', label: '无法连接到服务器' },
   },
   {
     id: 'wings-certificate',
@@ -136,7 +136,7 @@ export const PROBLEMS: Problem[] = [
       '如果是游戏服务器，请为它分配其他端口（allocation）。',
     ],
     commands: ['ss -tulpn | grep :8080'],
-    link: { href: '/v2/wings/configuration#api-and-ssl', label: 'Wings 配置：API 与 SSL' },
+    link: { href: '/v2/wings/configuration#api-与-ssl', label: 'Wings 配置：API 与 SSL' },
   },
   {
     id: 'docker-not-running',
@@ -155,7 +155,7 @@ export const PROBLEMS: Problem[] = [
       '确认 Docker 能正常响应后，再启动 Wings。',
     ],
     commands: ['systemctl enable --now docker', 'docker info', 'systemctl restart wings'],
-    link: { href: '/v2/wings/installing#installing-docker', label: '安装 Docker' },
+    link: { href: '/v2/wings/installing#安装-docker', label: '安装 Docker' },
   },
   {
     id: 'node-token-mismatch',
@@ -176,7 +176,7 @@ export const PROBLEMS: Problem[] = [
       '在节点上使用 `--override` 运行它，覆盖旧文件，然后重启 Wings。',
     ],
     commands: ['cd /etc/pterodactyl && sudo wings configure --panel-url {panel} --token <token> --node <id> --override', 'systemctl restart wings'],
-    link: { href: '/v2/wings/installing#using-the-auto-deploy-command', label: '使用自动部署命令' },
+    link: { href: '/v2/wings/installing#使用自动部署命令', label: '使用自动部署命令' },
   },
   {
     id: 'wings-cannot-reach-panel',
@@ -241,7 +241,7 @@ export const PROBLEMS: Problem[] = [
       '打开浏览器的开发者控制台。通常第一条红色错误就指明了原因。',
     ],
     commands: ['curl -v https://node.example.com:8080'],
-    link: { href: '/v2/panel/troubleshooting#the-console-does-not-connect', label: '控制台无法连接' },
+    link: { href: '/v2/panel/troubleshooting#控制台无法连接', label: '控制台无法连接' },
   },
   {
     id: 'sftp-login',
@@ -264,7 +264,7 @@ export const PROBLEMS: Problem[] = [
       '如果你是子用户，请让服务器所有者为你授予 SFTP 权限。',
     ],
     commands: ['sftp -P 2022 admin.1a2b3c4d@node.example.com'],
-    link: { href: '/v2/panel/troubleshooting#sftp-login-fails', label: 'SFTP 登录失败' },
+    link: { href: '/v2/panel/troubleshooting#sftp-登录失败', label: 'SFTP 登录失败' },
   },
   {
     id: 'csrf-page-expired',
@@ -286,7 +286,7 @@ export const PROBLEMS: Problem[] = [
       '清除配置缓存，然后在新的隐私窗口中重新登录。',
     ],
     commands: ['grep -E "APP_URL|SESSION_SECURE_COOKIE|TRUSTED_PROXIES" {path}/.env', 'php {path}/artisan config:clear'],
-    link: { href: '/v2/panel/troubleshooting#sign-in-fails-with-a-csrf-or-419-error', label: '登录失败并出现 CSRF 或 419 错误' },
+    link: { href: '/v2/panel/troubleshooting#登录失败出现-csrf-或-419-错误', label: '登录失败并出现 CSRF 或 419 错误' },
   },
   {
     id: 'bad-gateway',
@@ -325,7 +325,7 @@ export const PROBLEMS: Problem[] = [
       '如果是已有面板，请不要生成新密钥。请从备份中恢复原来的 `APP_KEY`，否则已加密的数据将无法读取。',
     ],
     commands: ['php {path}/artisan key:generate --force'],
-    link: { href: '/v2/panel/getting-started#installing-php-dependencies', label: '安装 PHP 依赖' },
+    link: { href: '/v2/panel/getting-started#安装-php-依赖', label: '安装 PHP 依赖' },
   },
   {
     id: 'invalid-mac',
@@ -343,7 +343,7 @@ export const PROBLEMS: Problem[] = [
       '如果原密钥已丢失，加密数据将无法恢复。',
     ],
     commands: ['php {path}/artisan config:clear'],
-    link: { href: '/v2/panel/troubleshooting#invalid-mac-exception', label: 'Invalid MAC 异常' },
+    link: { href: '/v2/panel/troubleshooting#invalid-mac-异常', label: 'Invalid MAC 异常' },
   },
   {
     id: 'storage-permissions',
@@ -362,7 +362,7 @@ export const PROBLEMS: Problem[] = [
       '重新把面板文件的所有权交给 Web 服务器用户。',
     ],
     commands: ['chown -R www-data:www-data {path}/*'],
-    link: { href: '/v2/panel/getting-started#setting-permissions', label: '设置权限' },
+    link: { href: '/v2/panel/getting-started#设置权限', label: '设置权限' },
   },
   {
     id: 'database-connection',
@@ -399,7 +399,7 @@ export const PROBLEMS: Problem[] = [
       '之后重启队列工作进程。',
     ],
     commands: ['systemctl enable --now redis-server', 'systemctl restart pteroq'],
-    link: { href: '/v2/panel/getting-started#queue-worker', label: '队列工作进程' },
+    link: { href: '/v2/panel/getting-started#队列工作进程', label: '队列工作进程' },
   },
   {
     id: 'queue-and-schedules',
@@ -420,7 +420,7 @@ export const PROBLEMS: Problem[] = [
       '每次更新面板后，重启队列工作进程，以便加载新代码。',
     ],
     commands: ['systemctl status pteroq', 'journalctl -u pteroq -n 50 --no-pager', 'crontab -l'],
-    link: { href: '/v2/panel/troubleshooting#schedules-do-not-run', label: '计划任务不运行' },
+    link: { href: '/v2/panel/troubleshooting#计划任务未运行', label: '计划任务不运行' },
   },
   {
     id: 'frontend-not-built',
@@ -475,7 +475,7 @@ export const PROBLEMS: Problem[] = [
       '查看崩溃信息上方的控制台输出。服务器通常会在这里说明停止原因。',
       '如果内存不足，请提高服务器的内存限制，或降低游戏的设定值。',
     ],
-    link: { href: '/v2/wings/configuration#crash-detection', label: 'Wings 配置：崩溃检测' },
+    link: { href: '/v2/wings/configuration#崩溃检测', label: 'Wings 配置：崩溃检测' },
   },
 ];
 
@@ -486,10 +486,34 @@ export interface Match {
   hits: string[];
 }
 
+/** Bigrams of every Chinese run, so a Chinese question can find Chinese copy. */
+function cjkTerms(text: string): string[] {
+  const terms = new Set<string>();
+
+  for (const run of text.match(/[\u4e00-\u9fff]+/g) ?? []) {
+    if (run.length === 1) {
+      terms.add(run);
+      continue;
+    }
+
+    for (let i = 0; i < run.length - 1; i++) terms.add(run.slice(i, i + 2));
+  }
+
+  return [...terms];
+}
+
+/** What a Chinese question is read against: the entry's own copy. */
+function readable(problem: Problem): string {
+  return [problem.title, problem.where, problem.why, ...problem.fix].join(' ').toLowerCase();
+}
+
 /** Score every problem against the input, best first. */
 export function matchProblems(input: string): Match[] {
   const text = input.trim();
   if (text.length < 2) return [];
+
+  const chinese = /[\u4e00-\u9fff]/.test(text);
+  const terms = chinese ? cjkTerms(text) : [];
 
   const matches: Match[] = [];
   for (const problem of PROBLEMS) {
@@ -503,6 +527,18 @@ export function matchProblems(input: string): Match[] {
       score += signal.weight;
       const hit = found[0].trim();
       if (hit && !hits.some((h) => h.toLowerCase() === hit.toLowerCase())) hits.push(hit.length > 60 ? `${hit.slice(0, 57)}...` : hit);
+    }
+
+    // Chinese has no error string to match: score it against the entry's own
+    // copy instead, and let two matched phrases count as a hit.
+    if (score < 2 && chinese) {
+      const body = readable(problem);
+      const found = terms.filter((term) => body.includes(term));
+
+      if (found.length >= 2) {
+        score += found.length;
+        hits.push(found.slice(0, 4).join('、'));
+      }
     }
 
     if (score >= 2) matches.push({ problem, score, hits });
