@@ -66,8 +66,8 @@ export const EXAMPLES: Example[] = [
 export const PROBLEMS: Problem[] = [
   {
     id: 'panel-cannot-reach-wings',
-    title: 'Panel 无法连接 Wings',
-    where: 'Panel',
+    title: '面板无法连接 Wings',
+    where: '面板',
     signals: [
       { pattern: /Could not establish a connection to the machine running this server/i, weight: 3 },
       { pattern: /error encountered while attempting to automatically update the configuration file on the Daemon/i, weight: 3 },
@@ -182,7 +182,7 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'wings-cannot-reach-panel',
-    title: 'Wings 无法连接 Panel',
+    title: 'Wings 无法连接面板',
     where: 'Wings',
     unless: /\(HTTP\/40[13]\)|not authorized to access/i,
     signals: [
@@ -271,7 +271,7 @@ export const PROBLEMS: Problem[] = [
   {
     id: 'csrf-page-expired',
     title: '登录失败并出现 CSRF 或 419 错误',
-    where: 'Panel',
+    where: '面板',
     signals: [
       { pattern: /CSRF token mismatch/i, weight: 3 },
       { pattern: /TokenMismatchException/, weight: 3 },
@@ -314,8 +314,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'app-key-missing',
-    title: 'Panel 没有应用密钥',
-    where: 'Panel',
+    title: '面板没有应用密钥',
+    where: '面板',
     signals: [
       { pattern: /No application encryption key has been specified/i, weight: 3 },
       { pattern: /MissingAppKeyException/, weight: 3 },
@@ -331,8 +331,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'invalid-mac',
-    title: 'Panel 的加密密钥已更改',
-    where: 'Panel',
+    title: '面板的加密密钥已更改',
+    where: '面板',
     signals: [
       { pattern: /The MAC is invalid/i, weight: 3 },
       { pattern: /DecryptException/, weight: 3 },
@@ -349,8 +349,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'storage-permissions',
-    title: 'Panel 无法写入其存储目录',
-    where: 'Panel',
+    title: '面板无法写入其存储目录',
+    where: '面板',
     signals: [
       { pattern: /could not be opened in append mode/i, weight: 3 },
       { pattern: /Failed to open stream: Permission denied/i, weight: 3 },
@@ -369,7 +369,7 @@ export const PROBLEMS: Problem[] = [
   {
     id: 'database-connection',
     title: '面板无法连接数据库',
-    where: 'Panel',
+    where: '面板',
     signals: [
       { pattern: /SQLSTATE\[HY000\] \[2002\]/, weight: 3 },
       { pattern: /SQLSTATE\[HY000\] \[1045\]/, weight: 3 },
@@ -387,8 +387,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'redis-connection',
-    title: 'Panel 无法连接 Redis',
-    where: 'Panel',
+    title: '面板无法连接 Redis',
+    where: '面板',
     signals: [
       { pattern: /\[tcp:\/\/[^\]\s]+:6379\]/, weight: 3 },
       { pattern: /Predis\\Connection/, weight: 3 },
@@ -406,7 +406,7 @@ export const PROBLEMS: Problem[] = [
   {
     id: 'queue-and-schedules',
     title: '后台任务不运行',
-    where: 'Panel',
+    where: '面板',
     signals: [
       { pattern: /pteroq/i, weight: 3 },
       { pattern: /exception was encountered while executing a scheduled task/i, weight: 3 },
@@ -427,8 +427,8 @@ export const PROBLEMS: Problem[] = [
   },
   {
     id: 'frontend-not-built',
-    title: 'Panel 的前端尚未构建',
-    where: 'Panel',
+    title: '面板的前端尚未构建',
+    where: '面板',
     signals: [
       { pattern: /Vite manifest has not been generated/i, weight: 3 },
       { pattern: /ManifestDoesNotExistException/, weight: 3 },
@@ -489,6 +489,17 @@ export interface Match {
   hits: string[];
 }
 
+/** The way people actually say it, mapped to the way the entries are written. */
+const PHRASES: [RegExp, string][] = [
+  [/连不上|连不了|连接不了|连接不上|接不上/g, '无法连接'],
+  [/起不来|起不了|启动不了|启动不起来|跑不起来/g, '无法启动'],
+  [/打不开|进不去|访问不了|访问不到/g, '无法访问'],
+  [/登不上|登不进去|登录不了|登不了/g, '无法登录'],
+  [/用不了|不能用|不可用/g, '无法使用'],
+  [/写不进去|写入不了/g, '无法写入'],
+  [/报错|出错|异常/g, '错误'],
+];
+
 /** Bigrams of every Chinese run, so a Chinese question can find Chinese copy. */
 function cjkTerms(text: string): string[] {
   const terms = new Set<string>();
@@ -505,9 +516,21 @@ function cjkTerms(text: string): string[] {
   return [...terms];
 }
 
-/** What a Chinese question is read against: the entry's own copy. */
+/** A question written the way a reader would ask it, not the way the page states it. */
+function normalized(text: string): string {
+  return PHRASES.reduce((value, [pattern, replacement]) => value.replace(pattern, replacement), text);
+}
+
+/**
+ * What a Chinese question is read against: the entry's own copy, with the
+ * product written both ways, so 面板 and Panel find the same entry.
+ */
 function readable(problem: Problem): string {
-  return [problem.title, problem.where, problem.why, ...problem.fix].join(' ').toLowerCase();
+  return [problem.title, problem.where, problem.why, ...problem.fix]
+    .join(' ')
+    .toLowerCase()
+    .replace(/panel/g, 'panel 面板')
+    .replace(/wings/g, 'wings 守护进程 节点');
 }
 
 /** Score every problem against the input, best first. */
@@ -516,7 +539,9 @@ export function matchProblems(input: string): Match[] {
   if (text.length < 2) return [];
 
   const chinese = /[\u4e00-\u9fff]/.test(text);
-  const terms = chinese ? cjkTerms(text) : [];
+  const query = chinese ? normalized(text) : text;
+  const terms = chinese ? cjkTerms(query) : [];
+  const latin = [...new Set(text.toLowerCase().match(/[a-z][a-z0-9_.-]{2,}/g) ?? [])];
 
   const matches: Match[] = [];
   for (const problem of PROBLEMS) {
@@ -533,14 +558,19 @@ export function matchProblems(input: string): Match[] {
     }
 
     // Chinese has no error string to match: score it against the entry's own
-    // copy instead, and let two matched phrases count as a hit.
+    // copy instead, and let two matched phrases count as a hit. A product named
+    // in the question (wings, docker, redis) has to be in the entry too, or
+    // "面板无法连接" would pick up every problem that starts the same way.
     if (score < 2 && chinese) {
       const body = readable(problem);
       const found = terms.filter((term) => body.includes(term));
+      const named = latin.every((word) => body.includes(word));
 
-      if (found.length >= 2) {
-        score += found.length;
-        hits.push(found.slice(0, 4).join('、'));
+      if (named && found.length >= 2) {
+        score += found.length + latin.length * 2;
+        // The hit is the question itself: a list of two-character fragments
+        // reads like a bug, not like an explanation.
+        hits.push(text.length > 60 ? `${text.slice(0, 57)}...` : text);
       }
     }
 
