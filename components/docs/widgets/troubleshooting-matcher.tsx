@@ -137,7 +137,7 @@ export function TroubleshootingMatcher() {
         rows={4}
         spellCheck={false}
         autoComplete="off"
-        placeholder="Could not establish a connection to the machine running this server..."
+        placeholder="粘贴面板或 Wings 的报错，英文原文也行"
         className="block w-full resize-y rounded-lg border border-hairline bg-black/40 px-3 py-2.5 font-mono text-mono-lg leading-relaxed text-fg-strong placeholder:text-fg-ghost focus:border-accent focus:outline-none"
       />
 
