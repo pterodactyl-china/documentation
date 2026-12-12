@@ -145,6 +145,8 @@ export const PROBLEMS: Problem[] = [
     signals: [
       { pattern: /Cannot connect to the Docker daemon/i, weight: 3 },
       { pattern: /Is the docker daemon running/i, weight: 3 },
+      { pattern: /docker: (command )?not found/i, weight: 3 },
+      { pattern: /command not found: docker/i, weight: 3 },
       { pattern: /failed to configure docker environment/i, weight: 2 },
       { pattern: /docker\.sock/i, weight: 2 },
       { pattern: /\bdocker\b/i, weight: 1 },
@@ -407,6 +409,7 @@ export const PROBLEMS: Problem[] = [
     where: 'Panel',
     signals: [
       { pattern: /pteroq/i, weight: 3 },
+      { pattern: /exception was encountered while executing a scheduled task/i, weight: 3 },
       { pattern: /queue:work/i, weight: 2 },
       { pattern: /schedules?\b.*\b(not|never|n't)\b.*\b(run|running|work|fire)/i, weight: 2 },
       { pattern: /e-?mails?\b.*\b(not|never|n't)\b.*\b(sen[dt]|arriv)/i, weight: 2 },
