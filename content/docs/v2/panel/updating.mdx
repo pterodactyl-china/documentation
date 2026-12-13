@@ -33,6 +33,14 @@ curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.
 chmod -R 755 storage/* bootstrap/cache
 ```
 
+国内网络换国内源即可，命令其余部分不变：
+
+<DownloadCommand
+  path="pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz"
+  command={`curl -L {url} | tar -xzv
+chmod -R 755 storage/* bootstrap/cache`}
+/>
+
 ### 更新依赖 [step]
 
 安装 PHP 依赖：

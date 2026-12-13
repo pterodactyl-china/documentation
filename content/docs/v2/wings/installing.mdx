@@ -48,6 +48,16 @@ curl -sSL https://get.docker.com/ | CHANNEL=stable bash
 
 要手动安装，请遵循 [Docker 官方文档](https://docs.docker.com/engine/install/)。在中国大陆，安装脚本和 Docker Hub 都可能较慢，可以按官方文档添加 Docker 的 apt 软件源，或使用云厂商提供的 Docker CE 镜像源。
 
+<Callout title="镜像拉不动">
+服务器的容器镜像来自 `ghcr.io/pterodactyl/yolks`。国内节点拉不动时，可以把 `ghcr.io` 换成 `ghcr.nju.edu.cn`（南京大学的 GitHub 容器镜像）：
+
+```bash
+docker pull ghcr.nju.edu.cn/pterodactyl/yolks:java_21
+```
+
+要让面板里的所有 egg 都走镜像，在节点的 `/etc/docker/daemon.json` 里加一条 `registry-mirrors`，然后重启 Docker。注意 `registry-mirrors` 只对 Docker Hub 生效，`ghcr.io` 的镜像仍需在 egg 的镜像地址里换前缀。
+</Callout>
+
 <Callout type="warn" title="检查你的内核">
 某些主机使用修改过的内核，缺少 Docker 的重要功能。如果 `uname -r` 以 `-xxxx-grs-ipv6-64` 或 `-xxxx-mod-std-ipv6-64` 结尾，请让主机切换到发行版的标准内核。
 </Callout>
@@ -84,8 +94,11 @@ curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/l
 sudo chmod u+x /usr/local/bin/wings
 ```
 
-<Callout title="在国内下载">
-中国大陆的服务器访问 GitHub 时，这条命令经常中断。可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。
+<Callout title="国内下载">
+在中国大陆的节点上，这条命令经常中断。两条路：
+
+- 换国内源：把地址前缀从 `https://github.com` 换成 `https://ghfast.top/https://github.com`，其余不变——这是第三方反代，逐个文件转发，失效时就换回 GitHub。
+- 或者在其他网络下载对应架构的 `wings_linux_amd64` / `wings_linux_arm64`，上传到节点的 `/usr/local/bin/wings`，再执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。
 </Callout>
 
 ## 配置 Wings [#configuring-wings] [step]
