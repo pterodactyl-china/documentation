@@ -4,26 +4,26 @@ description: 了解如何为你的 Pterodactyl Panel 创建自定义 egg
 ---
 
 <Callout type="warn">
-不要修改面板提供的默认 Nest 或预设。每次 Pterodactyl 更新都可能更改这些默认值并覆盖你的修改。
+不要修改面板提供的默认预设组或预设。每次 Pterodactyl 更新都可能更改这些默认值并覆盖你的修改。
 </Callout>
 
 在创建自定义预设之前，了解 Pterodactyl 的结构很重要：
 
-**Nest** 是 egg 的集合（类似于相关服务器类型的分类），而 **预设** 是用于安装和运行特定游戏或软件的具体配置。
+**预设组** 是预设的集合（类似于相关服务器类型的分类），而 **预设** 是用于安装和运行特定游戏或软件的具体配置。
 
-## 创建新 Nest（分类）
+## 创建新预设组（分类）
 
-如果你的 egg 不属于现有 Nest，你应该为它创建一个新 Nest。Nests 页面可在管理仪表盘中找到（在左侧边栏靠近底部的位置）。
+如果你的 egg 不属于现有预设组，你应该为它创建一个新预设组。预设组页面可在管理仪表盘中找到（在左侧边栏靠近底部的位置）。
 
-在 Nests 页面点击 **「新建」** 按钮创建一个新 Nest。你需要提供：
+在预设组页面点击 **「新建」** 按钮创建一个新预设组。你需要提供：
 
 - **名称：** 该分类的描述性名称（例如 "Custom Games" 或 "Minecraft Mods"）。
 
 - **描述：** （可选）关于此 nest 中 egg 用途的详细信息。
 
-填写完成后，保存新 Nest。
+填写完成后，保存新预设组。
 
-![创建新 Nest](/community/config/eggs/Pterodactyl_Create_New_Nest.png)
+![创建新预设组](/community/config/eggs/Pterodactyl_Create_New_Nest.png)
 
 <Callout type="info">
 如果你有现成的预设 JSON 文件（例如来自社区），可以导入它，而不必从零创建。使用 Nests 页面上的 **「导入预设」** 按钮，选择目标 Nest，并上传预设的 JSON 文件。查看 [社区预设仓库](https://pterodactyleggs.com) 获取大量可直接使用的社区预设。
@@ -31,11 +31,11 @@ description: 了解如何为你的 Pterodactyl Panel 创建自定义 egg
 
 ## 创建新预设
 
-拥有 Nest 后，你可以在该 nest 中创建新预设。为此，导航到 nest 详情页，然后点击页面底部的 **「新建预设」** 按钮。
+拥有预设组后，你可以在该 nest 中创建新预设。为此，导航到 nest 详情页，然后点击页面底部的 **「新建预设」** 按钮。
 
 ![创建新预设按钮](/community/config/eggs/Pterodactyl_Create_New_Egg_Select.png)
 
-这会打开 egg 配置表单（"New 预设" 页面）。如果尚未选择，请从表单顶部的 **关联的 Nest** 下拉列表中选择合适的 Nest。
+这会打开 egg 配置表单（"New 预设" 页面）。如果尚未选择，请从表单顶部的 **关联的预设组** 下拉列表中选择合适的预设组。
 
 现在填写新预设的详细信息：
 
