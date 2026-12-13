@@ -86,13 +86,6 @@ php artisan down
 curl -L https://github.com/pterodactyl/panel/releases/download/v1.15.3/panel.tar.gz | tar -xzv
 ```
 
-国内网络换国内源即可：
-
-<DownloadCommand
-  path="pterodactyl/panel/releases/download/v1.15.3/panel.tar.gz"
-  command={`curl -L {url} | tar -xzv`}
-/>
-
 下载完所有文件后，我们需要在缓存和存储目录上设置正确的权限，以避免
 任何与 Web 服务器相关的错误。
 

@@ -99,14 +99,6 @@ cd /var/www/pterodactyl-2.0
 curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz | tar -xzv
 ```
 
-国内下载慢就换国内源：
-
-<DownloadCommand
-  path="pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz"
-  command={`cd /var/www/pterodactyl-2.0
-curl -L {url} | tar -xzv`}
-/>
-
 然后从 1.x 复制你的 `.env` 文件。它无需任何更改：
 
 ```bash
