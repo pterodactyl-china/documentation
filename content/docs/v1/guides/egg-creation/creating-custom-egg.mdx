@@ -1,15 +1,15 @@
 ---
-title: 创建自定义 Egg
+title: 创建自定义预设
 description: 了解如何为你的 Pterodactyl Panel 创建自定义 egg
 ---
 
 <Callout type="warn">
-不要修改面板提供的默认 Nest 或 Egg。每次 Pterodactyl 更新都可能更改这些默认值并覆盖你的修改。
+不要修改面板提供的默认 Nest 或预设。每次 Pterodactyl 更新都可能更改这些默认值并覆盖你的修改。
 </Callout>
 
-在创建自定义 Egg 之前，了解 Pterodactyl 的结构很重要：
+在创建自定义预设之前，了解 Pterodactyl 的结构很重要：
 
-**Nest** 是 egg 的集合（类似于相关服务器类型的分类），而 **Egg** 是用于安装和运行特定游戏或软件的具体配置。
+**Nest** 是 egg 的集合（类似于相关服务器类型的分类），而 **预设** 是用于安装和运行特定游戏或软件的具体配置。
 
 ## 创建新 Nest（分类）
 
@@ -26,22 +26,22 @@ description: 了解如何为你的 Pterodactyl Panel 创建自定义 egg
 ![创建新 Nest](/community/config/eggs/Pterodactyl_Create_New_Nest.png)
 
 <Callout type="info">
-如果你有现成的 Egg JSON 文件（例如来自社区），可以导入它，而不必从零创建。使用 Nests 页面上的 **「导入 Egg」** 按钮，选择目标 Nest，并上传 egg 的 JSON 文件。查看 [社区 Egg 仓库](https://pterodactyleggs.com) 获取大量可直接使用的社区 egg。
+如果你有现成的预设 JSON 文件（例如来自社区），可以导入它，而不必从零创建。使用 Nests 页面上的 **「导入预设」** 按钮，选择目标 Nest，并上传预设的 JSON 文件。查看 [社区预设仓库](https://pterodactyleggs.com) 获取大量可直接使用的社区预设。
 </Callout>
 
-## 创建新 Egg
+## 创建新预设
 
-拥有 Nest 后，你可以在该 nest 中创建新 Egg。为此，导航到 nest 详情页，然后点击页面底部的 **「新建 Egg」** 按钮。
+拥有 Nest 后，你可以在该 nest 中创建新预设。为此，导航到 nest 详情页，然后点击页面底部的 **「新建预设」** 按钮。
 
-![创建新 Egg 按钮](/community/config/eggs/Pterodactyl_Create_New_Egg_Select.png)
+![创建新预设按钮](/community/config/eggs/Pterodactyl_Create_New_Egg_Select.png)
 
-这会打开 egg 配置表单（"New Egg" 页面）。如果尚未选择，请从表单顶部的 **关联的 Nest** 下拉列表中选择合适的 Nest。
+这会打开 egg 配置表单（"New 预设" 页面）。如果尚未选择，请从表单顶部的 **关联的 Nest** 下拉列表中选择合适的 Nest。
 
-现在填写新 Egg 的详细信息：
+现在填写新预设的详细信息：
 
 ### 基本信息
 
-- **名称：** Egg 的名称（例如 "MyGame Dedicated Server"）。这是 egg 在面板中列出的方式。
+- **名称：** 预设的名称（例如 "MyGame Dedicated Server"）。这是 egg 在面板中列出的方式。
 
 - **描述：** 关于此 egg 是什么或做什么的简短描述。
 
@@ -56,6 +56,6 @@ description: 了解如何为你的 Pterodactyl Panel 创建自定义 egg
 填写基本信息后，你需要配置 egg 的其余部分：
 
 - [配置文件与启动检测](/v1/guides/egg-creation/egg-config-parser) — 进程管理、停止命令、配置文件解析和启动检测
-- [Egg 变量](/v1/guides/egg-creation/egg-variables) — 定义自定义和默认变量
-- [Egg 安装脚本](/v1/guides/egg-creation/egg-install-script) — 编写设置服务器文件的安装脚本
+- [预设变量](/v1/guides/egg-creation/egg-variables) — 定义自定义和默认变量
+- [预设安装脚本](/v1/guides/egg-creation/egg-install-script) — 编写设置服务器文件的安装脚本
 - [创建自定义 Docker 镜像](/v1/guides/egg-creation/creating-custom-image) — 如果官方镜像无法满足你的需求，构建你自己的镜像

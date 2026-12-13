@@ -44,7 +44,7 @@ apt install php8.3-intl
 | `GET /api/application/nests/{nest}/eggs` | `GET /api/application/eggs?filter[tag]={slug}` |
 | `GET /api/application/nests/{nest}/eggs/{egg}` | `GET /api/application/eggs/{egg}` |
 
-当升级过程把包含两个或更多 egg 的 nest 转换为标签时，该标签会把 nest 的 ID 存放在其 `legacy_nest_id` 属性中，这样存储了 nest ID 的集成就能找到对应的标签。并非每个 nest 都会变成标签；参见[检查 Egg 标签](./upgrading-from-v1.mdx#review-egg-tags)。要获取 egg 的标签，请在 egg 请求中加上 `?include=tags`。标签端点需要与 egg 端点相同的读取权限。
+当升级过程把包含两个或更多 egg 的 nest 转换为标签时，该标签会把 nest 的 ID 存放在其 `legacy_nest_id` 属性中，这样存储了 nest ID 的集成就能找到对应的标签。并非每个 nest 都会变成标签；参见[检查预设标签](./upgrading-from-v1.mdx#review-egg-tags)。要获取 egg 的标签，请在 egg 请求中加上 `?include=tags`。标签端点需要与 egg 端点相同的读取权限。
 
 这主要影响计费模块。如果你使用官方 [WHMCS 模块](https://github.com/pterodactyl/whmcs)，请在升级面板前更新它；更新后的模块同时兼容 1.x 和 2.0。对于其他计费模块，请向其开发者咨询是否支持 2.0。
 
@@ -64,7 +64,7 @@ apt install php8.3-intl
 
 **影响可能性：中**
 
-egg 现在使用标签而不是 nest 进行分组。一个 egg 可以有多个标签，节点也可以有标签。升级过程会把你的 nest 转换为标签；[检查 Egg 标签](./upgrading-from-v1.mdx#review-egg-tags)介绍了具体做法。
+egg 现在使用标签而不是 nest 进行分组。一个 egg 可以有多个标签，节点也可以有标签。升级过程会把你的 nest 转换为标签；[检查预设标签](./upgrading-from-v1.mdx#review-egg-tags)介绍了具体做法。
 
 你的 egg 仍可正常使用，并且 2.0 可以导入从 1.x 导出的 egg 文件。
 

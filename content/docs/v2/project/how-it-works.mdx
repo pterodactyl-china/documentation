@@ -15,7 +15,7 @@ Pterodactyl 由两部分组成。**面板**是你管理用户、节点和服务�
 - **服务器（Server）。** 在面板中创建的游戏或应用服务器。每个服务器运行在节点上自己的容器中，玩家通过你为其分配的端口直接连接。
 - **容器（Container）。** Docker 为每个服务器创建的隔离环境。它限制服务器的 CPU、内存和磁盘使用量，并使其与同一节点上的其他服务器相互隔离。
 - **Docker 镜像。** 包含服务器运行所需一切内容的软件包，例如 Minecraft 服务器所需的 Java。Pterodactyl 将其镜像发布为 [yolks](../guides/egg-creation/egg-docker-images.mdx)。
-- **Egg**。 某一类型服务器的配置，例如 Minecraft 的 Paper 或 BungeeCord：包括其 Docker 镜像、启动命令、设置和安装脚本。
+- **预设**。 某一类型服务器的配置，例如 Minecraft 的 Paper 或 BungeeCord：包括其 Docker 镜像、启动命令、设置和安装脚本。
 - **标签（Tag）。** 附加在 egg 或节点上的标签。标签可以对 egg 进行分组（例如按游戏分组），并决定服务器可以部署到哪些节点。标签取代了 1.x 中使用的 nest。
 - **扩展（Extension）。** 为面板添加功能的软件包。参见[扩展](../extensions/index.mdx)。
 

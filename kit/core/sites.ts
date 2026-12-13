@@ -80,12 +80,12 @@ export const MENUS: NavMenu[] = [
   },
   {
     id: 'eggs',
-    label: 'Eggs',
+    label: '预设',
     hue: HUES.emerald,
     site: 'eggs',
     feature: {
-      label: 'Eggs',
-      text: 'egg 告诉 Panel 如何安装和启动某一类服务器。',
+      label: '预设',
+      text: '预设告诉面板如何安装和启动某一类服务器。',
       site: 'eggs',
       href: '/',
       host: 'eggs.pterodactyl.io',
@@ -97,7 +97,7 @@ export const MENUS: NavMenu[] = [
           { label: '游戏', site: 'eggs', href: '/eggs/games', hue: HUES.emerald },
           { label: '应用', site: 'eggs', href: '/eggs/applications', hue: HUES.violet },
           { label: '语言', site: 'eggs', href: '/eggs/generic', hue: HUES.amber },
-          { label: '申请 egg', site: 'eggs', href: '/request' },
+          { label: '申请预设', site: 'eggs', href: '/request' },
         ],
       },
       {

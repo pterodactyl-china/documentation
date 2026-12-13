@@ -29,7 +29,7 @@ export const STEPS: readonly UpgradeStep[] = [
   { id: 'migrate', group: 1, title: '迁移数据库', anchor: 'migrate-the-database', hint: 'php artisan migrate' },
   { id: 'switch', group: 1, title: '切换到 2.0', anchor: 'switch-to-20', hint: '替换文件，添加 /assets/' },
   { id: 'online', group: 1, title: '退出维护模式', anchor: 'exit-maintenance-mode', hint: 'php artisan up' },
-  { id: 'egg-tags', group: 2, title: '检查 Egg 标签', anchor: 'review-egg-tags', hint: '管理 → Eggs' },
+  { id: 'egg-tags', group: 2, title: '检查预设标签', anchor: 'review-egg-tags', hint: '管理 → Eggs' },
   { id: 'keep-1x', group: 2, title: '保留你的 1.x 文件', anchor: 'keep-your-1x-files', hint: '/var/www/pterodactyl-1.x' },
 ];
 
