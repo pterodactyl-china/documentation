@@ -234,8 +234,8 @@ export default function HomePage() {
               <PathRow
                 id="upgrading"
                 hue={HUES.amber}
-                title="迁移到 2.0，"
-                quiet="一步一个脚印。"
+                title="一步一个脚印"
+                quiet="迁移到 2.0。"
                 flip
                 focus={[0.45, 0.3]}
                 light={{ pattern: 'lines', direction: 'up', chaos: 0.25, seed: 'upgrading' }}
