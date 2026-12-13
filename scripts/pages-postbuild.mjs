@@ -14,8 +14,9 @@ import { dirname, join } from 'node:path';
 
 const OUT = 'out';
 // Kept in step with the custom domain configured for Pages: a CNAME file that
-// names a different one sends every request to a host that may not exist.
-const CNAME = 'pterodactyl.top';
+// names a different one sends every request to a host that may not exist. The
+// apex belongs to the website repository; the docs answer on the subdomain.
+const CNAME = 'docs.pterodactyl.top';
 const MARKER = join(OUT, '.pages-postbuild');
 
 // The stubs this writes are pages, so a second run would take them for real
