@@ -18,11 +18,26 @@ description: 从旧的 Node.JS 守护进程 迁移到 Wings 的指南
 安装 daemon 的第一步是确保我们已设置所需的目录结构。为此，
 运行下面的命令，它将创建基础目录并下载 wings 可执行文件。
 
+<Tabs items={['国际源', '国内源']}>
+<Tab value="国际源">
+
 ```bash
 mkdir -p /etc/pterodactyl
 curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
 chmod u+x /usr/local/bin/wings
 ```
+
+</Tab>
+<Tab value="国内源">
+
+```bash
+mkdir -p /etc/pterodactyl
+curl -L -o /usr/local/bin/wings "https://ghfast.top/https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+chmod u+x /usr/local/bin/wings
+```
+
+</Tab>
+</Tabs>
 
 ## 复制新配置文件
 

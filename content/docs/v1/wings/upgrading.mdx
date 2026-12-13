@@ -33,11 +33,26 @@ Pterodactyl Panel 的每个版本都有对应的最低 Wings 版本要求，
 首先，将更新后的 wings 二进制文件下载到 `/usr/local/bin`。你需要短暂停止 Wings。_你正在运行的
 服务器**不会**受到影响。_
 
+<Tabs items={['国际源', '国内源']}>
+<Tab value="国际源">
+
 ```bash
 systemctl stop wings
 curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
 chmod u+x /usr/local/bin/wings
 ```
+
+</Tab>
+<Tab value="国内源">
+
+```bash
+systemctl stop wings
+curl -L -o /usr/local/bin/wings "https://ghfast.top/https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+chmod u+x /usr/local/bin/wings
+```
+
+</Tab>
+</Tabs>
 
 ## 重启进程
 

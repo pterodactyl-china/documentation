@@ -104,14 +104,29 @@ GRUB_CMDLINE_LINUX_DEFAULT="swapaccount=1"
 安装 Wings 的第一步是确保我们已设置所需的目录结构。为此，
 运行下面的命令，它将创建基础目录并下载 wings 可执行文件。
 
+<Tabs items={['国际源', '国内源']}>
+<Tab value="国际源">
+
 ```bash
 sudo mkdir -p /etc/pterodactyl
 curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
 sudo chmod u+x /usr/local/bin/wings
 ```
 
-<Callout title="在国内下载">
-中国大陆的服务器访问 GitHub 时，这条命令经常中断。可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。
+</Tab>
+<Tab value="国内源">
+
+```bash
+sudo mkdir -p /etc/pterodactyl
+curl -L -o /usr/local/bin/wings "https://ghfast.top/https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+sudo chmod u+x /usr/local/bin/wings
+```
+
+</Tab>
+</Tabs>
+
+<Callout title="两个源都失败时">
+可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。
 </Callout>
 
 <Callout type="warn" title="OVH/SYS 服务器">
