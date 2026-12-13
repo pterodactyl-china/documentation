@@ -33,8 +33,9 @@ export default function Layout({ children }: LayoutProps<'/'>) {
     <html lang="zh-CN" className={`${mona.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <RootProvider
-          // Dark by default, like the panel these pages document.
-          theme={{ defaultTheme: 'dark' }}
+          // Follow the reader's system until they pick one; the switch next to
+          // the search box still pins light or dark.
+          theme={{ defaultTheme: 'system' }}
           search={{ SearchDialog }}
           i18n={i18n}
         >
