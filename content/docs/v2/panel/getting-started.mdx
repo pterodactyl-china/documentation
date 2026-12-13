@@ -138,7 +138,10 @@ mkdir -p /var/www/pterodactyl
 cd /var/www/pterodactyl
 ```
 
-下载 2.0.0，解压它，并使 `storage` 和 `bootstrap/cache` 可写：
+下载 2.0.0，解压它，并使 `storage` 和 `bootstrap/cache` 可写。国内网络可以直接切到国内源，命令其余部分不变：
+
+<Tabs items={['国际源', '国内源']}>
+<Tab value="国际源">
 
 ```bash
 curl -Lo panel.tar.gz https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz
@@ -146,8 +149,20 @@ tar -xzvf panel.tar.gz
 chmod -R 755 storage/* bootstrap/cache/
 ```
 
-<Callout title="在国内下载">
-GitHub Releases 在中国大陆可能很慢，甚至无法连接。这种情况下，可以先在其他网络下载 `panel.tar.gz`，再通过 SFTP 上传到 `/var/www/pterodactyl`，然后从 `tar -xzvf` 这一步继续。压缩包内容相同，后续步骤不受影响。
+</Tab>
+<Tab value="国内源">
+
+```bash
+curl -Lo panel.tar.gz https://ghfast.top/https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz
+tar -xzvf panel.tar.gz
+chmod -R 755 storage/* bootstrap/cache/
+```
+
+</Tab>
+</Tabs>
+
+<Callout title="两个源都失败时">
+如果两条线路都下不动，可以先在其他网络下载 `panel.tar.gz`，再通过 SFTP 上传到 `/var/www/pterodactyl`，然后从 `tar -xzvf` 这一步继续。压缩包内容相同，后续步骤不受影响。
 </Callout>
 
 ## 创建数据库 [#creating-the-database] [step]

@@ -82,9 +82,22 @@ php artisan down
 最新的 1.x 发行版归档（撰写时为 1.15.3），并会自动将归档解包
 到你当前的文件夹中。不要把版本替换为 `latest`：一旦 2.0 发布，`latest` 就指向 2.0。
 
+<Tabs items={['国际源', '国内源']}>
+<Tab value="国际源">
+
 ```bash
 curl -L https://github.com/pterodactyl/panel/releases/download/v1.15.3/panel.tar.gz | tar -xzv
 ```
+
+</Tab>
+<Tab value="国内源">
+
+```bash
+curl -L https://ghfast.top/https://github.com/pterodactyl/panel/releases/download/v1.15.3/panel.tar.gz | tar -xzv
+```
+
+</Tab>
+</Tabs>
 
 下载完所有文件后，我们需要在缓存和存储目录上设置正确的权限，以避免
 任何与 Web 服务器相关的错误。
