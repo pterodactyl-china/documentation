@@ -273,8 +273,8 @@ export default function HomePage() {
               <PathRow
                 id="troubleshooting"
                 hue={HUES.rose}
-                title="找到解决办法"
-                quiet="按错误来。"
+                title="按错误来"
+                quiet="找到解决办法。"
                 flip
                 focus={[0.5, 0.5]}
                 light={{ mode: 'ripple', seed: 'troubleshooting', intensity: 0.6, radius: 1.1 }}
@@ -292,8 +292,8 @@ export default function HomePage() {
               <PathRow
                 id="api"
                 hue={HUES.emerald}
-                title="自动化操作"
-                quiet="通过 API。"
+                title="通过 API"
+                quiet="自动化操作。"
                 focus={[0.6, 0.45]}
                 light={{ mode: 'stream', seed: 'api', intensity: 0.6 }}
                 links={[
