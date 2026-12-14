@@ -2,6 +2,7 @@ import { RootProvider } from 'fumadocs-ui/provider/next';
 import './global.css';
 import type { Metadata } from 'next';
 import { JetBrains_Mono, Mona_Sans } from 'next/font/google';
+import { Analytics } from '@/components/analytics';
 import SearchDialog from '@/components/search';
 import { i18n } from '@/lib/i18n';
 
@@ -41,6 +42,7 @@ export default function Layout({ children }: LayoutProps<'/'>) {
         >
           {children}
         </RootProvider>
+        <Analytics />
       </body>
     </html>
   );
