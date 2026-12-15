@@ -49,12 +49,12 @@ description: 扩展可用的清单、命令、后端辅助方法、SDK 和插槽
 | `nav.badge` | 否 | 导航项旁的短标签，最多 32 个字符。 |
 | `nav.icon` | 否 | 任意 kebab-case 形式的 [Lucide](https://lucide.dev/icons) 图标名称，最多 64 个字符，例如 `puzzle`、`life-buoy` 或 `terminal`。此面板未附带的名称会渲染默认图标，且 `p:extension:doctor` 会给出警告。 |
 | `permission` | 否 | 仅在 `server` 页面上可接受。页面和导航项要求至少拥有列出的子用户权限之一。后端路由仍必须对该请求进行授权。 |
-| `when.eggTags` | 否 | 仅在 `server` 页面上可接受。`{ "any": [...], "all": [...] }`，与服务器的 egg 标签进行不区分大小写的匹配。`all` 要求每个值都匹配，`any` 要求至少匹配一个。每个列表包含 1 到 32 个值。 |
-| `when.eggFeatures` | 否 | 与 `when.eggTags` 类似，但与服务器的 egg 功能匹配。 |
+| `when.eggTags` | 否 | 仅在 `server` 页面上可接受。`{ "any": [...], "all": [...] }`，与服务器的预设标签进行不区分大小写的匹配。`all` 要求每个值都匹配，`any` 要求至少匹配一个。每个列表包含 1 到 32 个值。 |
+| `when.eggFeatures` | 否 | 与 `when.eggTags` 类似，但与服务器的预设功能匹配。 |
 | `when.match` | 否 | `all`（默认）或 `any`。组合 `eggTags` 和 `eggFeatures`，并要求两者都存在。 |
 | `when.runtime` | 否 | `true` 会在传给 `screens.register` 的 `visible` 判定函数返回 `true` 之前隐藏该页面。可在任何区域使用。 |
 
-`when` 条件不满足的页面没有导航项，其 URL 会显示未找到页面。`when` 必须声明 egg 规则或 `"runtime": true`。
+`when` 条件不满足的页面没有导航项，其 URL 会显示未找到页面。`when` 必须声明预设规则或 `"runtime": true`。
 
 页面 URL 使用以下根路径，后接页面的 `path`：
 
@@ -179,7 +179,7 @@ description: 扩展可用的清单、命令、后端辅助方法、SDK 和插槽
 | `forgetByPrefix($prefix)` | 删除匹配的键。 |
 | `forUser($user)` | 返回作用于某个已持久化用户的存储。 |
 | `forServer($server)` | 返回作用于某个已持久化服务器的存储。 |
-| `for($model)` | 返回作用于某个已持久化用户、服务器、节点、egg、位置、挂载或数据库主机的存储。 |
+| `for($model)` | 返回作用于某个已持久化用户、服务器、节点、预设、位置、挂载或数据库主机的存储。 |
 | `fields($model)` | 当你的 `Fields` 类没有 `values` 和 `save` 时，返回面板为某个模型保存的表单字段值存储。 |
 
 全局作用域、每个模型的作用域以及每个模型的表单字段值都是独立的。删除模型会删除其作用域设置和字段值。`ExtensionSettings::preload($stores)` 会一起加载多个存储。`ExtensionSettingsDefinition` 也支持 `forUser` 和 `forServer`。
@@ -223,7 +223,7 @@ description: 扩展可用的清单、命令、后端辅助方法、SDK 和插槽
 | `Pterodactyl\Models\User` | `admin.user` | 创建用户、用户详情 |
 | `Pterodactyl\Models\Server` | `admin.server` | 创建服务器、服务器 Details 选项卡 |
 | `Pterodactyl\Models\Node` | `admin.node` | 创建节点、节点 Settings 选项卡 |
-| `Pterodactyl\Models\Egg` | `admin.egg` | 创建 egg、egg 的配置选项卡 |
+| `Pterodactyl\Models\Egg` | `admin.egg` | 创建预设、预设的配置选项卡 |
 | `Pterodactyl\Models\Location` | `admin.location` | 新建位置对话框、位置详情 |
 | `Pterodactyl\Models\Mount` | `admin.mount` | 创建挂载、挂载详情 |
 | `Pterodactyl\Models\DatabaseHost` | `admin.database_host` | 创建数据库主机、数据库主机详情 |
@@ -421,7 +421,7 @@ description: 扩展可用的清单、命令、后端辅助方法、SDK 和插槽
 | --- | --- |
 | `admin.nodes` | 原生节点资源。 |
 | `admin.servers` | 原生服务器资源。 |
-| `admin.eggs` | 原生 egg 资源。 |
+| `admin.eggs` | 原生预设资源。 |
 
 组件会收到 `{ data }`，其类型为 `ExtensionTableRows[Name]`。列 ID 使用小写字母、数字和连字符，以字母开头，最多 48 个字符。列会按扩展顺序跟在核心列之后渲染。每个单元格都有错误边界。
 
@@ -704,8 +704,8 @@ export default defineExtensionConfig({ entry: 'src/client/index.tsx' });
 | `panel.mounts.detail.after` | 挂载详情页面 | 之后 | `RouteSlotData` |
 | `panel.eggs.before` | 预设列表 | 之前 | `RouteSlotData` |
 | `panel.eggs.after` | 预设列表 | 之后 | `RouteSlotData` |
-| `panel.eggs.create.before` | 创建 egg 页面 | 之前 | `RouteSlotData` |
-| `panel.eggs.create.after` | 创建 egg 页面 | 之后 | `RouteSlotData` |
+| `panel.eggs.create.before` | 创建预设页面 | 之前 | `RouteSlotData` |
+| `panel.eggs.create.after` | 创建预设页面 | 之后 | `RouteSlotData` |
 | `panel.eggs.detail.before` | 预设详情页面 | 之前 | `RouteSlotData` |
 | `panel.eggs.detail.after` | 预设详情页面 | 之后 | `RouteSlotData` |
 | `panel.eggs.detail.actions` | 预设详情头部 | 操作 | `admin.egg` 资源上下文 |

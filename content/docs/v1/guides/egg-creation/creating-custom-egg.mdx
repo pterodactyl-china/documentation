@@ -1,6 +1,6 @@
 ---
 title: 创建自定义预设
-description: 了解如何为你的 Pterodactyl Panel 创建自定义 egg
+description: 了解如何为你的 Pterodactyl Panel 创建自定义预设
 ---
 
 <Callout type="warn">
@@ -13,47 +13,47 @@ description: 了解如何为你的 Pterodactyl Panel 创建自定义 egg
 
 ## 创建新预设组（分类）
 
-如果你的 egg 不属于现有预设组，你应该为它创建一个新预设组。预设组页面可在管理仪表盘中找到（在左侧边栏靠近底部的位置）。
+如果你的预设不属于现有预设组，你应该为它创建一个新预设组。预设组页面可在管理仪表盘中找到（在左侧边栏靠近底部的位置）。
 
 在预设组页面点击 **「新建」** 按钮创建一个新预设组。你需要提供：
 
 - **名称：** 该分类的描述性名称（例如 "Custom Games" 或 "Minecraft Mods"）。
 
-- **描述：** （可选）关于此 nest 中 egg 用途的详细信息。
+- **描述：** （可选）关于此预设组中预设用途的详细信息。
 
 填写完成后，保存新预设组。
 
 ![创建新预设组](/community/config/eggs/Pterodactyl_Create_New_Nest.png)
 
 <Callout type="info">
-如果你有现成的预设 JSON 文件（例如来自社区），可以导入它，而不必从零创建。使用 Nests 页面上的 **「导入预设」** 按钮，选择目标 Nest，并上传预设的 JSON 文件。查看 [社区预设仓库](https://pterodactyleggs.com) 获取大量可直接使用的社区预设。
+如果你有现成的预设 JSON 文件（例如来自社区），可以导入它，而不必从零创建。使用 Nests 页面上的 **「导入预设」** 按钮，选择目标预设组，并上传预设的 JSON 文件。查看 [社区预设仓库](https://pterodactyleggs.com) 获取大量可直接使用的社区预设。
 </Callout>
 
 ## 创建新预设
 
-拥有预设组后，你可以在该 nest 中创建新预设。为此，导航到 nest 详情页，然后点击页面底部的 **「新建预设」** 按钮。
+拥有预设组后，你可以在该预设组中创建新预设。为此，导航到预设组详情页，然后点击页面底部的 **「新建预设」** 按钮。
 
 ![创建新预设按钮](/community/config/eggs/Pterodactyl_Create_New_Egg_Select.png)
 
-这会打开 egg 配置表单（"New 预设" 页面）。如果尚未选择，请从表单顶部的 **关联的预设组** 下拉列表中选择合适的预设组。
+这会打开预设配置表单（"New 预设" 页面）。如果尚未选择，请从表单顶部的 **关联的预设组** 下拉列表中选择合适的预设组。
 
 现在填写新预设的详细信息：
 
 ### 基本信息
 
-- **名称：** 预设的名称（例如 "MyGame Dedicated Server"）。这是 egg 在面板中列出的方式。
+- **名称：** 预设的名称（例如 "MyGame Dedicated Server"）。这是预设在面板中列出的方式。
 
-- **描述：** 关于此 egg 是什么或做什么的简短描述。
+- **描述：** 关于此预设是什么或做什么的简短描述。
 
 ### Docker 镜像
 
-在此处选择服务器将运行的 Docker 镜像。Docker 镜像定义了服务器可用的环境（操作系统和软件）。Pterodactyl 为许多常见用例提供了各种[官方镜像](https://github.com/Ptero-Eggs/yolks)（称为 "yolks"），你也可以指定自定义镜像。有关可用镜像的更多详细信息，请参阅 [Egg Docker 镜像](/v1/guides/egg-creation/egg-docker-images)页面。
+在此处选择服务器将运行的 Docker 镜像。Docker 镜像定义了服务器可用的环境（操作系统和软件）。Pterodactyl 为许多常见用例提供了各种[官方镜像](https://github.com/Ptero-Eggs/yolks)（称为 "yolks"），你也可以指定自定义镜像。有关可用镜像的更多详细信息，请参阅 [预设 Docker 镜像](/v1/guides/egg-creation/egg-docker-images)页面。
 
 <Callout type="warn">
 确保 Docker 镜像包含服务器所需的所有运行时依赖。**仅在安装脚本中**安装的任何软件包在服务器运行时都**不会**存在。此外，**镜像必须包含名为 `container`、主目录为 `/home/container` 的用户**（这是 Pterodactyl 对所有镜像的要求）。
 </Callout>
 
-填写基本信息后，你需要配置 egg 的其余部分：
+填写基本信息后，你需要配置预设的其余部分：
 
 - [配置文件与启动检测](/v1/guides/egg-creation/egg-config-parser) — 进程管理、停止命令、配置文件解析和启动检测
 - [预设变量](/v1/guides/egg-creation/egg-variables) — 定义自定义和默认变量

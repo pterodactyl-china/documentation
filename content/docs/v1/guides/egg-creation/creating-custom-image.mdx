@@ -1,13 +1,13 @@
 ---
 title: 创建自定义 Docker 镜像
-description: 构建用于 Pterodactyl egg 的自定义 Docker 镜像
+description: 构建用于 Pterodactyl 预设的自定义 Docker 镜像
 ---
 
 <Callout type="warn">
 所有 Pterodactyl 容器都必须将 `USER=container` 和 `HOME=/home/container` 设置为环境变量，并以 `/home/container` 作为工作目录。
 </Callout>
 
-本指南说明如何创建用于 Pterodactyl egg 的自定义 Docker 镜像，使用来自 [Pterodactyl yolks 仓库](https://github.com/pterodactyl/yolks/tree/main)的现代基础示例。
+本指南说明如何创建用于 Pterodactyl 预设的自定义 Docker 镜像，使用来自 [Pterodactyl yolks 仓库](https://github.com/pterodactyl/yolks/tree/main)的现代基础示例。
 
 Docker 镜像定义了服务器运行的环境——安装了哪些软件、使用哪些版本，以及一切如何启动。自定义镜像允许你添加软件包或修改行为，超越官方 yolks 所提供的范围。
 
@@ -141,4 +141,4 @@ eval ${PARSED}
 
 - 必须设置 `ENV USER=container HOME=/home/container` 和 `WORKDIR /home/container`。
 - 使用以下命令在本地构建并测试：`docker build -t my-image .`
-- 将镜像推送到 Docker Hub 或私有注册表，并在 egg 的 Docker Image 下指定它们，或者如果你希望确保其按预期运行，先在本地运行镜像。
+- 将镜像推送到 Docker Hub 或私有注册表，并在预设的 Docker Image 下指定它们，或者如果你希望确保其按预期运行，先在本地运行镜像。

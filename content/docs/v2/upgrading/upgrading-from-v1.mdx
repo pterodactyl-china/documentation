@@ -49,7 +49,7 @@ apt install php8.3-intl
 
 ### 更新你的计费模块 [#update-your-billing-module] [step]
 
-Pterodactyl 2.0 移除了 Application API 的 nest 端点，因此任何请求 `/api/application/nests/...` 的计费模块在升级后都会停止工作。
+Pterodactyl 2.0 移除了 Application API 的预设组端点，因此任何请求 `/api/application/nests/...` 的计费模块在升级后都会停止工作。
 
 如果你使用官方 [WHMCS 模块](https://github.com/pterodactyl/whmcs)，请在升级面板前更新它；更新后的模块同时兼容 1.x 和 2.0。对于其他计费模块，请向其开发者咨询是否支持 2.0。
 
@@ -154,7 +154,7 @@ php artisan migrate --force
 
 在我们测试环境中，迁移耗时不到十秒。它会为标签和扩展添加数据表，并且不会更改你的现有数据。
 
-1.x 的更新还会运行数据库填充程序来更新默认 egg。在 2.0 中这是可选的。要更新默认 egg，请运行：
+1.x 的更新还会运行数据库填充程序来更新默认预设。在 2.0 中这是可选的。要更新默认预设，请运行：
 
 ```bash
 php artisan db:seed --force
@@ -270,19 +270,19 @@ php artisan up
 
 ## 升级之后
 
-### 检查预设标签 [#review-egg-tags] [step]
+### 检查预设标签 [#review-预设-tags] [step]
 
-Pterodactyl 2.0 用标签取代了 nest。升级会按以下方式转换你的 nest：
+Pterodactyl 2.0 用标签取代了预设组。升级会按以下方式转换你的预设组：
 
-- 以内置游戏命名的 nest（例如 Minecraft 或 Rust）会使其 egg 获得该游戏的标签。
-- 包含两个或更多 egg 的自定义 nest 会变成同名标签。
-- 只包含一个 egg 的自定义 nest 不会变成标签。升级后其 egg 没有标签。
+- 以内置游戏命名的预设组（例如 Minecraft 或 Rust）会使其预设获得该游戏的标签。
+- 包含两个或更多预设的自定义预设组会变成同名标签。
+- 只包含一个预设的自定义预设组不会变成标签。升级后其预设没有标签。
 
-升级后请检查你的 egg，并添加所需的任何标签。
+升级后请检查你的预设，并添加所需的任何标签。
 
 `nests` 表仍保留在数据库中，但 2.0 不再更新它。
 
-<StepDone step="egg-tags" />
+<StepDone step="预设-tags" />
 
 ### 保留你的 1.x 文件 [#keep-your-1x-files] [step]
 

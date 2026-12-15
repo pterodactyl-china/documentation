@@ -7,7 +7,7 @@ description: 让用户和管理员无需编辑启动命令即可更改服务器�
 
 变量是每服务器设置，例如游戏版本或最大玩家数。每个变量都会成为服务器容器中的环境变量，可用于启动命令、安装脚本和配置文件。
 
-请在 egg 的 **变量** 选项卡中管理它们。面板还会为每个服务器设置一些变量；参见[内置变量](#built-in-variables)。
+请在预设的 **变量** 选项卡中管理它们。面板还会为每个服务器设置一些变量；参见[内置变量](#built-in-variables)。
 
 ## 创建变量
 
@@ -37,7 +37,7 @@ description: 让用户和管理员无需编辑启动命令即可更改服务器�
 | 安装脚本 | `$NAME` 或 `${NAME}` | `echo "players=${MAX_PLAYERS}"` |
 | 配置文件 | `{{env.NAME}}` | `"max-players": "{{env.MAX_PLAYERS}}"` |
 
-用户看到的启动命令会为 `{{SERVER_MEMORY}}`、`{{SERVER_IP}}`、`{{SERVER_PORT}}` 以及 egg 自身的变量填入值，而对用户不可查看的变量显示 `[hidden]`。占位符区分大小写；任何其他占位符都会按原样保留。
+用户看到的启动命令会为 `{{SERVER_MEMORY}}`、`{{SERVER_IP}}`、`{{SERVER_PORT}}` 以及预设自身的变量填入值，而对用户不可查看的变量显示 `[hidden]`。占位符区分大小写；任何其他占位符都会按原样保留。
 
 ## 输入规则
 
@@ -80,7 +80,7 @@ description: 让用户和管理员无需编辑启动命令即可更改服务器�
 
 ## 内置变量 [#built-in-variables]
 
-无论使用哪个 egg，每个服务器的容器都会获得以下变量：
+无论使用哪个预设，每个服务器的容器都会获得以下变量：
 
 | 变量 | 值 | 示例 |
 | --- | --- | --- |
@@ -93,7 +93,7 @@ description: 让用户和管理员无需编辑启动命令即可更改服务器�
 | `P_SERVER_LOCATION` | 节点位置的短代码。 | `us1` |
 | `P_SERVER_ALLOCATION_LIMIT` | 服务器可以拥有的分配数量。以小数形式写入，无限制时为空。 | `1.000000` |
 
-Wings 会先设置 `TZ`、`STARTUP`、`SERVER_MEMORY`、`SERVER_IP` 和 `SERVER_PORT`，并跳过使用这些名称的 egg 变量。
+Wings 会先设置 `TZ`、`STARTUP`、`SERVER_MEMORY`、`SERVER_IP` 和 `SERVER_PORT`，并跳过使用这些名称的预设变量。
 
 官方 Docker 镜像还会设置 `USER=container` 和 `HOME=/home/container`。
 

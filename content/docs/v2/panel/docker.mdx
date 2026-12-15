@@ -53,7 +53,7 @@ docker build --pull -t pterodactyl-panel:2.0-local .
 
 - 面板改用 Docker Hub 的 `pterodactylchina/panel:latest`，并在主机的 `/etc/docker/daemon.json` 中配置 Docker Hub 加速器（`registry-mirrors`），然后重启 Docker。加速器只作用于 Docker Hub，不会加速 `ghcr.io`。
 - `ghcr.io` 没有官方的国内镜像。要让拉取走代理，请为 Docker 守护进程配置 HTTP 代理；或者先在能访问的机器上 `docker pull`，再用 `docker save` 导出、`docker load` 导入到这台机器。
-- 节点上拉取 egg 使用的镜像（例如 `ghcr.io/pterodactyl/yolks`）也会受同样影响，需要在每个节点上做相同处理。
+- 节点上拉取预设使用的镜像（例如 `ghcr.io/pterodactyl/yolks`）也会受同样影响，需要在每个节点上做相同处理。
 
 ## 配置
 
@@ -120,4 +120,4 @@ docker compose -f compose.yaml up -d panel
 
 Compose 文件不会运行 Wings，也不会让面板访问 Docker。请在每个节点上单独安装 Wings，参见[安装 Wings](../wings/installing.mdx)。
 
-面板和 Wings 可以共用一台机器。游戏服务器在各自的镜像中运行，镜像由每个 egg 选择，这些镜像必须支持你节点的 CPU 架构。ARM64 面板镜像并不意味着所有游戏都支持 ARM64。
+面板和 Wings 可以共用一台机器。游戏服务器在各自的镜像中运行，镜像由每个预设选择，这些镜像必须支持你节点的 CPU 架构。ARM64 面板镜像并不意味着所有游戏都支持 ARM64。

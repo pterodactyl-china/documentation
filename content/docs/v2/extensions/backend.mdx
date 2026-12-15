@@ -203,7 +203,7 @@ public function update(Request $request, Server $server, ExtensionSettingsRegist
 
 ## 作用域设置与机密
 
-`settings()` 返回的存储对扩展是全局的。可使用 `forUser($user)` 或 `forServer($server)` 为每个已持久化的用户或服务器保留独立的值。`for($model)` 对任何用户、服务器、节点、egg、位置、挂载或数据库主机执行相同操作。删除模型会删除其作用域设置：
+`settings()` 返回的存储对扩展是全局的。可使用 `forUser($user)` 或 `forServer($server)` 为每个已持久化的用户或服务器保留独立的值。`for($model)` 对任何用户、服务器、节点、预设、位置、挂载或数据库主机执行相同操作。删除模型会删除其作用域设置：
 
 ```php
 $preferences = $this->settings()->forUser($user);
@@ -228,7 +228,7 @@ ExtensionSettingDefinition::make('webhook_token', 'webhook_token', '', ['nullabl
 
 ## 表单字段 [#form-fields]
 
-扩展可以向面板中用户、服务器、节点、egg、位置、挂载和数据库主机的管理创建与编辑表单添加自己的字段。面板会随表单一起验证这些值，在同一数据库事务中保存它们，并在资源响应中返回它们。请在一个继承 `Pterodactyl\Extensions\Fields` 的类中声明这些字段，并在提供者中用 `registerFields` 为每个模型各注册一次。
+扩展可以向面板中用户、服务器、节点、预设、位置、挂载和数据库主机的管理创建与编辑表单添加自己的字段。面板会随表单一起验证这些值，在同一数据库事务中保存它们，并在资源响应中返回它们。请在一个继承 `Pterodactyl\Extensions\Fields` 的类中声明这些字段，并在提供者中用 `registerFields` 为每个模型各注册一次。
 
 作为示例扩展，Server Notes 允许管理员从服务器的管理页面编辑其笔记：
 

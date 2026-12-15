@@ -133,7 +133,7 @@ screens.register('notes', () => import('./screens/NotesScreen'));
 
 ## 详情选项卡与导航
 
-管理页面可以是节点、服务器、用户或 egg 详情页面上的选项卡。请把 `parent` 设置为对应的资源，并保持 `area` 为 `admin`：
+管理页面可以是节点、服务器、用户或预设详情页面上的选项卡。请把 `parent` 设置为对应的资源，并保持 `area` 为 `admin`：
 
 ```json
 {
@@ -165,7 +165,7 @@ import { PanelLink } from '@pterodactyl/sdk';
 
 ## 表格列
 
-要向原生节点、服务器或 egg 表格添加列，请在 `setup` 期间调用 `columns.register`：
+要向原生节点、服务器或预设表格添加列，请在 `setup` 期间调用 `columns.register`：
 
 ```tsx
 columns.register('admin.nodes', {

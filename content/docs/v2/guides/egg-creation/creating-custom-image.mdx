@@ -1,6 +1,6 @@
 ---
 title: 创建自定义镜像
-description: 当官方镜像无法满足需求时，为 egg 构建你自己的 Docker 镜像。
+description: 当官方镜像无法满足需求时，为预设构建你自己的 Docker 镜像。
 ---
 
 ## 简介
@@ -15,7 +15,7 @@ description: 当官方镜像无法满足需求时，为 egg 构建你自己的 D
 
 - **服务器文件位于 `/home/container`。** Wings 会把服务器的目录挂载到那里。请把镜像的工作目录设置为 `/home/container`。
 - **服务器不以 root 身份运行。** Wings 会以其 `pterodactyl` 系统用户运行容器，该用户 ID 在不同节点上有所不同。不要依赖 root，也不要依赖特定的用户名或 ID。
-- **启动命令位于 `STARTUP` 变量中。** Wings 不直接运行该命令，而是通过 `STARTUP` 环境变量传递它，其中 egg 的变量仍写为 `{{NAME}}`。入口脚本必须展开并运行它。
+- **启动命令位于 `STARTUP` 变量中。** Wings 不直接运行该命令，而是通过 `STARTUP` 环境变量传递它，其中预设的变量仍写为 `{{NAME}}`。入口脚本必须展开并运行它。
 - **停止命令 `^C` 会发送给主进程。** 如果入口脚本使用 `exec` 启动服务器，服务器会收到该信号并能够正常关闭。
 
 ## Dockerfile
@@ -63,7 +63,7 @@ printf "\033[1m\033[33mcontainer@pterodactyl~ \033[0m%s\n" "$PARSED"
 exec env ${PARSED}
 ```
 
-与官方镜像一样，最后一行直接运行命令而不通过 shell，因此启动命令中的 `&&` 和 `|` 不起作用。如果某个 egg 需要它们，请把最后一行改为 `exec bash -c "${PARSED}"`。
+与官方镜像一样，最后一行直接运行命令而不通过 shell，因此启动命令中的 `&&` 和 `|` 不起作用。如果某个预设需要它们，请把最后一行改为 `exec bash -c "${PARSED}"`。
 
 ## 构建镜像
 
@@ -74,6 +74,6 @@ docker build -t ghcr.io/your-name/my-image:latest .
 docker push ghcr.io/your-name/my-image:latest
 ```
 
-然后把 `ghcr.io/your-name/my-image:latest` 添加到 egg 的 **Docker 镜像**。
+然后把 `ghcr.io/your-name/my-image:latest` 添加到预设的 **Docker 镜像**。
 
 要在没有镜像仓库的情况下在一个节点上测试，请在该节点上构建镜像并在其名称前加上 `~`，例如 `~my-image:latest`。这样 Wings 会使用本地镜像而不是拉取它。参见[本地镜像](./egg-docker-images.mdx#local-images)。

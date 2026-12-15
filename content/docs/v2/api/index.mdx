@@ -11,7 +11,7 @@ description: Pterodactyl 2.0 的 API 以及如何进行身份验证。
 | --- | --- | --- |
 | Client | `/api/client` | 管理你的账户以及你有权访问的服务器。 |
 | Application | `/api/application` | 管理用户、节点和服务器，例如从计费系统中操作。 |
-| Admin | `/api/admin` | 管理整个面板，包括 egg、标签、设置和扩展。 |
+| Admin | `/api/admin` | 管理整个面板，包括预设、标签、设置和扩展。 |
 
 面板自身的登录页面使用 `/auth` 下的浏览器身份验证端点。
 
@@ -52,4 +52,4 @@ Application API 密钥只能用于 Application API，每个密钥都受限于创
 - 使用 Admin API [列出用户](./admin-api/adminListUsers.mdx)。
 - 使用浏览器会话[登录](./authentication/authLogin.mdx)。
 
-如果你正在从 1.x 迁移集成，请先阅读 [1.x 以来的变化](../upgrading/changes-from-v1.mdx)。nest 相关端点已被移除。
+如果你正在从 1.x 迁移集成，请先阅读 [1.x 以来的变化](../upgrading/changes-from-v1.mdx)。预设组相关端点已被移除。

@@ -1,13 +1,13 @@
 ---
 title: 预设 Docker 镜像
-description: 可用于 Pterodactyl egg 的 Docker 镜像和 yolks
+description: 可用于 Pterodactyl 预设的 Docker 镜像和 yolks
 ---
 
-[Pterodactyl yolks 仓库](https://github.com/pterodactyl/yolks)提供了各种专门为 Pterodactyl egg 设计的 Docker 镜像（称为 yolks）。
+[Pterodactyl yolks 仓库](https://github.com/pterodactyl/yolks)提供了各种专门为 Pterodactyl 预设设计的 Docker 镜像（称为 yolks）。
 
 这些镜像为游戏服务器、机器人、实用工具、数据库和其他服务提供了必要的运行时环境。
-Pterodactyl egg 在 Docker 容器中运行。
-egg 的 **Docker 镜像**定义了服务器可用的基础操作系统和软件环境。选择正确的镜像很重要：
+Pterodactyl 预设在 Docker 容器中运行。
+预设的 **Docker 镜像**定义了服务器可用的基础操作系统和软件环境。选择正确的镜像很重要：
 
 - Pterodactyl 维护着一个官方镜像仓库（称为 **Yolks**），涵盖许多常见游戏、语言和服务。
 - 你也可以针对特殊需求使用[自定义 Docker 镜像](/v1/guides/egg-creation/creating-custom-image)。
@@ -65,19 +65,19 @@ egg 的 **Docker 镜像**定义了服务器可用的基础操作系统和软件�
 - 必须设置 `ENV USER=container HOME=/home/container` 和 `WORKDIR /home/container`。
 - 尽可能使用 Alpine/Debian 最小基础镜像。
 
-如果你想为 egg 构建自己的 Docker 镜像，请参阅[创建自定义 Docker 镜像](/v1/guides/egg-creation/creating-custom-image)指南，了解为 Pterodactyl 构建和标记镜像的最佳实践。
+如果你想为预设构建自己的 Docker 镜像，请参阅[创建自定义 Docker 镜像](/v1/guides/egg-creation/creating-custom-image)指南，了解为 Pterodactyl 构建和标记镜像的最佳实践。
 
 ## 提供多个镜像
 
-一个 egg 可以提供**多个 Docker 镜像**供服务器所有者选择。为此，请在 egg 的 Docker Image 字段（在 egg 配置中）中将每个镜像列在新的一行。你可以选择使用以下格式为每个镜像添加显示名称前缀：
+一个预设可以提供**多个 Docker 镜像**供服务器所有者选择。为此，请在预设的 Docker Image 字段（在预设配置中）中将每个镜像列在新的一行。你可以选择使用以下格式为每个镜像添加显示名称前缀：
 `Display Name|docker/image:tag`
 
-例如，你可以为 Minecraft egg 提供两个 Java 镜像：
+例如，你可以为 Minecraft 预设提供两个 Java 镜像：
 - `Java 17|ghcr.io/pterodactyl/yolks:java_17`
 - `Java 21|ghcr.io/pterodactyl/yolks:java_21`
 
 这样在部署服务器时，会向用户呈现一个在 **"Java 17"** 和 **"Java 21"** 之间选择的下拉列表。`|` 之前的文本是显示在面板中的友好名称，`|` 之后的文本是实际要使用的 Docker 镜像。
 
 <Callout type="info">
-如果你不确定为 egg 使用哪个镜像，请先从与你的服务器需求最接近的[官方 Yolks](https://github.com/pterodactyl/yolks) 之一开始。这些镜像由社区维护，涵盖大多数常见用例。
+如果你不确定为预设使用哪个镜像，请先从与你的服务器需求最接近的[官方 Yolks](https://github.com/pterodactyl/yolks) 之一开始。这些镜像由社区维护，涵盖大多数常见用例。
 </Callout>

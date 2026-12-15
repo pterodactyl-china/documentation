@@ -1,11 +1,11 @@
 ---
 title: Docker 镜像
-description: 选择 egg 的服务器运行的 Docker 镜像。
+description: 选择预设的服务器运行的 Docker 镜像。
 ---
 
 ## 简介
 
-每个服务器都在 Docker 容器中运行，egg 的镜像决定其安装了哪些内容，例如 Minecraft 服务器所需的 Java 或机器人所需的 Python。请选择包含服务器**运行**所需全部内容的镜像；仅在安装时需要的工具应放在[安装脚本的容器](./egg-install-script.mdx)中。
+每个服务器都在 Docker 容器中运行，预设的镜像决定其安装了哪些内容，例如 Minecraft 服务器所需的 Java 或机器人所需的 Python。请选择包含服务器**运行**所需全部内容的镜像；仅在安装时需要的工具应放在[安装脚本的容器](./egg-install-script.mdx)中。
 
 ## 官方镜像
 
@@ -25,13 +25,13 @@ Pterodactyl 在 `ghcr.io/pterodactyl/yolks` 发布名为 yolk 的镜像。源代
 ghcr.io/pterodactyl/yolks:java_21
 ```
 
-社区在 `ghcr.io/ptero-eggs/yolks`（[Ptero-Eggs/yolks](https://github.com/Ptero-Eggs/yolks)）维护了更多镜像，包括更新的语言版本、.NET、Wine 和数据库。[目录](./creating-custom-egg.mdx#from-the-catalog)中的 egg 经常使用它们。
+社区在 `ghcr.io/ptero-eggs/yolks`（[Ptero-Eggs/yolks](https://github.com/Ptero-Eggs/yolks)）维护了更多镜像，包括更新的语言版本、.NET、Wine 和数据库。[目录](./creating-custom-egg.mdx#from-the-catalog)中的预设经常使用它们。
 
 要构建你自己的镜像，请参见[创建自定义镜像](./creating-custom-image.mdx)。
 
 ## 提供多个镜像
 
-要提供多个镜像，请在 egg 的 **Docker 镜像** 字段中每行输入一个。要为镜像命名，请在其前面加上名称和 `|`：
+要提供多个镜像，请在预设的 **Docker 镜像** 字段中每行输入一个。要为镜像命名，请在其前面加上名称和 `|`：
 
 ```text
 Java 17|ghcr.io/pterodactyl/yolks:java_17
@@ -40,8 +40,8 @@ Java 21|ghcr.io/pterodactyl/yolks:java_21
 
 没有名称的行会显示镜像本身。
 
-创建服务器时，你可以选择 egg 的某个镜像，也可以输入其他镜像。用户可以在其服务器的 **启动** 页面上切换 egg 的镜像；更改会在下次启动时生效。如果服务器使用的镜像不属于该 egg，用户将无法更改它。
+创建服务器时，你可以选择预设的某个镜像，也可以输入其他镜像。用户可以在其服务器的 **启动** 页面上切换预设的镜像；更改会在下次启动时生效。如果服务器使用的镜像不属于该预设，用户将无法更改它。
 
 ## 本地镜像 [#local-images]
 
-Wings 会在服务器首次需要时下载 egg 的镜像。对于你在节点上构建且不在任何镜像仓库中的镜像，请在其名称前加上 `~`，例如 `~my-game-server:latest`。这样 Wings 会使用本地镜像，而不会尝试下载它。
+Wings 会在服务器首次需要时下载预设的镜像。对于你在节点上构建且不在任何镜像仓库中的镜像，请在其名称前加上 `~`，例如 `~my-game-server:latest`。这样 Wings 会使用本地镜像，而不会尝试下载它。
