@@ -13,13 +13,17 @@ Pterodactyl 2.0 目前还没有 Wings 版本对照表。Wings 1.13.2 和 1.13.3 
 
 ## 下载新版本 [step]
 
-停止 Wings，然后把新的二进制文件下载到 `/usr/local/bin`：
+停止 Wings，然后把新的二进制文件下载到 `/usr/local/bin`。默认国内源，海外机器切到国际源即可：
+
+<GithubDownload>
 
 ```bash
 systemctl stop wings
-curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+curl -L -o /usr/local/bin/wings "{github-mirrors}https://github.com/pterodactyl-china/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
 chmod u+x /usr/local/bin/wings
 ```
+
+</GithubDownload>
 
 ## 重启 Wings [step]
 

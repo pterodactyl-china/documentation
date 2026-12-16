@@ -95,30 +95,19 @@ cd /var/www/pterodactyl
 ```
 
 为面板创建了新目录并进入其中后，你需要下载面板文件。这
-只需使用 `curl` 下载我们预先打包的内容即可。下载后，你需要解包归档文件，
+只需使用 `curl` 下载我们预先打包的内容即可（钉在 1.x 的 v1.15.3.0，因为翼龙中国仓库的 `latest` 已经是 2.0）。下载后，你需要解包归档文件，
 然后在 `storage/` 和 `bootstrap/cache/` 目录上设置正确的权限。这些目录
 允许我们存储文件并保持快速缓存可用，以减少加载时间。
 
-<Tabs items={['国际源', '国内源']}>
-<Tab value="国际源">
+<GithubDownload>
 
 ```bash
-curl -Lo panel.tar.gz https://github.com/pterodactyl/panel/releases/latest/download/panel.tar.gz
+curl -Lo panel.tar.gz {github-mirrors}https://github.com/pterodactyl-china/panel/releases/download/v1.15.3.0/panel.tar.gz
 tar -xzvf panel.tar.gz
 chmod -R 755 storage/* bootstrap/cache/
 ```
 
-</Tab>
-<Tab value="国内源">
-
-```bash
-curl -Lo panel.tar.gz https://ghfast.top/https://github.com/pterodactyl/panel/releases/latest/download/panel.tar.gz
-tar -xzvf panel.tar.gz
-chmod -R 755 storage/* bootstrap/cache/
-```
-
-</Tab>
-</Tabs>
+</GithubDownload>
 
 <Callout title="两个源都失败时">
 如果两条线路都下不动，可以先在其他网络下载 `panel.tar.gz`，再通过 SFTP 上传到 `/var/www/pterodactyl`，然后从 `tar -xzvf` 这一步继续。压缩包内容相同，后续步骤不受影响。

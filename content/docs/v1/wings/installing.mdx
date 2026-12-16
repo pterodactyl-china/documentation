@@ -54,13 +54,28 @@ VMware, Inc.
 
 ### 安装 Docker
 
-要快速安装 Docker CE，你可以执行下面的命令：
+要安装 Docker CE，国内网络用阿里云镜像参数，海外机器用官方默认源：
+
+<Tabs items={['国内源', '国际源']}>
+<Tab value="国内源">
 
 ```bash
-curl -sSL https://get.docker.com/ | CHANNEL=stable bash
+curl -fsSL https://get.docker.com | sudo sh -s -- --mirror Aliyun
+sudo systemctl enable --now docker
 ```
 
-如果你更愿意手动安装，请参阅[官方 Docker 文档](https://docs.docker.com/engine/install/)，了解如何在你的服务器上安装 Docker CE。
+</Tab>
+<Tab value="国际源">
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo systemctl enable --now docker
+```
+
+</Tab>
+</Tabs>
+
+如果这台机器连 `get.docker.com` 都拉不到，请参阅[官方 Docker 文档](https://docs.docker.com/engine/install/)，把软件源里的 `download.docker.com` 换成阿里云或清华的 Docker CE 镜像站，再安装 `docker-ce`。
 
 <Callout type="warn" title="检查你的内核">
 请注意，一些主机安装了不支持重要 docker 功能的修改版内核。请通过运行 `uname -r` 检查你的内核。
@@ -104,26 +119,15 @@ GRUB_CMDLINE_LINUX_DEFAULT="swapaccount=1"
 安装 Wings 的第一步是确保我们已设置所需的目录结构。为此，
 运行下面的命令，它将创建基础目录并下载 wings 可执行文件。
 
-<Tabs items={['国际源', '国内源']}>
-<Tab value="国际源">
+<GithubDownload>
 
 ```bash
 sudo mkdir -p /etc/pterodactyl
-curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+curl -L -o /usr/local/bin/wings "{github-mirrors}https://github.com/pterodactyl-china/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
 sudo chmod u+x /usr/local/bin/wings
 ```
 
-</Tab>
-<Tab value="国内源">
-
-```bash
-sudo mkdir -p /etc/pterodactyl
-curl -L -o /usr/local/bin/wings "https://ghfast.top/https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
-sudo chmod u+x /usr/local/bin/wings
-```
-
-</Tab>
-</Tabs>
+</GithubDownload>
 
 <Callout title="两个源都失败时">
 可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。

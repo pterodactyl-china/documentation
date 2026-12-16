@@ -138,28 +138,17 @@ mkdir -p /var/www/pterodactyl
 cd /var/www/pterodactyl
 ```
 
-下载 2.0.0，解压它，并使 `storage` 和 `bootstrap/cache` 可写。国内网络可以直接切到国内源，命令其余部分不变：
+下载翼龙中国发布的最新 2.0 版本（`latest`），解压它，并使 `storage` 和 `bootstrap/cache` 可写。默认国内源，海外机器切到国际源，命令其余部分不变：
 
-<Tabs items={['国际源', '国内源']}>
-<Tab value="国际源">
+<GithubDownload>
 
 ```bash
-curl -Lo panel.tar.gz https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz
+curl -Lo panel.tar.gz {github-mirrors}https://github.com/pterodactyl-china/panel/releases/latest/download/panel.tar.gz
 tar -xzvf panel.tar.gz
 chmod -R 755 storage/* bootstrap/cache/
 ```
 
-</Tab>
-<Tab value="国内源">
-
-```bash
-curl -Lo panel.tar.gz https://ghfast.top/https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz
-tar -xzvf panel.tar.gz
-chmod -R 755 storage/* bootstrap/cache/
-```
-
-</Tab>
-</Tabs>
+</GithubDownload>
 
 <Callout title="两个源都失败时">
 如果两条线路都下不动，可以先在其他网络下载 `panel.tar.gz`，再通过 SFTP 上传到 `/var/www/pterodactyl`，然后从 `tar -xzvf` 这一步继续。压缩包内容相同，后续步骤不受影响。

@@ -40,13 +40,28 @@ Wings 需要 `curl` 和 Docker。
 
 ### 安装 Docker
 
-使用 Docker 的安装脚本安装 Docker：
+用安装脚本安装 Docker。国内网络用阿里云镜像参数，海外机器用官方默认源：
+
+<Tabs items={['国内源', '国际源']}>
+<Tab value="国内源">
 
 ```bash
-curl -sSL https://get.docker.com/ | CHANNEL=stable bash
+curl -fsSL https://get.docker.com | sudo sh -s -- --mirror Aliyun
+sudo systemctl enable --now docker
 ```
 
-要手动安装，请遵循 [Docker 官方文档](https://docs.docker.com/engine/install/)。在中国大陆，安装脚本和 Docker Hub 都可能较慢，可以按官方文档添加 Docker 的 apt 软件源，或使用云厂商提供的 Docker CE 镜像源。
+</Tab>
+<Tab value="国际源">
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo systemctl enable --now docker
+```
+
+</Tab>
+</Tabs>
+
+如果这台机器连 `get.docker.com` 都拉不到，请遵循 [Docker 官方文档](https://docs.docker.com/engine/install/) 手动加软件源，把 `download.docker.com` 换成阿里云或清华的 Docker CE 镜像站。
 
 <Callout title="镜像拉不动">
 服务器的容器镜像来自 `ghcr.io/pterodactyl/yolks`。国内节点拉不动时，把 `ghcr.io` 换成 `ghcr.nju.edu.cn`（南京大学的 GitHub 容器镜像）：
@@ -86,28 +101,17 @@ GRUB_CMDLINE_LINUX_DEFAULT="swapaccount=1"
 
 ## 安装 Wings [step]
 
-创建配置目录，然后下载适用于你的 CPU 的 Wings 二进制文件。国内网络切到国内源即可：
+创建配置目录，然后下载适用于你的 CPU 的 Wings 二进制文件。默认国内源，海外机器切到国际源即可：
 
-<Tabs items={['国际源', '国内源']}>
-<Tab value="国际源">
-
-```bash
-sudo mkdir -p /etc/pterodactyl
-curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
-sudo chmod u+x /usr/local/bin/wings
-```
-
-</Tab>
-<Tab value="国内源">
+<GithubDownload>
 
 ```bash
 sudo mkdir -p /etc/pterodactyl
-curl -L -o /usr/local/bin/wings "https://ghfast.top/https://github.com/pterodactyl/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
+curl -L -o /usr/local/bin/wings "{github-mirrors}https://github.com/pterodactyl-china/wings/releases/latest/download/wings_linux_$([[ "$(uname -m)" == "x86_64" ]] && echo "amd64" || echo "arm64")"
 sudo chmod u+x /usr/local/bin/wings
 ```
 
-</Tab>
-</Tabs>
+</GithubDownload>
 
 <Callout title="两个源都失败时">
 可以先在其他网络下载对应架构的 `wings_linux_amd64` 或 `wings_linux_arm64`，再上传到节点的 `/usr/local/bin/wings`，然后执行 `sudo chmod u+x /usr/local/bin/wings`。文件名必须是 `wings`。

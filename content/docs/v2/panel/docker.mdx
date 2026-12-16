@@ -9,15 +9,46 @@ description: 使用 Docker Compose 运行 Pterodactyl 2.0 面板。
 
 开始之前，请阅读[环境要求](./requirements.mdx)。
 
+## 安装 Docker
+
+面板以容器运行，宿主机要先装好 Docker 和 Compose 插件。国内网络用阿里云镜像参数，海外机器用官方默认源：
+
+<Tabs items={['国内源', '国际源']}>
+<Tab value="国内源">
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh -s -- --mirror Aliyun
+sudo systemctl enable --now docker
+docker --version && docker compose version
+```
+
+</Tab>
+<Tab value="国际源">
+
+```bash
+curl -fsSL https://get.docker.com | sudo sh
+sudo systemctl enable --now docker
+docker --version && docker compose version
+```
+
+</Tab>
+</Tabs>
+
+安装脚本本身托管在 `get.docker.com`。如果这台机器连脚本都拉不到，就照 [Docker 官方文档](https://docs.docker.com/engine/install/) 手动加软件源，把源里的 `download.docker.com` 换成阿里云或清华镜像站（`mirrors.aliyun.com/docker-ce`、`mirrors.tuna.tsinghua.edu.cn/docker-ce`），再安装 `docker-ce`、`docker-ce-cli`、`containerd.io` 和 `docker-compose-plugin`。
+
 ## 快速部署
 
-Pterodactyl-China 提供的示例 Compose 文件已经预设 `Asia/Shanghai` 时区和中文界面，下载后改几个值就能启动：
+Pterodactyl-China 提供的示例 Compose 文件已经预设 `Asia/Shanghai` 时区和中文界面，下载后改几个值就能启动。默认给出国内源，海外机器切到国际源即可：
+
+<GithubDownload>
 
 ```bash
 mkdir -p /var/www/pterodactyl
 cd /var/www/pterodactyl
-curl -Lo compose.yaml https://raw.githubusercontent.com/pterodactyl-china/panel/2.0-develop/docker-compose.example.yml
+curl -Lo compose.yaml {github-mirrors}https://raw.githubusercontent.com/pterodactyl-china/panel/2.0-develop/docker-compose.example.yml
 ```
+
+</GithubDownload>
 
 打开 `compose.yaml`，至少修改 `APP_URL`、`DB_PASSWORD` 和邮件设置。示例把数据放在 `/srv/pterodactyl` 下，需要时可以改成其他目录。
 

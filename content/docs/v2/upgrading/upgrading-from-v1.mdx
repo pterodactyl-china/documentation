@@ -98,24 +98,15 @@ mkdir /var/www/pterodactyl-2.0
 cd /var/www/pterodactyl-2.0
 ```
 
-下载 2.0.0 并解压。国内网络切到国内源即可，命令其余部分不变：
+下载最新 2.0 并解压。默认国内源，海外机器切到国际源，命令其余部分不变：
 
-<Tabs items={['国际源', '国内源']}>
-<Tab value="国际源">
-
-```bash
-curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz | tar -xzv
-```
-
-</Tab>
-<Tab value="国内源">
+<GithubDownload>
 
 ```bash
-curl -L https://ghfast.top/https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz | tar -xzv
+curl -L {github-mirrors}https://github.com/pterodactyl-china/panel/releases/latest/download/panel.tar.gz | tar -xzv
 ```
 
-</Tab>
-</Tabs>
+</GithubDownload>
 
 然后从 1.x 复制你的 `.env` 文件。它无需任何更改：
 

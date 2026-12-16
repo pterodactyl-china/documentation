@@ -26,26 +26,16 @@ php artisan down
 
 ### 下载更新 [step]
 
-下载发行版并解压覆盖当前文件。[发行版页面](https://github.com/pterodactyl/panel/releases)列出了所有 2.0 版本；修改链接中的版本即可更新到其他版本。
+下载发行版并解压覆盖当前文件。[发行版页面](https://github.com/pterodactyl-china/panel/releases)列出了所有版本；命令里的 `latest` 跟随最新版，想锁定某个版本就把它换成具体版本号（如 `v2.0.0.1`）。
 
-<Tabs items={['国际源', '国内源']}>
-<Tab value="国际源">
+<GithubDownload>
 
 ```bash
-curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz | tar -xzv
+curl -L {github-mirrors}https://github.com/pterodactyl-china/panel/releases/latest/download/panel.tar.gz | tar -xzv
 chmod -R 755 storage/* bootstrap/cache
 ```
 
-</Tab>
-<Tab value="国内源">
-
-```bash
-curl -L https://ghfast.top/https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz | tar -xzv
-chmod -R 755 storage/* bootstrap/cache
-```
-
-</Tab>
-</Tabs>
+</GithubDownload>
 
 ### 更新依赖 [step]
 

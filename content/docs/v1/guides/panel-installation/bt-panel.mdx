@@ -65,22 +65,13 @@ if [ -f /usr/bin/curl ];then curl -sSO https://download.bt.cn/install/install_pa
 
 ### 下载并上传程序文件至网站目录
 
-<Tabs items={['国际源', '国内源']}>
-<Tab value="国际源">
+<GithubDownload>
 
 ```bash
-https://github.com/pterodactyl-china/panel/releases/latest/download/panel.tar.gz
+{github-mirrors}https://github.com/pterodactyl-china/panel/releases/latest/download/panel.tar.gz
 ```
 
-</Tab>
-<Tab value="国内源">
-
-```bash
-https://ghfast.top/https://github.com/pterodactyl-china/panel/releases/latest/download/panel.tar.gz
-```
-
-</Tab>
-</Tabs>
+</GithubDownload>
 
 ### 进入网站目录解压程序文件并设置环境文件
 

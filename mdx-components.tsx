@@ -8,6 +8,7 @@ import { SetupCodeBlock } from '@/components/docs/setup-code-block';
 import { SetupPanel } from '@/components/docs/setup-panel';
 import { SetupValue, ShowFor } from '@/components/docs/show-for';
 import * as Widgets from '@/components/docs/widgets';
+import { GithubDownload } from '@/components/docs/github-download';
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
@@ -21,6 +22,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ShowFor,
     SetupValue,
     ...Widgets,
+    GithubDownload,
     APIPage,
     OpenAPIPage: APIPage,
     ...components,
