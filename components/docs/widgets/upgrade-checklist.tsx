@@ -251,7 +251,7 @@ interface Answers {
 
 const FACTORS: ReadonlyArray<{ id: Factor; label: string }> = [
   { id: 'api', label: '我使用计费模块或 Application API' },
-  { id: 'eggs', label: '我有自定义 egg 或 nest' },
+  { id: 'eggs', label: '我有自定义预设或预设组' },
   { id: 'modified', label: '我修改过 Panel 文件，例如主题、插件或代码' },
   { id: 'database', label: '我的数据库版本低于 MariaDB 10.11 或 MySQL 8' },
 ];
@@ -288,7 +288,7 @@ const CHANGES: readonly Change[] = [
   {
     anchor: 'nest-endpoints-removed-from-the-application-api',
     impact: 'high',
-    title: 'Application API 中移除了 nest 端点',
+    title: 'Application API 中移除了预设组端点',
     action: '升级前先更新你的计费模块。',
     applies: has('api'),
   },
@@ -302,8 +302,8 @@ const CHANGES: readonly Change[] = [
   {
     anchor: 'nests-are-replaced-by-tags',
     impact: 'medium',
-    title: 'Nest 被标签取代',
-    action: '升级后检查你的 egg 上的标签。',
+    title: '预设组被标签取代',
+    action: '升级后检查你的预设上的标签。',
     applies: has('eggs'),
   },
   {

@@ -198,7 +198,7 @@ const VARIABLE_PRESETS = {
       { label: '将 Auto Update 设为 true', apply: (s) => edit(s, 'AUTO_UPDATE', { value: 'true' }) },
       { label: 'Extra Arguments 未加 nullable', apply: (s) => edit(s, 'NODE_ARGS', { rules: 'string' }) },
       { label: '在命令中添加 {{P_SERVER_UUID}}', apply: (s) => ({ ...s, startup: `${s.startup} --id {{P_SERVER_UUID}}` }) },
-      { label: '名为 TZ 的 egg 变量', apply: (s) => ({ ...s, variables: [...s.variables, { ...variable('Time Zone', 'TZ', 'UTC', 'required|string'), id: Date.now() }] }) },
+      { label: '名为 TZ 的预设变量', apply: (s) => ({ ...s, variables: [...s.variables, { ...variable('Time Zone', 'TZ', 'UTC', 'required|string'), id: Date.now() }] }) },
     ],
   },
 } satisfies Record<string, VariablePreset>;
@@ -382,7 +382,7 @@ export function EggVariablePlayground() {
     }
     if (match) return `占位符区分大小写。变量是 {{${match.env}}}。`;
     if (CONTAINER_ONLY.includes(name)) {
-      return `启动页面会原样保留它，因为 Panel 只会填充 SERVER_MEMORY、SERVER_IP、SERVER_PORT 以及该 egg 的变量。容器中确实存在 ${name}。`;
+      return `启动页面会原样保留它，因为 Panel 只会填充 SERVER_MEMORY、SERVER_IP、SERVER_PORT 以及该预设的变量。容器中确实存在 ${name}。`;
     }
     const close = variables.find((v) => v.env && (v.env.toUpperCase().startsWith(name.toUpperCase()) || name.toUpperCase().startsWith(v.env.toUpperCase())));
     return `没有变量使用此名称，因此启动页面会原样显示它。${close ? ` 你是不是想写 {{${close.env}}}？` : ''}`;
@@ -393,7 +393,7 @@ export function EggVariablePlayground() {
       title="启动命令实验场"
       actions={
         <Segmented
-          label="示例 egg"
+          label="示例预设"
           value={preset}
           onChange={choosePreset}
           options={(Object.keys(VARIABLE_PRESETS) as VariablePresetId[]).map((id) => ({ value: id, label: VARIABLE_PRESETS[id].label }))}
@@ -501,7 +501,7 @@ export function EggVariablePlayground() {
                         <p className={`mt-0.5 font-sans text-note ${row.dropped ? 'text-red' : 'text-fg-subtle'}`}>{row.dropped ?? row.note}</p>
                       )}
                     </td>
-                    <td className="py-1.5 text-ui-sm whitespace-nowrap text-fg-subtle">{row.source === 'Egg variable' ? 'Egg 变量' : row.source}</td>
+                    <td className="py-1.5 text-ui-sm whitespace-nowrap text-fg-subtle">{row.source === 'Egg variable' ? '预设变量' : row.source}</td>
                   </tr>
                 ))}
               </tbody>
@@ -905,7 +905,7 @@ export function ConfigParserPlayground() {
 
       <div className="mt-5 grid gap-5 @3xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0">
-          <Label>egg 的配置文件</Label>
+          <Label>预设的配置文件</Label>
           <p className="mb-1.5 font-mono text-mono-md text-fg-subtle">
             &quot;{sample.file}&quot;: {'{'} &quot;parser&quot;: &quot;{parser}&quot;, &quot;find&quot;:
           </p>

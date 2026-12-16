@@ -175,7 +175,7 @@ export const CONTRACTS: Record<Contract, ContractInfo> = {
   },
   'admin.egg': {
     props: "{ data: { kind: 'admin.egg'; resource: AdminEggResource } }",
-    summary: '此详情页上的 egg。',
+    summary: '此详情页上的预设。',
     fields: ["kind: 'admin.egg'", 'resource.attributes'],
     example: '({ data }) => <span>{data.resource.attributes.name}</span>',
   },

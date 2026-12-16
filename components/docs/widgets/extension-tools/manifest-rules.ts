@@ -260,8 +260,8 @@ const CUSTOM_MESSAGES: Record<string, string> = {
   'ui.components.*.in': 'manifest "ui.components" 必须包含受支持的组件名称。',
   'ui.screens.*.permission.prohibited_unless': '页面 "permission" 仅在服务器页面上受支持。',
   'ui.screens.*.nav.icon.regex': '导航 "icon" 必须是 lucide 图标名称，例如 "life-buoy"。',
-  'ui.screens.*.when.eggFeatures.prohibited_unless': '页面的 "when" egg 规则仅在服务器页面上受支持。',
-  'ui.screens.*.when.eggTags.prohibited_unless': '页面的 "when" egg 规则仅在服务器页面上受支持。',
+  'ui.screens.*.when.eggFeatures.prohibited_unless': '页面的 "when" 预设规则仅在服务器页面上受支持。',
+  'ui.screens.*.when.eggTags.prohibited_unless': '页面的 "when" 预设规则仅在服务器页面上受支持。',
   'routes.array': 'manifest "routes" 必须是带有 "root" 列表的对象。',
   'routes.root.*.regex': `manifest "routes.root" 前缀必须匹配 ${ROOT_PREFIX_REGEX}。`,
   'routes.root.*.distinct': 'manifest "routes.root" 前缀必须唯一。',
@@ -728,7 +728,7 @@ export function checkManifest(source: string, options: CheckOptions): ManifestRe
       const when = screen.when as Record<string, Json>;
       const rules = (['eggFeatures', 'eggTags'] as const).filter((name) => Object.hasOwn(when, name));
       let conditionMessage: string | undefined;
-      if (rules.length === 0 && when.runtime !== true) conditionMessage = '页面的 "when" 必须声明 egg 规则或 "runtime": true。';
+      if (rules.length === 0 && when.runtime !== true) conditionMessage = '页面的 "when" 必须声明预设规则或 "runtime": true。';
       else if (when.match !== undefined && when.match !== null && rules.length < 2)
         conditionMessage = '页面的 "when.match" 会组合 "eggFeatures" 与 "eggTags"，且要求两者都存在。';
       else {
