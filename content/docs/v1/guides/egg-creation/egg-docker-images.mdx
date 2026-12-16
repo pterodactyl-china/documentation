@@ -54,6 +54,23 @@ Pterodactyl 预设在 Docker 容器中运行。
 | `mono` | 使用 Mono 运行时的 .NET 应用程序环境。支持 C# 程序和较旧的 .NET 游戏。 |
 | `voice` | 针对语音服务器或 TeamSpeak、Mumble 等工具进行优化。 |
 
+## 国内镜像 [#china-mirror]
+
+`ghcr.io` 在国内经常拉不动，可选下面任一来源，tag 与官方一致，只换前缀：
+
+| 来源 | 镜像地址（示例） |
+| --- | --- |
+| 官方（国际） | `ghcr.io/pterodactyl/yolks:java_21` |
+| 翼龙中国（阿里云上海） | `registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_21` |
+| 翼龙中国备用（阿里云上海） | `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_21` |
+| 南京大学 GHCR 镜像 | `ghcr.nju.edu.cn/pterodactyl/yolks:java_21` |
+
+- [`pterodactyl-china/yolks`](https://github.com/pterodactyl-china/yolks)：`pterodactyl-china` 命名空间下有 `yolks`（语言运行时）、`games`（游戏镜像）和 `installers`（安装脚本用）。
+- [`vlssu/pterodactyl-yolks`](https://github.com/vlssu/pterodactyl-yolks)：`pterodactyl-images` 命名空间，标签更全。
+- 南京大学的 `ghcr.nju.edu.cn` 是 `ghcr.io` 的通用镜像，任何 `ghcr.io/...` 地址都可以把域名换成它。
+
+完整标签列表见两个仓库的 README。
+
 ## 架构支持
 
 大多数 yolks 同时支持 `amd64` 和 `arm64` 架构。请始终查看镜像文档，以确认与你的服务器硬件的兼容性。

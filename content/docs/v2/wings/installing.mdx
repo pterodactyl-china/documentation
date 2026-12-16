@@ -64,13 +64,17 @@ sudo systemctl enable --now docker
 如果这台机器连 `get.docker.com` 都拉不到，请遵循 [Docker 官方文档](https://docs.docker.com/engine/install/) 手动加软件源，把 `download.docker.com` 换成阿里云或清华的 Docker CE 镜像站。
 
 <Callout title="镜像拉不动">
-服务器的容器镜像来自 `ghcr.io/pterodactyl/yolks`。国内节点拉不动时，把 `ghcr.io` 换成 `ghcr.nju.edu.cn`（南京大学的 GitHub 容器镜像）：
+预设镜像默认来自 `ghcr.io/pterodactyl/yolks`。国内节点可以换成下面任一镜像，tag 不变：
+
+- 翼龙中国（阿里云上海）：`registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:<tag>`，备用 `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:<tag>`
+- 南京大学（`ghcr.io` 通用镜像）：`ghcr.nju.edu.cn/pterodactyl/yolks:<tag>`
 
 ```bash
+docker pull registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_21
 docker pull ghcr.nju.edu.cn/pterodactyl/yolks:java_21
 ```
 
-`registry-mirrors` 只对 Docker Hub 生效，`ghcr.io` 的镜像要在预设的镜像地址里换前缀。
+详见 [`pterodactyl-china/yolks`](https://github.com/pterodactyl-china/yolks) 与 [`vlssu/pterodactyl-yolks`](https://github.com/vlssu/pterodactyl-yolks) 的 README。`registry-mirrors` 只对 Docker Hub 生效，预设里的镜像地址要手动换前缀。
 </Callout>
 
 <Callout type="warn" title="检查你的内核">

@@ -25,6 +25,22 @@ Pterodactyl 在 `ghcr.io/pterodactyl/yolks` 发布名为 yolk 的镜像。源代
 ghcr.io/pterodactyl/yolks:java_21
 ```
 
+### 国内镜像 [#china-mirror]
+
+`ghcr.io` 在国内经常拉不动，可选下面任一来源，tag 与官方一致，只换前缀：
+
+| 来源 | 镜像地址（示例） |
+| --- | --- |
+| 官方（国际） | `ghcr.io/pterodactyl/yolks:java_21` |
+| 翼龙中国（阿里云上海） | `registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:java_21` |
+| 翼龙中国备用（阿里云上海） | `registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:java_21` |
+| 南京大学 GHCR 镜像 | `ghcr.nju.edu.cn/pterodactyl/yolks:java_21` |
+
+- 翼龙中国：[`pterodactyl-china/yolks`](https://github.com/pterodactyl-china/yolks) 发布在 `pterodactyl-china` 命名空间，除 `yolks`（语言运行时）外还有 `games`（游戏镜像，如 `games:rust`）和 `installers`（安装脚本用的 `installers:alpine`、`installers:debian`）；[`vlssu/pterodactyl-yolks`](https://github.com/vlssu/pterodactyl-yolks) 用 `pterodactyl-images` 命名空间，标签更全，另含 `ubuntu`、Wine、机器人等镜像。
+- 南京大学的 `ghcr.nju.edu.cn` 是 `ghcr.io` 的通用镜像，任何 `ghcr.io/...` 地址都可以把域名换成它。
+
+两个仓库的 README 都列出了全部标签。
+
 社区在 `ghcr.io/ptero-eggs/yolks`（[Ptero-Eggs/yolks](https://github.com/Ptero-Eggs/yolks)）维护了更多镜像，包括更新的语言版本、.NET、Wine 和数据库。[目录](./creating-custom-egg.mdx#from-the-catalog)中的预设经常使用它们。
 
 要构建你自己的镜像，请参见[创建自定义镜像](./creating-custom-image.mdx)。

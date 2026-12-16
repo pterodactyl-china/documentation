@@ -83,8 +83,8 @@ docker build --pull -t pterodactyl-panel:2.0-local .
 `ghcr.io` 和 Docker Hub 在中国大陆通常较慢。可以这样减少等待：
 
 - 面板改用 Docker Hub 的 `pterodactylchina/panel:latest`，并在主机的 `/etc/docker/daemon.json` 中配置 Docker Hub 加速器（`registry-mirrors`），然后重启 Docker。加速器只作用于 Docker Hub，不会加速 `ghcr.io`。
-- `ghcr.io` 没有官方的国内镜像。要让拉取走代理，请为 Docker 守护进程配置 HTTP 代理；或者先在能访问的机器上 `docker pull`，再用 `docker save` 导出、`docker load` 导入到这台机器。
-- 节点上拉取预设使用的镜像（例如 `ghcr.io/pterodactyl/yolks`）也会受同样影响，需要在每个节点上做相同处理。
+- `ghcr.io` 上的面板镜像没有官方国内镜像。要让拉取走代理，请为 Docker 守护进程配置 HTTP 代理；或者先在能访问的机器上 `docker pull`，再用 `docker save` 导出、`docker load` 导入到这台机器。
+- 节点上预设使用的镜像（`ghcr.io/pterodactyl/yolks` 等）有多个国内来源，把预设的镜像地址换成任一前缀即可，tag 不变：`registry.cn-shanghai.aliyuncs.com/pterodactyl-china/yolks:<tag>`（翼龙中国）、`registry.cn-shanghai.aliyuncs.com/pterodactyl-images/yolks:<tag>`（备用命名空间）、`ghcr.nju.edu.cn/pterodactyl/yolks:<tag>`（南京大学 GHCR 镜像）。详见[官方镜像](../guides/egg-creation/egg-docker-images.mdx#china-mirror)。
 
 ## 配置
 
